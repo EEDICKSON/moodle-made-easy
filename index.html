@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="A free, independent, step-by-step guide to using Moodle for University of Liberia students. Works on phones and low-data connections." name="description"/>
+<title>Moodle Made Easy – A Step-by-Step Guide for University of Liberia Students</title>
+<style>
+  :root{
+    --ink:#1b2230; --muted:#535c6e; --line:#e2e5eb; --bg:#f7f5f0; --card:#fff;
+    --accent:#0f5ea8; --accent-dark:#0b3f73; --accent-soft:#e5effa; --hl:#c2410c;
+    --ok:#1b7f4d; --warn:#8f4206; --warn-bg:#fff3e6; --radius:16px;
+    --m-blue:#0f6cbf;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:var(--accent)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:50}
+  .skip:focus{left:8px}
+
+  /* Hero */
+  header.hero{background:linear-gradient(155deg,#0b2f57 0%,#0f5ea8 70%,#1677c9 100%);color:#fff;padding:56px 0 72px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center}
+  .hero .eyebrow{color:#cfe3ff}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+  .hero p{font-size:1.12rem;opacity:.95;margin:0 0 26px;max-width:42ch}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 24px}
+  .hero-stats span{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-size:.88rem;font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit}
+  .btn-light{background:#fff;color:var(--accent-dark)}
+  .btn-ghost{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}
+  .btn-blue{background:var(--accent);color:#fff}
+  .btn-plain{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ffb020;outline-offset:3px}
+  .hero-art{justify-self:center;width:100%;max-width:330px}
+
+  /* Nav */
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:7px 14px;border-radius:999px}
+  nav.toc a:hover,nav.toc a.active{background:var(--accent-soft);color:var(--accent)}
+
+  section{padding:64px 0}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  h2{font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+  .lead{color:var(--muted);max-width:66ch;margin:0 0 32px}
+
+  /* What is Moodle */
+  .explain{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  .analogy{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .analogy h3{margin:0 0 12px;font-size:1.1rem}
+  .analogy-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .analogy-row:last-child{border:0}
+  .analogy-row .a{flex:1;color:var(--muted)}
+  .analogy-row .arrow{color:var(--accent);font-weight:700}
+  .analogy-row .b{flex:1;font-weight:600}
+  .prep{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:16px;margin-top:28px}
+  .prep .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .prep .icon{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:12px;font-size:1.3rem}
+  .prep h3{margin:0 0 4px;font-size:1.05rem}
+  .prep p{margin:0;color:var(--muted);font-size:.95rem}
+
+  /* Trust / legend */
+  .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:28px}
+  .trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:.94rem}
+  .trust p{margin:8px 0 0;color:var(--muted)}
+  .srcb{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;vertical-align:middle;white-space:nowrap}
+  .srcb.ul{background:#dff3e7;color:#135c36}
+  .srcb.general{background:#e5effa;color:#0b3f73}
+  .srcb.varies{background:#fff0dc;color:#7f3d00}
+  .srcb.skill{background:#efe9fb;color:#4a2f99}
+  .notice{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 18px;font-size:.95rem;margin-top:18px}
+
+  /* Topic map */
+  .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .topic-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .topic-group h3{margin:0 0 4px;font-size:1.05rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .topic-group h3 .pill{background:var(--accent);color:#fff;font-size:.72rem;padding:2px 9px;border-radius:99px}
+  .topic-group h3 .cnt{margin-left:auto;font-size:.78rem;color:var(--muted);font-weight:600}
+  .topic-group p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+  .topic-group ol{list-style:none;padding:0;margin:0}
+  .topic-group li a{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.93rem;line-height:1.35}
+  .topic-group li a:hover{background:var(--accent-soft)}
+  .topic-group li a .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:.72rem;font-weight:700;display:grid;place-items:center}
+  .topic-group li a.done .n{background:var(--ok);color:#fff}
+
+  /* Tabs + progress */
+  .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:6px;background:#ebe7de;border-radius:18px;padding:6px;margin-bottom:22px}
+  .tabs button{border:0;background:transparent;padding:9px 10px;border-radius:12px;font-weight:700;font-size:.9rem;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.3;text-align:center}
+  .tabs button small{display:block;font-weight:700;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+  .tabs button .tc{display:block;font-size:.72rem;font-weight:600;opacity:.8;margin-top:2px}
+  .tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.2)}
+  .progress{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+  .progress .bar{flex:1;min-width:160px;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+  .progress .fill{height:100%;background:var(--ok);width:0;transition:width .3s}
+  .progress .label{font-size:.9rem;color:var(--ink);font-weight:700}
+  .store-note{font-size:.84rem;color:var(--muted);margin:0 0 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
+  .part-intro{background:var(--accent-soft);border-radius:14px;padding:14px 18px;margin-bottom:20px;color:var(--accent-dark);font-size:.96rem}
+
+  /* Step */
+  .step{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin-bottom:20px;scroll-margin-top:72px}
+  .step>*{min-width:0}
+  .step li,.step p,.filerow span{overflow-wrap:anywhere}
+  .step .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .step .num{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 8px;border-radius:99px;background:var(--accent);color:#fff;font-weight:700}
+  .step h3{font-size:1.32rem;margin:0 0 6px;line-height:1.3}
+  .step .why{color:var(--muted);margin:0 0 12px;font-size:.98rem}
+  .step p{margin:0 0 12px}
+  .step ol,.step ul{padding-left:22px;margin:0 0 14px}
+  .step li{margin-bottom:6px}
+  .kbd{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);border-radius:6px;padding:0 7px;font-weight:600;font-size:.93em}
+  .key{display:inline-block;border:1px solid #b9c0cc;border-bottom-width:3px;border-radius:6px;padding:0 7px;font-size:.85em;font-weight:700;background:#fff;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .tip,.warn,.note{border-radius:12px;padding:12px 14px;font-size:.93rem;display:block;margin-top:8px}
+  .tip{background:#e9f6ef;color:#134f32}
+  .warn{background:var(--warn-bg);color:var(--warn)}
+  .note{background:#f1f2f6;color:#3b4252}
+  .tip>b:first-child,.warn>b:first-child,.note>b:first-child{margin-right:4px}
+  .done-row{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.95rem;color:var(--muted);cursor:pointer;user-select:none;width:max-content;max-width:100%}
+  .done-row input{width:22px;height:22px;accent-color:var(--ok);cursor:pointer;flex:none}
+  .step.is-done{border-color:#bfe5cf;background:#fbfefc}
+  .step.is-done .done-row{color:var(--ok);font-weight:600}
+  .next-part{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+  /* ===== Illustrations ===== */
+  figure{margin:0}
+  figcaption{font-size:.82rem;color:var(--muted);text-align:center;margin-top:8px}
+  .browser{border-radius:14px;border:1px solid #d5d9e1;background:#fff;box-shadow:0 18px 40px -18px rgba(20,40,80,.35);overflow:hidden;position:relative}
+  .browser .chrome{background:#eef0f4;padding:9px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #dde1e8}
+  .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:#f2786b}.dots i:nth-child(2){background:#f5c451}.dots i:nth-child(3){background:#5fcf80}
+  .url{flex:1;background:#fff;border-radius:99px;padding:4px 12px;font-size:.76rem;color:#3c4350;display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden}
+  .url span{overflow:hidden;text-overflow:ellipsis}
+  .badge-ill{position:absolute;bottom:7px;right:9px;font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:#6b7383;font-weight:700;z-index:5;background:rgba(255,255,255,.92);padding:1px 6px;border-radius:4px}
+  .screen{min-height:260px;position:relative;font-size:.82rem;padding-bottom:18px}
+  .pad{padding:16px 18px 10px}
+  .mbar{display:flex;align-items:center;gap:14px;padding:9px 14px;border-bottom:1px solid #e6e8ec;background:#fff;font-size:.76rem}
+  .mbar .site{font-weight:800;color:var(--accent-dark)}
+  .mbar .links{display:flex;gap:12px;color:#40485a}
+  .mbar .links .on{color:var(--m-blue);font-weight:700;box-shadow:inset 0 -2px 0 var(--m-blue);padding-bottom:2px}
+  .mbar .icons{margin-left:auto;display:flex;align-items:center;gap:10px;color:#40485a}
+  .ava{width:24px;height:24px;border-radius:50%;background:#6a4bc4;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.68rem;flex:none}
+  .h-mock{font-size:1.02rem;font-weight:700;margin:0 0 10px}
+  .sub-mock{color:var(--muted);font-size:.78rem;margin:-6px 0 12px}
+  .field{border:1.5px solid #c9ced8;border-radius:7px;padding:8px 11px;font-size:.82rem;color:#2b3140;margin-bottom:12px;position:relative;background:#fff}
+  .field small{position:absolute;top:-9px;left:10px;background:#fff;padding:0 4px;font-size:.66rem;color:var(--accent)}
+  .field.focus{border-color:var(--m-blue);box-shadow:0 0 0 3px var(--accent-soft)}
+  .mbtn{display:inline-block;background:var(--m-blue);color:#fff;border-radius:6px;padding:6px 13px;font-size:.78rem;font-weight:600}
+  .mbtn.grey{background:#e9ecef;color:#2b3140}
+  .mbtn.green{background:#23794a}
+  .mbtn.red{background:#b3261e}
+  .mlink{color:var(--m-blue);font-weight:600}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .muted{color:var(--muted)}
+  .ccards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ccard{border:1px solid #e3e6eb;border-radius:8px;overflow:hidden;position:relative}
+  .ccard .img{height:42px}
+  .ccard .t{padding:7px 9px;font-weight:600;font-size:.74rem;line-height:1.3}
+  .ccard .t span{display:block;color:var(--muted);font-weight:500;font-size:.68rem}
+  .pbar{height:5px;background:#e6e8ec;border-radius:3px;margin-top:5px;overflow:hidden}.pbar i{display:block;height:100%;background:#23794a}
+  .sec{border:1px solid #e3e6eb;border-radius:8px;margin-bottom:8px}
+  .sec .sh{padding:7px 10px;font-weight:700;display:flex;gap:8px;align-items:center;background:#f7f8fa;border-radius:8px 8px 0 0}
+  .act{display:flex;align-items:center;gap:9px;padding:7px 10px;border-top:1px solid #f0f1f4}
+  .act .ic{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:.8rem;flex:none}
+  .ic.res{background:#e3f0ff}.ic.asg{background:#fde8e8}.ic.quiz{background:#efe6ff}.ic.forum{background:#e3f6ec}.ic.url{background:#fff2d6}.ic.pdf{background:#ffe5e0}.ic.vid{background:#e6e3ff}
+  .act .meta{margin-left:auto;color:var(--muted);font-size:.7rem;white-space:nowrap}
+  .cmp{font-size:.66rem;font-weight:700;border-radius:99px;padding:1px 7px;margin-left:auto;white-space:nowrap}
+  .cmp.done{background:#dff3e7;color:#135c36}.cmp.todo{background:#f1f2f6;color:#3b4252}
+  .dropzone{border:2px dashed #9fb3c8;border-radius:10px;padding:16px;text-align:center;color:var(--muted);background:#f6f9fc;margin:8px 0 12px}
+  .dropzone .big{font-size:1.5rem}
+  .tbl{width:100%;border-collapse:collapse;font-size:.75rem}
+  .tbl td,.tbl th{padding:6px 8px;border-bottom:1px solid #eef0f3;text-align:left;vertical-align:top}
+  .tbl th{color:var(--muted);font-weight:600;background:#f7f8fa}
+  .status{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.68rem;font-weight:700}
+  .status.ok{background:#dff3e7;color:#135c36}.status.no{background:#fde8e8;color:#8f1f1f}.status.wait{background:#fff0dc;color:#7f3d00}
+  .q{border:1px solid #e3e6eb;border-radius:8px;padding:9px 11px;margin-bottom:10px}
+  .q.right{border-color:#9bd3b2;background:#f4fbf7}.q.wrong{border-color:#f0b4b4;background:#fdf5f5}
+  .q .qh{font-size:.7rem;color:var(--muted);margin-bottom:4px}
+  .radio{display:flex;align-items:center;gap:9px;padding:3px 0}
+  .radio i{width:14px;height:14px;border-radius:50%;border:2px solid #9aa2b1;display:block;flex:none}
+  .radio.on i{border-color:var(--m-blue);background:var(--m-blue);box-shadow:inset 0 0 0 2px #fff}
+  .fb{font-size:.72rem;border-radius:6px;padding:5px 8px;margin-top:6px}
+  .fb.g{background:#dff3e7;color:#135c36}.fb.b{background:#fde8e8;color:#8f1f1f}
+  .timer{background:#fff0dc;color:#7f3d00;border-radius:6px;padding:3px 9px;font-weight:700;font-size:.72rem;white-space:nowrap}
+  .qnav{display:flex;gap:5px;flex-wrap:wrap}.qnav span{width:22px;height:24px;border:1px solid #c9ced8;border-radius:4px;display:grid;place-items:center;font-size:.68rem;font-weight:700}
+  .qnav span.ans{background:#e5effa}.qnav span.cur{border:2px solid var(--m-blue)}
+  .post{border:1px solid #e3e6eb;border-radius:8px;padding:9px 11px;margin-bottom:8px;display:flex;gap:10px}
+  .post b{display:block;font-size:.78rem}
+  .post .when{color:var(--muted);font-size:.68rem}
+  .post.reply{margin-left:28px;background:#fafbfc}
+  .tl-item{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f1f4}
+  .tl-date{width:42px;text-align:center;flex:none;border-radius:8px;background:var(--accent-soft);color:var(--accent-dark);font-weight:800;line-height:1.1;padding:4px 0;font-size:.9rem}
+  .tl-date small{display:block;font-size:.6rem;font-weight:700}
+  .drawer{position:absolute;right:0;top:42px;bottom:0;width:60%;background:#fff;border-left:1px solid #e3e6eb;box-shadow:-10px 0 24px -14px rgba(0,0,0,.35);padding:12px}
+  .bubble{background:#eef2f7;border-radius:12px 12px 12px 3px;padding:6px 10px;margin:6px 0;max-width:90%}
+  .bubble.me{background:var(--m-blue);color:#fff;border-radius:12px 12px 3px 12px;margin-left:auto}
+  .menu{position:absolute;right:10px;top:42px;width:172px;background:#fff;border:1px solid #e3e6eb;border-radius:8px;box-shadow:0 10px 24px -12px rgba(0,0,0,.35);font-size:.76rem;overflow:hidden;z-index:3}
+  .menu div{padding:6px 12px}
+  .menu div.sel{background:var(--accent-soft);color:var(--accent-dark);font-weight:700}
+  .menu hr{border:0;border-top:1px solid #eef0f3;margin:2px 0}
+  .bell{position:relative}
+  .bell .dot{position:absolute;top:-5px;right:-7px;background:#c62828;color:#fff;font-size:.56rem;border-radius:99px;padding:0 4px;font-weight:700}
+  .toggle{width:30px;height:17px;border-radius:99px;background:#c9ced8;position:relative;display:inline-block;vertical-align:middle;flex:none}
+  .toggle::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:left .2s}
+  .toggle.on{background:var(--m-blue)}.toggle.on::after{left:15px}
+  .editor{border:1.5px solid #c9ced8;border-radius:7px;overflow:hidden;margin-bottom:12px}
+  .editor .tb{display:flex;gap:10px;padding:5px 9px;background:#f4f5f8;border-bottom:1px solid #e3e6eb;font-weight:700;font-size:.76rem;color:#40485a}
+  .editor .body{padding:9px 11px;min-height:86px;line-height:1.5}
+  .err{background:#fdecea;color:#8f1f1f;border:1px solid #f3b5b0;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:.76rem}
+  .okmsg{background:#e3f5ea;color:#135c36;border:1px solid #a9dcbd;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:.76rem}
+  .chip{display:inline-block;border:1px solid #d5d9e1;border-radius:99px;padding:2px 10px;font-size:.72rem;background:#fff}
+  .chip.on{background:var(--accent-soft);border-color:#9fc2ea;color:var(--accent-dark);font-weight:700}
+  .search{border:1.5px solid #c9ced8;border-radius:99px;padding:6px 12px;font-size:.78rem;color:#2b3140;background:#fff}
+  .video{background:#111827;border-radius:8px;aspect-ratio:16/9;position:relative;display:grid;place-items:center;color:#fff;overflow:hidden}
+  .video .play{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-size:1.1rem}
+  .video .ctrls{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7));display:flex;gap:10px;align-items:center;font-size:.7rem}
+  .video .ctrls .bar{flex:1;height:4px;background:rgba(255,255,255,.35);border-radius:2px}.video .ctrls .bar i{display:block;width:30%;height:100%;background:#f97316;border-radius:2px}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .tile{background:#1f2937;border-radius:6px;aspect-ratio:4/3;display:grid;place-items:center;color:#e5e7eb;font-size:.7rem;position:relative}
+  .tile .who{position:absolute;left:5px;bottom:4px;font-size:.62rem}
+  .tile.speak{box-shadow:0 0 0 2px #22c55e}
+  .confbar{display:flex;justify-content:center;gap:8px;padding:8px;background:#111827;border-radius:0 0 8px 8px}
+  .cbtn{width:34px;height:34px;border-radius:50%;background:#374151;color:#fff;display:grid;place-items:center;font-size:.85rem;position:relative}
+  .cbtn.off{background:#b3261e}.cbtn.leave{background:#b3261e;width:auto;border-radius:99px;padding:0 12px;font-size:.7rem;font-weight:700}
+  .conf{background:#0b1220;border-radius:8px;padding:8px}
+  /* Phone frame */
+  .phone{width:230px;margin:0 auto;border:10px solid #1f2633;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 18px 40px -18px rgba(20,40,80,.45);position:relative}
+  .phone .notch{height:18px;background:#1f2633;width:90px;margin:0 auto;border-radius:0 0 12px 12px}
+  .phone .pscreen{padding:12px 12px 26px;min-height:340px;font-size:.78rem;position:relative}
+  .phone .pbar-top{display:flex;justify-content:space-between;font-size:.66rem;color:var(--muted);margin-bottom:8px}
+  .appicon{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#f98012,#c2410c);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.3rem;margin:4px auto 8px}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -10px 24px -12px rgba(0,0,0,.35);padding:10px 12px 26px}
+  .sheet div{padding:6px 4px;border-bottom:1px solid #f0f1f4}
+  .filerow{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #f0f1f4}
+  .filerow .fi{width:26px;height:30px;border-radius:4px;display:grid;place-items:center;font-size:.58rem;font-weight:800;color:#fff;flex:none}
+  .fi.pdf{background:#c62828}.fi.doc{background:#1d5fbf}.fi.img{background:#6a4bc4}.fi.zip{background:#7c6a0a}.fi.dir{background:#e0a100}
+  .keys{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+  .bigkey{border:1.5px solid #b9c0cc;border-bottom-width:4px;border-radius:8px;padding:6px 10px;font-weight:800;font-size:.8rem;background:#fff;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .devcard{border:1px solid #e3e6eb;border-radius:10px;padding:10px;margin-bottom:8px}
+  .devcard b{display:block;font-size:.8rem;margin-bottom:2px}
+  .paper{background:#fffdf5;border:1px solid #e8e0c4;border-radius:4px;padding:10px;font-family:"Comic Sans MS","Segoe Print",cursive;font-size:.72rem;color:#1f2a5a;transform:rotate(-2deg)}
+  .scanframe{position:relative;padding:14px;background:#2b2f36;border-radius:8px}
+  .scanframe .corner{position:absolute;width:16px;height:16px;border:3px solid #3ddc97}
+  .c1{top:6px;left:6px;border-right:0;border-bottom:0}.c2{top:6px;right:6px;border-left:0;border-bottom:0}.c3{bottom:6px;left:6px;border-right:0;border-top:0}.c4{bottom:6px;right:6px;border-left:0;border-top:0}
+  .shutter{width:42px;height:42px;border-radius:50%;border:4px solid #fff;background:#e5e7eb;margin:10px auto 0;box-shadow:0 0 0 2px #2b2f36}
+  .msg-card{border:1px solid #e3e6eb;border-radius:8px;padding:10px 12px;font-size:.76rem;line-height:1.5;background:#fff}
+  .msg-card .lbl{color:var(--muted);font-size:.68rem}
+  .offline{display:grid;place-items:center;text-align:center;padding:30px 16px;color:#3b4252}
+  .dino{font-size:2.2rem;margin-bottom:6px}
+
+  .pulse{position:relative}
+  .pulse::after{content:"";position:absolute;inset:-5px;border-radius:10px;border:3px solid var(--hl);animation:pulse 1.8s ease-out infinite;pointer-events:none}
+  .pulse.round::after{border-radius:999px}
+  @keyframes pulse{0%{opacity:1;transform:scale(.97)}100%{opacity:0;transform:scale(1.1)}}
+  .callout{position:absolute;background:var(--hl);color:#fff;font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(0,0,0,.4);z-index:4}
+
+  /* Dark section */
+  .dark{background:#13223b;color:#e8edf6}
+  .dark h2{color:#fff}.dark .lead{color:#c1cadb}.dark .eyebrow{color:#9ccbff}
+  .safe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .safe-card{background:#1d3050;border-radius:var(--radius);padding:22px}
+  .safe-card h3{margin:0 0 6px;font-size:1.05rem;color:#fff}
+  .safe-card p,.safe-card li{color:#c1cadb;font-size:.95rem}
+  .safe-card p{margin:0}
+  .safe-card ul{margin:8px 0 0;padding-left:18px}
+  .safe-card a{color:#9ccbff}
+
+  /* Learn well */
+  .learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .learn-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .learn-card h3{margin:0 0 8px;font-size:1.08rem}
+  .learn-card ul{margin:0;padding-left:20px}
+  .learn-card li{margin-bottom:5px;font-size:.95rem}
+  .dodont{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .dodont div{border-radius:10px;padding:10px 12px;font-size:.9rem}
+  .dodont .do{background:#e9f6ef;color:#134f32}.dodont .dont{background:#fdecea;color:#7d1d1d}
+  .dodont b{display:block;margin-bottom:4px}
+  .dodont ul{padding-left:18px}
+  .email{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:.93rem;white-space:pre-line;font-family:inherit;margin:10px 0 0}
+  .week{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
+  .week div{background:var(--accent-soft);border-radius:10px;padding:8px 10px;font-size:.84rem;color:var(--accent-dark)}
+  .week b{display:block}
+
+  /* FAQ */
+  .faq-group h3{font-size:1.05rem;margin:26px 0 10px;color:var(--accent-dark)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--accent)}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--muted)}
+
+  /* Glossary */
+  .gloss-search{width:100%;max-width:420px;padding:11px 16px;border-radius:99px;border:1.5px solid #c9ced8;font:inherit;margin-bottom:18px;background:#fff}
+  .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:.94rem}
+  .gloss b{display:block;color:var(--accent-dark)}
+  .gloss span{color:var(--muted)}
+
+  .help{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .help>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .help h3{margin:0 0 6px;font-size:1.02rem}
+  .help p{margin:0;color:var(--muted);font-size:.94rem}
+
+  footer{padding:36px 0 50px;color:var(--muted);font-size:.9rem;text-align:center}
+  footer strong{color:var(--ink)}
+  .to-top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;border:0;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+  .to-top.show{opacity:1;pointer-events:auto}
+
+  @media (max-width:860px){
+    .hero .wrap,.explain{grid-template-columns:1fr}
+    .hero-art{max-width:220px;order:-1}
+    .step{grid-template-columns:1fr;padding:22px;gap:22px}
+    .step figure{order:-1}
+    section{padding:48px 0}
+  }
+  @media (max-width:440px){
+    body{font-size:16px}
+    .mbar .links{display:none}
+    .ccards{grid-template-columns:1fr}
+    .drawer{width:80%}
+    .dodont{grid-template-columns:1fr}
+    .tabs{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pulse::after{animation:none;opacity:1;transform:none}
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+
+/* Navigation and narrow-screen refinements */
+[hidden]{display:none!important} section[id]{scroll-margin-top:70px}
+.lesson-tools{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px}
+.lesson-tools label{display:block;margin-bottom:6px}.lesson-tools input{width:100%;font:inherit;padding:12px;border:1px solid #9ca8b7;border-radius:10px}.lesson-tools p{font-size:.9rem;color:var(--muted);margin:8px 0}.quicklinks{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:.92rem}.quicklinks a{padding:4px 0}
+.topic-group details{margin:0;border:0;padding:0;background:transparent}.topic-group details summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.topic-group details summary h3{flex:1;margin:0}.topic-group details p{margin:8px 0}.topic-group li a{min-height:40px}.lesson-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem;margin-top:16px;border-top:1px solid var(--line);padding-top:10px}.lesson-nav a{padding:7px 0}.selfcheck{margin-top:12px;padding:12px;background:#f4f7fb}.selfcheck details{margin:8px 0 0;padding:10px}.selfcheck summary{font-size:.92rem}.selfcheck p{font-size:.92rem}.enlarge{display:block;margin:10px auto;min-height:40px}.phone{max-width:100%}.step figure{min-width:0}.learn-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.prep,.topics,.trust,.safe-grid,.gloss,.help{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.mbar,.act,.filerow{overflow-wrap:anywhere}.act .meta,.cmp{white-space:normal}.step:focus{outline:2px solid var(--accent);outline-offset:3px}dialog{border:1px solid var(--line);border-radius:16px;padding:20px;width:min(900px,94vw);max-height:92vh;color:var(--ink);background:#fff}dialog::backdrop{background:rgba(10,20,35,.72)}.dialog-head{display:flex;gap:12px;justify-content:space-between;align-items:center}.dialog-head h2{font-size:1.2rem;margin:0}.zoom-scroll{overflow:auto;padding:8px;max-height:70vh}.zoom-scroll>.browser{min-width:540px}.zoom-scroll>.phone{width:300px;min-width:260px}.zoom-scroll>.conf{min-width:480px}.zoom-scroll .screen,.zoom-scroll .pscreen{font-size:1rem}.zoom-scroll .mbar .links{display:flex}.zoom-scroll .ccards{grid-template-columns:1fr 1fr}
+@media(max-width:440px){.wrap{padding:0 14px}.step{padding:16px;gap:14px}.hero-art{max-width:170px}.lesson-tools{padding:14px}.step figure{order:0}.step .screen{font-size:.79rem}.step .callout{max-width:90%;white-space:normal}.step .mbar{gap:7px;padding:8px}.step .mbar .icons{gap:5px}.step .pad{padding:12px}.step .menu{max-width:75%}.step .field{overflow-wrap:anywhere}.learn-card{padding:16px}.progress .bar{min-width:100px}.dialog-head{align-items:flex-start}.dialog-head .btn{padding:8px 14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the lessons</a>
+<header class="hero">
+<div class="wrap">
+<div>
+<span class="eyebrow">Free guide for University of Liberia students</span>
+<h1>Moodle made easy: your online classroom, step by step</h1>
+<p>Never used Moodle or studied online before? Start here. Short lessons with pictures show you exactly where to click, from your first login to live classes and exam day.</p>
+<div class="hero-stats" id="heroStats"></div>
+<div class="cta">
+<a class="btn btn-light" href="#topics">See all lessons →</a>
+<a class="btn btn-ghost" href="#guide" id="startBtn">Start learning</a>
+</div>
+</div>
+<svg aria-hidden="true" class="hero-art" viewbox="0 0 330 270">
+<ellipse cx="165" cy="250" fill="#06203f" opacity=".35" rx="130" ry="12"></ellipse>
+<rect fill="#fff" height="170" rx="14" width="260" x="35" y="40"></rect>
+<rect fill="#dce9f8" height="26" rx="14" width="260" x="35" y="40"></rect>
+<rect fill="#dce9f8" height="10" width="260" x="35" y="56"></rect>
+<circle cx="52" cy="53" fill="#f2786b" r="4"></circle><circle cx="65" cy="53" fill="#f5c451" r="4"></circle><circle cx="78" cy="53" fill="#5fcf80" r="4"></circle>
+<rect fill="#0f5ea8" height="12" rx="6" width="100" x="55" y="82"></rect>
+<rect fill="#e5effa" height="40" rx="8" width="105" x="55" y="106"></rect><rect fill="#fde8e8" height="40" rx="8" width="105" x="170" y="106"></rect>
+<rect fill="#efe6ff" height="40" rx="8" width="105" x="55" y="156"></rect><rect fill="#e3f6ec" height="40" rx="8" width="105" x="170" y="156"></rect>
+<text font-size="16" text-anchor="middle" x="107" y="132">📄</text><text font-size="16" text-anchor="middle" x="222" y="132">📝</text>
+<text font-size="16" text-anchor="middle" x="107" y="182">✅</text><text font-size="16" text-anchor="middle" x="222" y="182">🎥</text>
+<path d="M118 220 l47 -22 l47 22 l-47 22z" fill="#0b2f57"></path><path d="M140 232 v14 q25 14 50 0 v-14" fill="#0b2f57"></path>
+<path d="M212 220 v22" stroke="#ffc861" stroke-width="4"></path><circle cx="212" cy="245" fill="#ffc861" r="5"></circle>
+<circle cx="296" cy="42" fill="#c2410c" r="26"></circle><path d="M284 42 l8 8 l16 -16" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+</svg>
+</div>
+</header>
+<nav aria-label="Page sections" class="toc">
+<div class="wrap">
+<a href="#what">What is Moodle?</a>
+<a href="#topics">All lessons</a>
+<a href="#guide">Step-by-step</a>
+<a href="#safety">Stay safe</a>
+<a href="#learnwell">Learn well online</a>
+<a href="#faq">Questions</a>
+<a href="#words">Moodle words</a>
+<a href="#help">Get help</a>
+</div>
+</nav>
+<main>
+<section id="what">
+<div class="wrap">
+<span class="eyebrow">Start here</span>
+<h2>What is Moodle?</h2>
+<div class="explain">
+<div>
+<p class="lead" style="margin-bottom:14px">Moodle is the <b>online classroom</b> used by the University of Liberia. It's a website where lecturers post notes, assignments, quizzes and announcements, and where you hand in work and see your marks.</p>
+<p class="lead" style="margin-bottom:14px">UL's Moodle site is called <b>UL eLearning</b> in this guide, and its address is <a class="moodle-url" href="https://elearning.ul.edu.lr/" rel="noopener" target="_blank">elearning.ul.edu.lr</a>.</p>
+<p class="lead" style="margin-bottom:0">You can use it on a phone, a laptop or a campus computer. If you can use WhatsApp or Facebook, you can learn Moodle. Take it one lesson at a time.</p>
+</div>
+<div class="analogy">
+<h3>Think of it like your real campus</h3>
+<div class="analogy-row"><span class="a">Walking through the campus gate</span><span class="arrow">→</span><span class="b">Logging in</span></div>
+<div class="analogy-row"><span class="a">Your classroom for each subject</span><span class="arrow">→</span><span class="b">A course page</span></div>
+<div class="analogy-row"><span class="a">Notice board</span><span class="arrow">→</span><span class="b">Announcements</span></div>
+<div class="analogy-row"><span class="a">Handouts from the lecturer</span><span class="arrow">→</span><span class="b">Files and videos</span></div>
+<div class="analogy-row"><span class="a">Handing in homework</span><span class="arrow">→</span><span class="b">Assignment submission</span></div>
+<div class="analogy-row"><span class="a">Class test</span><span class="arrow">→</span><span class="b">Quiz</span></div>
+<div class="analogy-row"><span class="a">The lecture hall</span><span class="arrow">→</span><span class="b">Virtual classroom</span></div>
+</div>
+</div>
+<div class="prep">
+<div class="item"><div class="icon">📧</div><h3>Your UL student email and password</h3><p>Ask UL which account you should use to sign in. Don't have one yet? See the lesson "Activate your university email".</p></div>
+<div class="item"><div class="icon">📱</div><h3>A phone or computer</h3><p>A smartphone with Chrome or Safari is enough to start. A laptop or campus computer is easier for long typing.</p></div>
+<div class="item"><div class="icon">📶</div><h3>Internet (data or Wi-Fi)</h3><p>Reading pages uses little data. Videos and live classes use a lot, so plan them for Wi-Fi when you can.</p></div>
+<div class="item"><div class="icon">🔋</div><h3>Charged battery</h3><p>Power cuts happen. Charge your phone and keep a power bank ready before quizzes and live classes.</p></div>
+<div class="item"><div class="icon">📓</div><h3>Notebook and pen</h3><p>Write down deadlines and steps you find hard. Never write your password where others can see it.</p></div>
+</div>
+<h3 style="margin:40px 0 6px;font-size:1.25rem">How to read this guide</h3>
+<p class="lead" style="margin-bottom:0">Every Moodle site is set up a little differently. Each lesson has a label showing how sure we are that it matches UL exactly:</p>
+<div class="trust">
+<div><span class="srcb ul">✔ UL site observed</span><p>Seen on the real University of Liberia site: the web address and the <b>UL Email</b> sign-in button. We have seen staff sign in this way. Student sign-in is not confirmed yet.</p></div>
+<div><span class="srcb general">📘 General Moodle</span><p>How standard Moodle works. Names and buttons should match, but colors and layout may differ, and your lecturer may switch some features off.</p></div>
+<div><span class="srcb varies">⚙ Depends on UL setup</span><p>Depends on choices made by the university or your lecturer (accounts, passwords, live classes, the app). Follow official UL instructions if they differ.</p></div>
+<div><span class="srcb skill">🛠 Digital skill</span><p>General phone and computer skills (not Moodle itself). Menus can change slightly with app and system updates.</p></div>
+</div>
+<div class="notice"><b>About the pictures:</b> every screen picture is a <b>simplified example drawing</b> made for teaching. None are real screenshots of the University of Liberia's systems. Names, emails and marks in them are made up. Orange rings show where to tap or click.<p style="margin:8px 0 0"><b>Important:</b> this guide is still being improved. Some UL steps for students have not been confirmed yet.</p></div>
+</div>
+</section>
+<section id="topics" style="padding-top:0">
+<div class="wrap">
+<span class="eyebrow">Everything we cover</span>
+<h2>All lessons at a glance</h2>
+<p class="lead" id="topicsLead">Go in order if you're brand new, or tap any lesson to jump straight to it. A green checkmark shows what you've finished.</p>
+<div class="lesson-tools"><label for="lessonSearch"><b>Find a lesson</b></label><input autocomplete="off" id="lessonSearch" placeholder="Search, e.g. assignment, password, quiz" type="search"/><p aria-live="polite" id="lessonCount"></p><div class="quicklinks"><b>Popular topics:</b> <a href="#login-ul-email">Sign in</a> <a href="#submit-file">Submit work</a> <a href="#take-quiz">Take a quiz</a> <a href="#quiz-disconnect">Connection lost</a></div></div><div class="topics" id="topicMap"></div><p hidden="" id="lessonEmpty">No matching lessons. Try a shorter word, such as “quiz”.</p>
+</div>
+</section>
+<section id="guide" style="padding-top:0">
+<div class="wrap"><noscript><p class="notice">JavaScript is off. All lessons are shown below in order; search and progress tracking need JavaScript.</p></noscript>
+<span class="eyebrow">Step-by-step</span>
+<h2>Learn Moodle, one lesson at a time</h2>
+<p class="lead">Choose a part. Read the steps, try them on your own phone or computer, then check the box "I've done this" to track your progress.</p>
+<div aria-label="Learning parts" class="tabs" id="tabs" role="tablist"></div>
+<div class="progress"><div aria-label="Overall progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="bar" id="pbar" role="progressbar"><div class="fill" id="fill"></div></div><span aria-live="polite" class="label" id="plabel"></span></div>
+<p class="store-note">🔒 Your progress is saved <b>only in this browser on this device</b>. This guide does not send it anywhere, and you don't need an account. Clearing your browser data or using another device starts it fresh. <button class="linkbtn" id="resetBtn" type="button">Reset my progress</button></p>
+<!-- ================= PART 1 ================= -->
+<div class="part" data-desc="Get your account ready, sign in and look around." data-part="Getting in" id="p1" role="tabpanel">
+<p class="part-intro">In this part you'll get your university email ready, sign in to UL eLearning, and learn your way around. Do these first.</p>
+<article class="step" data-src="ul" id="open-site" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Open the UL Moodle website</h3>
+<p class="why">Find the real UL eLearning site and save it so you can always get back safely.</p>
+<ol>
+<li>Open a web browser such as <b>Chrome</b> (Android) or <b>Safari</b> (iPhone).</li>
+<li>Tap the address bar at the top and type <span class="kbd">elearning.ul.edu.lr</span>.</li>
+<li>Press <span class="kbd">Enter</span> or <span class="kbd">Go</span>.</li>
+<li>Bookmark the page (tap <b>☆</b> or the <b>⋮</b> menu → ☆), or on Android tap <b>⋮ → Add to Home screen</b>.</li>
+</ol>
+<div class="tip"><b>Also linked from:</b> the "E-Learning" links on the University of Liberia website (ul.edu.lr).</div>
+<div class="warn"><b>Be careful:</b> Check the address carefully before you sign in. Fake look-alike sites can steal passwords.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#topics">All lessons</a><a href="#activate-email">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url pulse round">🔒 <span class="moodle-host">elearning.ul.edu.lr</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar"><span class="site">UL eLearning</span><span class="icons"><span class="mlink">Log in</span></span></div>
+<div class="pad" style="text-align:center;padding-top:30px">
+<div style="font-size:2rem">🎓</div>
+<p class="h-mock">Welcome to UL eLearning</p>
+<p class="sub-mock" style="margin:0 0 14px">University of Liberia online learning</p>
+<span class="mbtn pulse">Log in</span>
+</div>
+<span class="callout" style="left:14px;top:46px">① Type the address here</span>
+</div></div>
+<figcaption>Type the address at the very top, then choose Log in.</figcaption>
+<button aria-label="Enlarge illustration for Open the UL Moodle website" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="activate-email" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Activate your university email</h3>
+<p class="why">If UL gives you a student email for Moodle, set it up first, using UL's instructions.</p>
+<ol>
+<li>Ask your college or the university's IT office (OIT) how to get your student account. They may give you a first (temporary) password. Steps can be different for different students.</li>
+<li>If UL tells you your student email is a Microsoft account, open <b>outlook.office.com</b> or use the link UL gives you.</li>
+<li>If asked, <b>create your own new password</b> and add <b>security information</b> (your phone number or an app). See the next two lessons.</li>
+<li>Write your email address in your notebook. Learn your password by heart, or keep it in a password app you trust. Never share it.</li>
+</ol>
+<div class="note"><b>Not confirmed:</b> We don't know UL's exact activation steps for students. Always follow official UL instructions first.</div>
+<div class="warn"><b>Never</b> pay anyone, or give your password to anyone, to "activate" your account for you.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#open-site">← Previous lesson</a><a href="#login-ul-email">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span>outlook.office.com/mail</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar" style="background:#1d5fbf;color:#fff;border:0"><span style="font-weight:700">Outlook</span><span class="icons" style="color:#fff"><span class="ava" style="background:#fff;color:#1d5fbf">JD</span></span></div>
+<div class="pad">
+<div class="okmsg pulse">✅ You're signed in to your university email</div>
+<p class="h-mock">Inbox</p>
+<div class="act" style="border:0;padding-left:0"><span class="ava" style="background:#0f5ea8">UL</span><div><b>Welcome to your student account</b><br/><span class="muted">Your account is ready to use…</span></div></div>
+<div class="act" style="padding-left:0"><span class="ava" style="background:#23794a">eL</span><div><b>UL eLearning</b><br/><span class="muted">You have been enrolled in…</span></div></div>
+</div>
+</div></div>
+<figcaption>If you can open your university inbox, your account works.</figcaption>
+<button aria-label="Enlarge illustration for Activate your university email" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="ul" id="login-ul-email" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Log in with the "UL Email" button</h3>
+<p class="why">The UL login page has a <b>UL Email</b> button that opens a Microsoft sign-in page. (We have seen staff use it. Ask UL if students use it too.)</p>
+<ol>
+<li>On UL eLearning, tap <span class="kbd">Log in</span> (top-right).</li>
+<li>Tap <span class="kbd">UL Email</span>, if UL has told you to sign in this way.</li>
+<li>You'll be sent to a <b>Microsoft sign-in page</b>. That's normal (next lesson).</li>
+<li>After you sign in, you come back to Moodle. Check that <b>your own name</b> shows at the top. If not, ask OIT for help.</li>
+</ol>
+<div class="tip"><b>Don't type your password into this guide.</b> It is only for learning. Sign in on the real UL site.</div>
+<div class="note"><b>Good to know:</b> The UL Email button was seen on the UL login page. If yours looks different, follow the on-screen instructions.</div>
+<details class="selfcheck"><summary>Check your understanding</summary><p><b>Where should you enter your university password?</b></p><details><summary>Reveal answer</summary><p>Only on the real sign-in page that you open from the UL eLearning site. Never in this guide, and never from a link a stranger sends you.</p></details></details><label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#activate-email">← Previous lesson</a><a href="#microsoft-signin">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/login/index.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad" style="max-width:300px;margin:0 auto">
+<p class="h-mock" style="text-align:center">Log in to UL eLearning</p>
+
+
+
+<p class="muted" style="text-align:center;margin:14px 0 6px;font-size:.74rem">Log in using your account on:</p>
+<span class="mbtn pulse" style="display:block;text-align:center;background:#fff;color:#0b3f73;border:1.5px solid #0b3f73">✉ UL Email</span>
+</div>
+<span class="callout" style="right:10px;bottom:50px">② Tap UL Email</span>
+</div></div>
+<figcaption>The UL Email button observed on the public login page. This is a simplified drawing, not a screenshot.</figcaption>
+<button aria-label='Enlarge illustration for Log in with the "UL Email" button' class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="microsoft-signin" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Understand the Microsoft sign-in</h3>
+<p class="why">After tapping UL Email, a Microsoft page checks who you are. Here's what you may see and what to do.</p>
+<ol>
+<li><b>Sign in:</b> type your full UL email address and tap <span class="kbd">Next</span>.</li>
+<li><b>Enter password:</b> type your UL email password and tap <span class="kbd">Sign in</span>.</li>
+<li><b>Prove it's you (if asked):</b> use the phone or app you set up. Never share a code, and never approve a sign-in you didn't start.</li>
+<li><b>Stay signed in?</b> Tap <span class="kbd">Yes</span> only on your own phone. On shared or lab computers, tap <span class="kbd">No</span>.</li>
+<li><b>"Permissions requested"</b> (rare): read what it asks for. If you are not sure, stop and ask OIT. Don't accept anything you don't understand.</li>
+</ol>
+<div class="tip"><b>Check the address bar:</b> it should show 🔒 and exactly <b>login.microsoftonline.com</b>. Watch for fake look-alikes. If you end up on a different site, stop and ask OIT.</div>
+<div class="note"><b>Your screens may differ:</b> students may see different steps depending on how their account is set up.</div>
+<details class="selfcheck"><summary>Check your understanding</summary><p><b>An unexpected approval request arrives. What should you do?</b></p><details><summary>Reveal answer</summary><p>Say no (Deny). Never approve a sign-in you didn't start. Tell OIT if it keeps happening.</p></details></details><label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#login-ul-email">← Previous lesson</a><a href="#forgot-password">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url pulse round">🔒 <span>login.microsoftonline.com</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen" style="background:#f3f4f6"><div class="pad">
+<div style="background:#fff;border-radius:6px;padding:16px;max-width:280px;margin:0 auto;box-shadow:0 2px 8px rgba(0,0,0,.08)">
+<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px"><span style="width:14px;height:14px;background:#9aa2b1;display:inline-block;border-radius:2px"></span><b style="font-size:.78rem;color:#40485a">Microsoft</b></div>
+<div class="muted" style="font-size:.72rem">← jdoe@ul.example</div>
+<p class="h-mock" style="margin:4px 0 10px">Enter password</p>
+<div class="field focus">••••••••••</div>
+<span class="mlink" style="font-size:.74rem">Forgot my password</span>
+<div style="text-align:right;margin-top:10px"><span class="mbtn pulse" style="background:#1d5fbf;border-radius:2px">Sign in</span></div>
+</div>
+<div style="background:#fff;border-radius:6px;padding:10px 14px;max-width:280px;margin:10px auto 0;font-size:.74rem;box-shadow:0 2px 8px rgba(0,0,0,.08)">
+<b>Stay signed in?</b> <span class="muted">Shared computer? Choose No.</span>
+<div style="text-align:right;margin-top:6px"><span class="mbtn grey" style="border-radius:2px">No</span> <span class="mbtn" style="background:#1d5fbf;border-radius:2px">Yes</span></div>
+</div>
+</div></div></div>
+<figcaption>A simplified Microsoft sign-in. The address bar is the safety check.</figcaption>
+<button aria-label="Enlarge illustration for Understand the Microsoft sign-in" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="forgot-password" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Forgot your password?</h3>
+<p class="why">If you sign in with UL Email, you need to reset your <b>email password</b>. There is no separate Moodle password.</p>
+<ol>
+<li>On the Microsoft "Enter password" page, tap <span class="kbd">Forgot my password</span>.</li>
+<li>If self-service reset is turned on for your account, Microsoft will check it's you (a code to your phone or backup email) and let you choose a new password.</li>
+<li>If you see a message saying you can't reset it yourself, or you never added security information, <b>contact OIT</b> in person or through your college. Bring your student ID.</li>
+<li>Sign in again with the new password.</li>
+</ol>
+<div class="tip"><b>Avoid lock-outs:</b> After a few wrong tries your account may be blocked for a while. Wait, then type slowly with Caps Lock off.</div>
+<div class="warn"><b>Moodle's "Lost password?" link</b> usually won't reset a UL Email (Microsoft) password.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#microsoft-signin">← Previous lesson</a><a href="#change-password">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span>passwordreset.microsoftonline.com</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen" style="background:#f3f4f6"><div class="pad">
+<div style="background:#fff;border-radius:6px;padding:16px;max-width:290px;margin:0 auto;box-shadow:0 2px 8px rgba(0,0,0,.08)">
+<p class="h-mock">Get back into your account</p>
+<p class="muted" style="font-size:.74rem;margin:0 0 8px">Step 1 of 2: choose how to verify</p>
+<div class="radio on"><i></i>Text my mobile phone ***23</div>
+<div class="radio"><i></i>Email my backup address</div>
+<div class="field" style="margin-top:8px"><small>Code</small>482916</div>
+<div style="text-align:right"><span class="mbtn pulse" style="background:#1d5fbf;border-radius:2px">Next</span></div>
+</div>
+</div></div></div>
+<figcaption>Self-service reset only works if your account allows it.</figcaption>
+<button aria-label="Enlarge illustration for Forgot your password?" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="change-password" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Change your password</h3>
+<p class="why">Change your password if you think someone knows it, or when you're asked to replace a temporary one.</p>
+<ol>
+<li>Sign in to your Microsoft account page: <span class="kbd">myaccount.microsoft.com</span> (use your UL email).</li>
+<li>Find <b>Password</b> and tap <span class="kbd">Change password</span>.</li>
+<li>Type your <b>old password</b>, then a <b>new password</b> twice, and tap <span class="kbd">Submit</span>.</li>
+<li>Sign in to UL eLearning again with the new password.</li>
+</ol>
+<div class="tip"><b>Strong password idea:</b> three or four random words plus a number, e.g. <i>Mango-River-Chalk-27</i>. Don't use your name, ID number or birthday.</div>
+<div class="note"><b>Depends on UL:</b> if the university doesn't allow you to change it yourself, OIT can help.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#forgot-password">← Previous lesson</a><a href="#dashboard">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span>myaccount.microsoft.com</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">My Account</p>
+<div class="ccards">
+<div class="devcard"><b>👤 Overview</b><span class="muted">John Doe</span></div>
+<div class="devcard pulse"><b>🔑 Password</b><span class="mlink">Change password</span></div>
+<div class="devcard"><b>🛡 Security info</b><span class="muted">Update info</span></div>
+<div class="devcard"><b>💻 Devices</b><span class="muted">Manage</span></div>
+</div>
+</div></div></div>
+<figcaption>The Password card on your Microsoft account page.</figcaption>
+<button aria-label="Enlarge illustration for Change your password" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="dashboard" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Find your way around the Dashboard</h3>
+<p class="why">The Dashboard is your home page after logging in. Knowing the top bar saves you time every day.</p>
+<ul>
+<li><b>Home</b>: the main site page.</li>
+<li><b>Dashboard</b>: your upcoming deadlines (Timeline) and calendar.</li>
+<li><b>My courses</b>: every course you're registered in.</li>
+<li>🔔 <b>Bell</b>: notifications (new grades, replies, announcements).</li>
+<li>💬 <b>Speech bubble</b>: private messages.</li>
+<li><b>Your initials or photo</b>: Profile, Grades, Calendar, Private files, Preferences, Log out.</li>
+</ul>
+<div class="tip"><b>On a phone:</b> Home, Dashboard and My courses hide behind the <b>☰</b> button (top-left).</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#change-password">← Previous lesson</a><a href="#profile-privacy">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/my/</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar"><span class="site">UL eLearning</span><span class="links"><span>Home</span><span class="on">Dashboard</span><span class="pulse">My courses</span></span><span class="icons"><span class="bell">🔔<span class="dot">2</span></span><span>💬</span><span class="ava">JD</span></span></div>
+<div class="pad">
+<p class="h-mock">Hi, John! 👋</p>
+<div class="sec"><div class="sh">Timeline <span class="muted" style="margin-left:auto;font-weight:500;font-size:.7rem">Next 7 days ▾</span></div>
+<div class="tl-item" style="padding:7px 10px"><div class="tl-date">12<small>DEC</small></div><div><b>Essay 1 is due</b><br/><span class="muted" style="font-size:.72rem">ENGL 101 · Assignment</span></div></div>
+<div class="tl-item" style="padding:7px 10px;border:0"><div class="tl-date">15<small>DEC</small></div><div><b>Quiz 2 closes</b><br/><span class="muted" style="font-size:.72rem">MATH 101 · Quiz</span></div></div>
+</div>
+</div>
+</div></div>
+<figcaption>The Dashboard. Deadlines show in the Timeline.</figcaption>
+<button aria-label="Enlarge illustration for Find your way around the Dashboard" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="profile-privacy" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Your profile and privacy settings</h3>
+<p class="why">Make sure lecturers can recognize you, and control what other students can see about you.</p>
+<ol>
+<li>Tap your initials → <span class="kbd">Profile</span> → <span class="kbd">Edit profile</span>.</li>
+<li>Check your <b>name</b> is spelled correctly. Some details come from the university and can't be changed here.</li>
+<li><b>Email visibility:</b> choose <b>Hidden</b> if you can, unless UL tells you to use another setting.</li>
+<li><b>User picture</b> (optional): a clear, respectful photo of your face helps lecturers know you.</li>
+<li>Leave <b>phone, address and personal links empty</b> unless you're asked for them. Tap <span class="kbd">Update profile</span>.</li>
+<li>To read how your data is used, look for <b>Policies</b> or <b>Data retention summary</b> on your Profile page or at the bottom of the site.</li>
+</ol>
+<div class="warn"><b>Protect yourself:</b> Classmates in your courses can usually see your name and photo. Don't share your phone number, home address or ID number on your profile.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#dashboard">← Previous lesson</a><a href="#open-courses">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/user/edit.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar"><span class="site">UL eLearning</span><span class="icons"><span>🔔</span><span>💬</span><span class="ava pulse round">JD</span></span></div>
+<div class="menu"><div class="sel">Profile</div><div>Grades</div><div>Calendar</div><div>Private files</div><hr/><div>Preferences</div><hr/><div>Log out</div></div>
+<div class="pad">
+<p class="h-mock">Edit profile</p>
+<div class="field" style="max-width:52%"><small>First name</small>John</div>
+<div class="field pulse" style="max-width:52%;font-size:.72rem"><small>Email visibility</small>Hidden ▾</div>
+<div class="dropzone" style="max-width:52%;padding:8px;margin:0">📷 User picture</div>
+</div>
+</div></div>
+<figcaption>Open the menu under your initials, then Profile.</figcaption>
+<button aria-label="Enlarge illustration for Your profile and privacy settings" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<div class="next-part"><span></span><button class="btn btn-blue" data-next="p2" type="button">Next: Your courses →</button></div>
+</div>
+<!-- ================= PART 2 ================= -->
+<div class="part" data-desc="Find your courses, read announcements, get notes and videos, track progress." data-part="Your courses" id="p2" role="tabpanel">
+<p class="part-intro">Each subject you register for has its own course page. In this part you'll find your courses and learn how to use what's inside them.</p>
+<article class="step" data-src="general" id="open-courses" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Open your courses</h3>
+<p class="why">Go into the online classroom for each subject you're taking this semester.</p>
+<ol>
+<li>Tap <span class="kbd">My courses</span> in the top bar (☰ on a phone).</li>
+<li>You'll see a card for each course you're enrolled in.</li>
+<li>Tap a course card to open it.</li>
+</ol>
+<div class="tip"><b>Star your favorites:</b> tap <b>⋮</b> on a card → <b>Star this course</b> to keep it at the top.</div>
+<div class="note"><b>Course missing?</b> See the lesson "What to do when a course is missing" in Part 7.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#profile-privacy">← Previous lesson</a><a href="#search-courses">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/my/courses.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar"><span class="site">UL eLearning</span><span class="links"><span>Home</span><span>Dashboard</span><span class="on">My courses</span></span><span class="icons"><span>🔔</span><span class="ava">JD</span></span></div>
+<div class="pad">
+<p class="h-mock">My courses</p>
+<div class="ccards">
+<div class="ccard pulse"><div class="img" style="background:linear-gradient(135deg,#7fb3e8,#0f5ea8)"></div><div class="t">ENGL 101 – Freshman English<span>Example course</span></div></div>
+<div class="ccard"><div class="img" style="background:linear-gradient(135deg,#9ad8b3,#23794a)"></div><div class="t">MATH 101 – College Algebra<span>Example course</span></div></div>
+<div class="ccard"><div class="img" style="background:linear-gradient(135deg,#f6c58b,#c2410c)"></div><div class="t">BIOL 101 – General Biology<span>Example course</span></div></div>
+<div class="ccard"><div class="img" style="background:linear-gradient(135deg,#c8b5f0,#6a4bc4)"></div><div class="t">HIST 101 – African History<span>Example course</span></div></div>
+</div>
+</div>
+</div></div>
+<figcaption>Each card is one course. Course names here are examples.</figcaption>
+<button aria-label="Enlarge illustration for Open your courses" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="search-courses" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Search and filter your courses</h3>
+<p class="why">When you have many courses, or old ones from last semester, this helps you find the right one fast.</p>
+<ol>
+<li>On <b>My courses</b>, type part of the name or code (e.g. <i>MATH</i>) in the <span class="kbd">Search</span> box.</li>
+<li>Use the first drop-down to filter: <b>All</b>, <b>In progress</b>, <b>Future</b>, <b>Past</b>, <b>Starred</b>.</li>
+<li>Use <b>Sort</b> to order by course name or last accessed.</li>
+<li>Use <b>Card / List / Summary</b> to change the view. <b>List</b> is quickest on a phone.</li>
+</ol>
+<div class="tip"><b>Can't see a course?</b> Set the filter back to <b>All</b>. It may be hidden in Past or Removed from view.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#open-courses">← Previous lesson</a><a href="#course-page">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/my/courses.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar"><span class="site">UL eLearning</span><span class="icons"><span class="ava">JD</span></span></div>
+<div class="pad">
+<p class="h-mock">My courses</p>
+<div class="row" style="margin-bottom:10px">
+<span class="chip on pulse round">In progress ▾</span>
+<span class="search" style="flex:1;min-width:110px">🔍 MATH</span>
+<span class="chip">Sort ▾</span><span class="chip">List ▾</span>
+</div>
+<div class="sec">
+<div class="act" style="border:0"><span class="ic res">📘</span><b>MATH 101 – College Algebra</b><span class="meta">60% complete</span></div>
+<div class="act"><span class="ic res">📘</span><b>MATH 102 – Trigonometry</b><span class="meta">Future</span></div>
+</div>
+</div>
+</div></div>
+<figcaption>Filter, search and switch to List view.</figcaption>
+<button aria-label="Enlarge illustration for Search and filter your courses" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="course-page" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Understand a course page</h3>
+<p class="why">Every course is built from sections and items. The icon tells you what each item is.</p>
+<ul>
+<li><b>Sections</b>: usually by week or topic. Tap a section name to open or close it.</li>
+<li>📢 <b>Announcements</b>: news from your lecturer.</li>
+<li>📄 <b>File / Page / Book</b>: notes, slides, readings.</li>
+<li>🎥 <b>Video</b>: recorded lessons.</li>
+<li>📝 <b>Assignment</b>: work to hand in.</li>
+<li>✅ <b>Quiz</b>: a test you take online.</li>
+<li>💬 <b>Forum</b>: class discussion.</li>
+<li>🔗 <b>URL</b>: a link to another website (e.g. a live class).</li>
+</ul>
+<div class="tip"><b>Course index:</b> the ☰ side panel lists every section and item, which is handy on long courses.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#search-courses">← Previous lesson</a><a href="#announcements">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/course/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar"><span class="site">ENGL 101</span><span class="links"><span class="on">Course</span><span>Participants</span><span>Grades</span></span><span class="icons"><span class="ava">JD</span></span></div>
+<div class="pad">
+<div class="sec"><div class="sh">General</div>
+<div class="act"><span class="ic forum">📢</span>Announcements</div></div>
+<div class="sec pulse"><div class="sh">▾ Week 1 – Introduction</div>
+<div class="act"><span class="ic pdf">📄</span>Course outline<span class="meta">PDF · 220 KB</span></div>
+<div class="act"><span class="ic vid">🎥</span>Lecture 1 video</div>
+<div class="act"><span class="ic asg">📝</span>Essay 1<span class="meta">Due 12 Dec</span></div>
+<div class="act"><span class="ic quiz">✅</span>Quiz 1: Grammar basics</div>
+</div>
+</div>
+</div></div>
+<figcaption>A course page split into sections.</figcaption>
+<button aria-label="Enlarge illustration for Understand a course page" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="announcements" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Read course announcements</h3>
+<p class="why">Lecturers use Announcements for important news: changed deadlines, class times, exam information.</p>
+<ol>
+<li>Open a course. <b>Announcements</b> is usually the first item at the top.</li>
+<li>Tap it to see all posts, newest first. Tap a post title to read it fully.</li>
+<li>Copies are usually also sent to your <b>UL email</b> and appear in your 🔔 notifications.</li>
+</ol>
+<div class="tip"><b>Habit:</b> Check Announcements in every course at least <b>once a day</b>. "I didn't see it" is rarely accepted as an excuse.</div>
+<div class="note"><b>Can't reply?</b> That's normal. Usually only lecturers can post here. Ask questions in a class forum or by message.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#course-page">← Previous lesson</a><a href="#materials">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/forum/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">📢 Announcements</p>
+<div class="post pulse"><span class="ava" style="background:#0b3f73">AK</span><div><b>Essay 1 deadline extended to Monday</b><span class="when">by Dr. A. Kollie · Today, 8:10 AM</span><div>Because of the power outage on campus, you now have until Monday 11:59 PM.</div></div></div>
+<div class="post"><span class="ava" style="background:#0b3f73">AK</span><div><b>Welcome to ENGL 101</b><span class="when">by Dr. A. Kollie · 2 Dec</span><div>Please read the course outline in Week 1…</div></div></div>
+</div></div></div>
+<figcaption>The newest announcement is at the top.</figcaption>
+<button aria-label="Enlarge illustration for Read course announcements" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="materials" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Open and download course materials</h3>
+<p class="why">Get your notes and readings so you can study, even offline.</p>
+<ol>
+<li>Tap a file name, e.g. <b>Course outline</b>.</li>
+<li>It opens in your browser, or downloads automatically.</li>
+<li>To keep a copy, tap the <b>⬇ download</b> icon. Find it later in <b>Downloads</b> (see Part 6).</li>
+</ol>
+<div class="tip"><b>Save data:</b> check the size shown next to the file. <b>KB</b> is small, <b>MB</b> is bigger. Download large files on Wi-Fi.</div>
+<div class="tip"><b>Can't open it?</b> PDFs open in most phone browsers. Word files (.docx) open with Microsoft Word, WPS Office or Google Docs.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#announcements">← Previous lesson</a><a href="#videos">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span>…/pluginfile.php/course_outline.pdf</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar" style="background:#3a3f4a;color:#fff;border:0"><span>course_outline.pdf</span><span class="icons" style="color:#fff"><span>1 / 3</span><span class="pulse round" style="padding:0 6px">⬇</span><span>🖨</span></span></div>
+<div class="pad" style="background:#5a606c;min-height:220px">
+<div style="background:#fff;border-radius:4px;padding:16px;max-width:240px;margin:0 auto">
+<p style="font-weight:800;margin:0 0 4px;font-size:.84rem">ENGL 101 – Course Outline</p>
+<p class="muted" style="margin:0 0 10px;font-size:.7rem">Semester 1</p>
+<div style="height:6px;background:#e6e8ec;border-radius:3px;margin-bottom:6px"></div>
+<div style="height:6px;background:#e6e8ec;border-radius:3px;margin-bottom:6px;width:85%"></div>
+<div style="height:6px;background:#e6e8ec;border-radius:3px;margin-bottom:12px;width:70%"></div>
+<div style="height:6px;background:#e6e8ec;border-radius:3px;width:60%"></div>
+</div>
+</div>
+<span class="callout" style="right:14px;top:46px">Download here</span>
+</div></div>
+<figcaption>A PDF in the browser. The ⬇ button saves it.</figcaption>
+<button aria-label="Enlarge illustration for Open and download course materials" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="videos" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Watch lecture videos</h3>
+<p class="why">Some lecturers upload recorded lessons or link to videos. Learn to watch them without wasting data.</p>
+<ol>
+<li>Tap the video item (🎥) or link in the course.</li>
+<li>Tap <b>▶ Play</b>. Use the bar to skip, and <b>⛶</b> for full screen.</li>
+<li>If there's a <b>⚙ Settings</b> button, lower the quality (e.g. <b>360p</b> or <b>240p</b>) to use less data.</li>
+<li>If the video can be downloaded, download it once on Wi-Fi and watch it many times offline.</li>
+</ol>
+<div class="tip"><b>Study tip:</b> Pause to take notes, and replay hard parts. That's the big advantage over a live lecture.</div>
+<div class="warn"><b>Data warning:</b> one hour of video can use hundreds of MB. Check your bundle before you start.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#materials">← Previous lesson</a><a href="#completion">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/resource/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">🎥 Lecture 1 – Parts of speech</p>
+<div class="video"><div class="play">▶</div>
+<div class="ctrls"><span>▶</span><span>12:40 / 41:05</span><span class="bar"><i></i></span><span class="pulse round" style="padding:0 4px">⚙ 360p</span><span>⛶</span></div>
+</div>
+<p class="muted" style="font-size:.72rem;margin:8px 0 0">Lower quality = less data. Most lectures are still clear at 360p.</p>
+</div></div></div>
+<figcaption>Lower the quality with the ⚙ button to save data.</figcaption>
+<button aria-label="Enlarge illustration for Watch lecture videos" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="completion" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Understand activity completion and progress</h3>
+<p class="why">Many courses show what you've finished and what's still to do, like a checklist for each subject.</p>
+<ul>
+<li><span class="status ok">Done: View</span> Moodle marked it done by itself because you opened it.</li>
+<li><span class="status wait">To do: Submit</span> You still need to do what it says (here: hand in your work).</li>
+<li><span class="kbd">Mark as done</span> Some items have this button. Tap it yourself when finished.</li>
+<li>On <b>My courses</b>, a percentage such as <b>60% complete</b> shows your progress in that course.</li>
+</ul>
+<div class="note"><b>Varies by course:</b> lecturers choose whether to use completion tracking. Some courses won't show it at all. Completion is a guide, not your grade.</div>
+<div class="tip"><b>Locked item?</b> A 🔒 note like "Not available unless: you complete Quiz 1" means you must finish something else first.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#videos">← Previous lesson</a><a href="#prepare-upload">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/course/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<div class="row" style="margin-bottom:8px"><p class="h-mock" style="margin:0">ENGL 101</p><span class="muted" style="font-size:.72rem">60% complete<div class="pbar" style="width:90px"><i style="width:60%"></i></div></span></div>
+<div class="sec"><div class="sh">Week 1 – Introduction</div>
+<div class="act"><span class="ic pdf">📄</span>Course outline<span class="cmp done">✓ Done: View</span></div>
+<div class="act"><span class="ic vid">🎥</span>Lecture 1 video<span class="mbtn grey pulse" style="margin-left:auto;padding:2px 8px;font-size:.66rem">Mark as done</span></div>
+<div class="act"><span class="ic asg">📝</span>Essay 1<span class="cmp todo">To do: Submit</span></div>
+<div class="act" style="opacity:.7"><span class="ic quiz">✅</span>Quiz 2<span class="meta">🔒 After Quiz 1</span></div>
+</div>
+</div></div></div>
+<figcaption>Green = done. Grey = still to do.</figcaption>
+<button aria-label="Enlarge illustration for Understand activity completion and progress" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<div class="next-part"><button class="btn btn-plain" data-next="p1" type="button">← Getting in</button><button class="btn btn-blue" data-next="p3" type="button">Next: Doing your work →</button></div>
+</div>
+<!-- ================= PART 3 ================= -->
+<div class="part" data-desc="Assignments, quizzes, discussions, grades and feedback." data-part="Doing your work" id="p3" role="tabpanel">
+<p class="part-intro">This is where you earn your marks. Read each assignment and quiz carefully. Your lecturer's instructions always come first.</p>
+<article class="step" data-src="general" id="prepare-upload" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Prepare your assignment for upload</h3>
+<p class="why">Most upload problems happen before you even open Moodle. Use this checklist first.</p>
+<ol>
+<li><b>Read the instructions:</b> word count, required format (e.g. PDF only), due date and time.</li>
+<li><b>Check the file type:</b> the upload box lists <b>Accepted file types</b>. Convert to PDF if needed (Part 6).</li>
+<li><b>Check the size:</b> compare your file with the <b>Maximum file size</b> shown. Shrink it if it's too big (Part 6).</li>
+<li><b>Name it clearly</b>, e.g. <i>ENGL101_Essay1_Doe_John.pdf</i> (Part 6).</li>
+<li><b>Open the file once</b> to check it's the right, finished version and all pages are readable.</li>
+<li><b>Back it up</b>: keep a copy on your device and email one to yourself.</li>
+</ol>
+<div class="tip"><b>Plan ahead:</b> aim to finish a day early so power cuts or slow internet can't make you late.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#completion">← Previous lesson</a><a href="#submit-file">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="phone"><div class="notch"></div>
+<div class="pscreen">
+<div class="pbar-top"><span>9:41</span><span>📶 🔋</span></div>
+<p class="h-mock">Before you upload ✔</p>
+<div class="filerow"><span class="status ok">✓</span>Read the instructions</div>
+<div class="filerow"><span class="status ok">✓</span>File type: <b>PDF</b></div>
+<div class="filerow pulse"><span class="status ok">✓</span>Size: 1.2 MB <span class="muted">(max 5 MB)</span></div>
+<div class="filerow"><span class="status ok">✓</span>Clear file name</div>
+<div class="filerow"><span class="status ok">✓</span>Opened &amp; checked</div>
+<div class="filerow"><span class="status ok">✓</span>Backup copy saved</div>
+<div class="filerow" style="margin-top:8px;border:0"><span class="fi pdf">PDF</span><span style="font-size:.7rem">ENGL101_Essay1_Doe_John.pdf</span></div>
+<span class="badge-ill">Example illustration</span>
+</div></div>
+<figcaption>Check every item before you upload.</figcaption>
+<button aria-label="Enlarge illustration for Prepare your assignment for upload" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="submit-file" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Submit a file assignment</h3>
+<p class="why">Hand in a document (essay, report, scanned work) to your lecturer through Moodle.</p>
+<ol>
+<li>Open the assignment (📝). Read the instructions and <b>due date</b>.</li>
+<li>Tap <span class="kbd">Add submission</span>.</li>
+<li>Drag your file into the box, <b>or</b> tap the box → <b>Upload a file</b> → <b>Choose file</b> → <b>Upload this file</b>.</li>
+<li>Tap <span class="kbd">Save changes</span>.</li>
+<li>If you see <span class="kbd">Submit assignment</span>, tap it, check the box saying the work is your own (if shown), and tap <span class="kbd">Continue</span>. Until you do this, your work is not handed in.</li>
+</ol>
+<div class="tip"><b>Check it worked:</b> the status must say <b>"Submitted for grading"</b>. "Draft (not submitted)" means you're not finished.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#prepare-upload">← Previous lesson</a><a href="#online-text">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/assign/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">Essay 1: My first week at UL</p>
+<p class="sub-mock" style="margin:0 0 6px">Due: Friday, 12 December, 11:59 PM</p>
+<p class="muted" style="font-size:.68rem;margin:0">Maximum file size: 5 MB · Accepted: .pdf .docx</p>
+<div class="dropzone pulse"><div class="big">⬆</div>Drag and drop your file here<br/><span class="mlink">or tap to choose a file</span></div>
+<div class="act" style="border:1px solid #e3e6eb;border-radius:8px;margin-bottom:12px"><span class="ic pdf">📄</span>ENGL101_Essay1_Doe_John.pdf<span class="meta">1.2 MB</span></div>
+<span class="mbtn">Save changes</span> <span class="mbtn grey">Cancel</span>
+</div></div></div>
+<figcaption>Add your file, then Save changes (and Submit if shown).</figcaption>
+<button aria-label="Enlarge illustration for Submit a file assignment" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="online-text" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Submit an online-text assignment</h3>
+<p class="why">Some assignments ask you to type your answer straight into Moodle instead of uploading a file.</p>
+<ol>
+<li>Open the assignment and tap <span class="kbd">Add submission</span>.</li>
+<li>Type in the <b>Online text</b> box. Use the toolbar for <b>B</b> bold, <i>I</i> italic and lists.</li>
+<li>Tap <span class="kbd">Save changes</span> <b>often</b>.</li>
+<li>When finished, tap <span class="kbd">Submit assignment</span> if that button appears.</li>
+</ol>
+<div class="warn"><b>Don't lose your work:</b> long answers can vanish if your connection drops before you save. Write in a notes or Word app first, then copy and paste it in.</div>
+<div class="tip"><b>Word count:</b> Moodle often shows a word count under the box. Check it against the limit.</div>
+<details class="selfcheck"><summary>Check your understanding</summary><p><b>What is the safest way to prepare a long answer?</b></p><details><summary>Reveal answer</summary><p>Write it in a notes or document app first and save it. Then paste it into Moodle, save, and check the status.</p></details></details><label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#submit-file">← Previous lesson</a><a href="#submission-status">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/assign/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">Reflection: My study goals</p>
+<div class="editor"><div class="tb"><span>B</span><i>I</i><span>☰</span><span>🔗</span><span style="margin-left:auto">↶ ↷</span></div>
+<div class="body">This semester my main goal is to improve my academic writing. I plan to read one article every week and…<span style="border-left:2px solid #0f6cbf;margin-left:1px"></span></div></div>
+<p class="muted" style="font-size:.7rem;margin:-6px 0 10px">Words: 42 / 300</p>
+<span class="mbtn pulse">Save changes</span> <span class="mbtn grey">Cancel</span>
+</div></div></div>
+<figcaption>Type, then Save changes often.</figcaption>
+<button aria-label="Enlarge illustration for Submit an online-text assignment" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="submission-status" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Check your submission status</h3>
+<p class="why">Make sure your work really arrived. This is your proof.</p>
+<ul>
+<li><b>Submission status</b>: should say <span class="status ok">Submitted for grading</span>.</li>
+<li><b>Grading status</b>: "Not graded" until your lecturer marks it.</li>
+<li><b>Time remaining</b>: time left before the deadline, or how late it was.</li>
+<li><b>File submissions</b>: tap your file to check it's the right one.</li>
+</ul>
+<div class="tip"><b>Keep proof:</b> take a screenshot of this table showing "Submitted for grading" (screenshots: Part 6).</div>
+<details class="selfcheck"><summary>Check your understanding</summary><p><b>Your assignment says Draft (not submitted). Is it finished?</b></p><details><summary>Reveal answer</summary><p>No. Tap <b>Submit assignment</b> and confirm. It is finished only when the status says <b>Submitted for grading</b>.</p></details></details><label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#online-text">← Previous lesson</a><a href="#edit-resubmit">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/assign/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">Submission status</p>
+<table class="tbl">
+<tr><th>Submission status</th><td class="pulse"><span class="status ok">Submitted for grading</span></td></tr>
+<tr><th>Grading status</th><td>Not graded</td></tr>
+<tr><th>Time remaining</th><td>2 days 4 hours</td></tr>
+<tr><th>Last modified</th><td>Wed, 10 Dec, 3:14 PM</td></tr>
+<tr><th>File submissions</th><td><span class="mlink">📄 ENGL101_Essay1_Doe_John.pdf</span></td></tr>
+</table>
+</div></div></div>
+<figcaption>Green "Submitted for grading" means you're done.</figcaption>
+<button aria-label="Enlarge illustration for Check your submission status" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="edit-resubmit" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Edit or resubmit an assignment</h3>
+<p class="why">Uploaded the wrong file or found a mistake? You may be able to fix it before the deadline.</p>
+<ol>
+<li>Open the assignment. If you see <span class="kbd">Edit submission</span>, tap it.</li>
+<li>Tap the old file → <span class="kbd">Delete</span>, then add the correct file. Or edit your online text.</li>
+<li>Tap <span class="kbd">Save changes</span> and check the status again.</li>
+<li><b>No Edit button?</b> You probably already pressed "Submit assignment", or the deadline passed. Message your lecturer politely and ask them to <b>"revert the submission to draft"</b>.</li>
+</ol>
+<div class="note"><b>Varies:</b> lecturers decide if edits or extra attempts are allowed. Some assignments allow only one submission.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#submission-status">← Previous lesson</a><a href="#take-quiz">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/assign/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">Essay 1: My first week at UL</p>
+<table class="tbl" style="margin-bottom:12px">
+<tr><th>Submission status</th><td><span class="status wait">Draft (not submitted)</span></td></tr>
+<tr><th>File submissions</th><td>📄 Essay1_OLD_version.docx</td></tr>
+</table>
+<div class="row"><span><span class="mbtn grey pulse">Edit submission</span> <span class="mbtn grey">Remove submission</span></span></div>
+<p class="muted" style="font-size:.72rem;margin:12px 0 6px">When you're sure it's final:</p>
+<span class="mbtn">Submit assignment</span>
+</div></div></div>
+<figcaption>Fix the file with Edit submission, then submit.</figcaption>
+<button aria-label="Enlarge illustration for Edit or resubmit an assignment" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="take-quiz" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Take a quiz</h3>
+<p class="why">Answer online questions set by your lecturer, from short practice quizzes to graded tests.</p>
+<ol>
+<li>Open the quiz (✅). Read the information: <b>opens/closes</b>, <b>time limit</b>, <b>attempts allowed</b>.</li>
+<li>Tap <span class="kbd">Attempt quiz</span> (and <span class="kbd">Start attempt</span> if asked).</li>
+<li>Answer each question, then tap <span class="kbd">Next page</span>. You may be able to tap the numbered boxes to jump between questions. Some quizzes make you go in order and won't let you go back.</li>
+<li>Tap <span class="kbd">Finish attempt…</span> to see a summary. Check for questions marked "Not yet answered" and go back to them if the quiz allows it.</li>
+<li>Tap <span class="kbd">Submit all and finish</span>, then confirm.</li>
+</ol>
+<div class="tip"><b>Flag questions</b> you're unsure about (🚩 "Flag question") so you can find them quickly before submitting.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#edit-resubmit">← Previous lesson</a><a href="#timed-quiz">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/quiz/attempt.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<div class="row" style="margin-bottom:8px"><div class="qnav"><span class="ans">1</span><span class="cur">2</span><span>3</span><span>4</span><span>5</span></div><span class="muted" style="font-size:.7rem">Finish attempt…</span></div>
+<div class="q"><div class="qh">Question 2 · Not yet answered · Marked out of 1.00 · 🚩 Flag question</div>
+<b>Choose the correct sentence:</b>
+<div class="radio"><i></i>She don't like rice.</div>
+<div class="radio on"><i></i>She doesn't like rice.</div>
+<div class="radio"><i></i>She not like rice.</div>
+</div>
+<div class="row"><span class="mbtn grey">Previous page</span><span class="mbtn pulse">Next page</span></div>
+</div></div></div>
+<figcaption>Answer, then go to the next page.</figcaption>
+<button aria-label="Enlarge illustration for Take a quiz" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="timed-quiz" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Understand timed quizzes</h3>
+<p class="why">Many tests have a time limit. Know how the clock works so you're never surprised.</p>
+<ul>
+<li>The <b>timer starts</b> when you tap "Start attempt", and <b>keeps running</b> even if you close the page, lose internet or your phone dies.</li>
+<li>The <b>Time left</b> box shows how long remains. It may change color near the end.</li>
+<li>When time runs out, depending on the lecturer's setting, your answers are <b>submitted automatically</b>, or you get a short grace period, or the attempt doesn't count. Read the quiz information to know which.</li>
+<li>The quiz also has a <b>close date</b>. Starting late gives you less time.</li>
+</ul>
+<div class="warn"><b>Before you start:</b> charge your device, check your data, close other apps, use <b>one tab only</b>, and sit somewhere quiet.</div>
+<div class="tip"><b>If disconnected:</b> follow Part 7, "Internet cut off during a quiz".</div>
+<details class="selfcheck"><summary>Check your understanding</summary><p><b>Does the timer stop if the internet disconnects?</b></p><details><summary>Reveal answer</summary><p>No. The timer keeps running. Reconnect fast, check your answers are still there, and follow your lecturer's rules.</p></details></details><label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#take-quiz">← Previous lesson</a><a href="#quiz-review">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/quiz/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">Midterm Test</p>
+<table class="tbl" style="margin-bottom:10px">
+<tr><th>Opens</th><td>Mon, 15 Dec, 9:00 AM</td></tr>
+<tr><th>Closes</th><td>Mon, 15 Dec, 11:00 AM</td></tr>
+<tr><th>Time limit</th><td class="pulse"><b>45 mins</b></td></tr>
+<tr><th>Attempts allowed</th><td>1</td></tr>
+</table>
+<div class="msg-card"><b>Start attempt</b><br/><span class="muted">This quiz has a time limit of 45 mins. Time will count down from the moment you start your attempt and you must submit before it expires.</span>
+<div style="text-align:right;margin-top:6px"><span class="mbtn grey">Cancel</span> <span class="mbtn">Start attempt</span></div></div>
+</div></div></div>
+<figcaption>Read the time limit and attempts before you start.</figcaption>
+<button aria-label="Enlarge illustration for Understand timed quizzes" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="quiz-review" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Review quiz results, answers and feedback</h3>
+<p class="why">Learn from your mistakes by seeing what you got right and wrong.</p>
+<ol>
+<li>Open the quiz again. Your <b>attempts</b> and marks appear in a table.</li>
+<li>Tap <span class="kbd">Review</span> next to an attempt.</li>
+<li>Green ✓ = correct, red ✗ = incorrect. Read any <b>feedback</b> under each question.</li>
+<li>Tap <span class="kbd">Finish review</span> when done.</li>
+</ol>
+<div class="note"><b>Can't see answers yet?</b> Lecturers choose <b>when</b> to show marks, correct answers and feedback. It's often only after the quiz closes for everyone.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#timed-quiz">← Previous lesson</a><a href="#forum">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/quiz/review.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<div class="row" style="margin-bottom:8px"><p class="h-mock" style="margin:0">Quiz 1 – Review</p><span class="status ok pulse">Grade 8.00 / 10.00</span></div>
+<div class="q right"><div class="qh">Question 1 · Correct · Mark 1.00 out of 1.00</div><b>She ___ like rice.</b> ✓ doesn't</div>
+<div class="q wrong"><div class="qh">Question 2 · Incorrect · Mark 0.00 out of 1.00</div><b>Plural of "child"?</b> ✗ childs
+                <div class="fb b">The correct answer is: children. Irregular plurals don't add "s".</div></div>
+</div></div></div>
+<figcaption>Green is correct; red shows the right answer and feedback.</figcaption>
+<button aria-label="Enlarge illustration for Review quiz results, answers and feedback" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="forum" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Join a forum discussion</h3>
+<p class="why">Forums are class discussions in writing. Lecturers often grade your participation.</p>
+<ol>
+<li>Open a forum (💬).</li>
+<li>To start a topic, tap <span class="kbd">Add discussion topic</span>, write a <b>Subject</b> and <b>Message</b>, then <span class="kbd">Post to forum</span>.</li>
+<li>To answer someone, open their post and tap <span class="kbd">Reply</span>.</li>
+<li>You can usually <b>edit</b> your post for about 30 minutes after posting.</li>
+</ol>
+<div class="tip"><b>Good posts</b> answer the question, give a reason or example, and respond kindly to others. Use proper English, not text-speak.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#quiz-review">← Previous lesson</a><a href="#grades">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/forum/discuss.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<div class="row" style="margin-bottom:10px"><p class="h-mock" style="margin:0">Introduce yourself</p><span class="mbtn">Add discussion topic</span></div>
+<div class="post"><span class="ava" style="background:#23794a">MK</span><div><b>Hello from Gbarnga!</b><span class="when">by Mary K. · Mon, 8 Dec</span><div>I'm studying Biology and I love football. ⚽</div><div style="text-align:right;margin-top:4px"><span class="mlink pulse" style="padding:0 6px">Reply</span></div></div></div>
+<div class="post reply"><span class="ava">JD</span><div><b>Re: Hello from Gbarnga!</b><span class="when">by John D. · Mon, 8 Dec</span><div>Welcome Mary! I'm from Monrovia.</div></div></div>
+</div></div></div>
+<figcaption>Tap Reply under a post to answer it.</figcaption>
+<button aria-label="Enlarge illustration for Join a forum discussion" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="grades" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>See your grades and feedback</h3>
+<p class="why">Check your marks and read your lecturer's comments so you can improve.</p>
+<ol>
+<li>Inside a course, tap <span class="kbd">Grades</span> in the course menu, <b>or</b> tap your initials → <span class="kbd">Grades</span> for all courses.</li>
+<li>Tap an item name to see the full <b>feedback</b>, including any comments or files the lecturer attached.</li>
+</ol>
+<div class="tip"><b>"–"</b> means not marked yet. Some grades stay hidden until the lecturer releases them.</div>
+<div class="note"><b>Important:</b> Moodle shows your coursework marks. Your <b>final, official</b> results come from the university's records.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#forum">← Previous lesson</a><a href="#deadlines">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/grade/report/user</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar"><span class="site">ENGL 101</span><span class="links"><span>Course</span><span>Participants</span><span class="on pulse">Grades</span></span><span class="icons"><span class="ava">JD</span></span></div>
+<div class="pad">
+<p class="h-mock">User report</p>
+<table class="tbl">
+<tr><th>Grade item</th><th>Grade</th><th>Feedback</th></tr>
+<tr><td>📝 Essay 1</td><td><b>17 / 20</b></td><td>Good ideas, check spelling.</td></tr>
+<tr><td>✅ Quiz 1</td><td><b>8 / 10</b></td><td>–</td></tr>
+<tr><td>📝 Essay 2</td><td>–</td><td>–</td></tr>
+<tr><th>Course total</th><th>25 / 30</th><th></th></tr>
+</table>
+</div>
+</div></div>
+<figcaption>Your marks and the lecturer's comments.</figcaption>
+<button aria-label="Enlarge illustration for See your grades and feedback" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<div class="next-part"><button class="btn btn-plain" data-next="p2" type="button">← Your courses</button><button class="btn btn-blue" data-next="p4" type="button">Next: Staying on track →</button></div>
+</div>
+<!-- ================= PART 4 ================= -->
+<div class="part" data-desc="Deadlines, reminders, alerts, messages, files, the app and offline study." data-part="Staying on track" id="p4" role="tabpanel">
+<p class="part-intro">Successful online students are organized. These tools help you never miss a deadline and keep studying even when the internet is poor.</p>
+<article class="step" data-src="general" id="deadlines" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Never miss a deadline</h3>
+<p class="why">See everything that's due across all your courses in one place.</p>
+<ul>
+<li><b>Timeline</b> (on your Dashboard) lists what's due next. Set it to <b>Next 7 days</b> or <b>Overdue</b>.</li>
+<li><b>Calendar</b> (initials menu → Calendar) shows all due dates by month.</li>
+<li>🔔 <b>Notifications</b>: a red number means something new. Tap the bell to see it.</li>
+</ul>
+<div class="tip"><b>Daily habit:</b> spend 5 minutes on Moodle every day: Timeline, bell, then Announcements.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#grades">← Previous lesson</a><a href="#calendar-reminders">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/my/</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar"><span class="site">UL eLearning</span><span class="icons"><span class="bell pulse round" style="padding:0 4px">🔔<span class="dot">3</span></span><span>💬</span><span class="ava">JD</span></span></div>
+<div class="menu" style="width:210px">
+<div style="font-weight:700">Notifications</div><hr/>
+<div class="sel">📝 Essay 1 has been graded</div>
+<div>💬 Mary replied to your post</div>
+<div>📢 New announcement in MATH 101</div>
+</div>
+<div class="pad">
+<p class="h-mock">Timeline</p>
+<div class="tl-item"><div class="tl-date">12<small>DEC</small></div><div><b>Essay 1 due</b><br/><span class="muted" style="font-size:.72rem">ENGL 101</span></div></div>
+<div class="tl-item"><div class="tl-date">15<small>DEC</small></div><div><b>Quiz 2 closes</b><br/><span class="muted" style="font-size:.72rem">MATH 101</span></div></div>
+<div class="tl-item" style="border:0"><div class="tl-date">19<small>DEC</small></div><div><b>Lab report due</b><br/><span class="muted" style="font-size:.72rem">BIOL 101</span></div></div>
+</div>
+</div></div>
+<figcaption>Tap the bell to see what's new.</figcaption>
+<button aria-label="Enlarge illustration for Never miss a deadline" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="calendar-reminders" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Add personal reminders to the calendar</h3>
+<p class="why">Add your own events, like study group meetings or "start Essay 2", next to your course deadlines.</p>
+<ol>
+<li>Tap your initials → <span class="kbd">Calendar</span>.</li>
+<li>Tap <span class="kbd">New event</span>.</li>
+<li>Type an <b>Event title</b> (e.g. <i>Start Essay 2</i>), choose the <b>date and time</b>.</li>
+<li>Make sure <b>Type of event</b> is <b>User</b> (private, only you can see it).</li>
+<li>Tap <span class="kbd">Save</span>.</li>
+</ol>
+<div class="tip"><b>Smart trick:</b> set your own reminder <b>2 days before</b> each real deadline.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#deadlines">← Previous lesson</a><a href="#notification-prefs">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/calendar/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<div class="row" style="margin-bottom:8px"><p class="h-mock" style="margin:0">December</p><span class="mbtn pulse">New event</span></div>
+<div class="msg-card" style="box-shadow:0 10px 24px -12px rgba(0,0,0,.35)">
+<b>New event</b>
+<div class="field focus" style="margin-top:12px"><small>Event title</small>Start Essay 2</div>
+<div class="field"><small>Date</small>10 December 2026 · 16:00</div>
+<div class="field"><small>Type of event</small>User ▾</div>
+<div style="text-align:right"><span class="mbtn">Save</span></div>
+</div>
+</div></div></div>
+<figcaption>"User" events are private reminders for you only.</figcaption>
+<button aria-label="Enlarge illustration for Add personal reminders to the calendar" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="notification-prefs" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Manage notification preferences</h3>
+<p class="why">Choose which alerts you get and where (in Moodle, by email or on the app), so you see what matters.</p>
+<ol>
+<li>Tap your initials → <span class="kbd">Preferences</span> → <span class="kbd">Notification preferences</span>.</li>
+<li>For each type (e.g. <b>Assignment notifications</b>, <b>Forum posts</b>), switch <b>Web</b>, <b>Email</b> or <b>Mobile</b> on or off.</li>
+<li>Keep <b>Assignment</b>, <b>Quiz</b> and <b>Announcement</b> alerts <b>on</b>.</li>
+<li>Also check <span class="kbd">Message preferences</span> to choose who can message you.</li>
+</ol>
+<div class="note"><b>Varies:</b> some notifications are required by the university and can't be switched off.</div>
+<div class="tip"><b>Too many emails?</b> Turn off email for busy forums, not for announcements.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#calendar-reminders">← Previous lesson</a><a href="#messages">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/message/notificationpreferences.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">Notification preferences</p>
+<table class="tbl">
+<tr><th></th><th>Web</th><th>Email</th><th>Mobile</th></tr>
+<tr><td>Assignment notifications</td><td><span class="toggle on"></span></td><td class="pulse"><span class="toggle on"></span></td><td><span class="toggle on"></span></td></tr>
+<tr><td>Quiz notifications</td><td><span class="toggle on"></span></td><td><span class="toggle on"></span></td><td><span class="toggle on"></span></td></tr>
+<tr><td>Announcements</td><td><span class="toggle on"></span></td><td><span class="toggle on"></span></td><td><span class="toggle on"></span></td></tr>
+<tr><td>Forum posts (busy)</td><td><span class="toggle on"></span></td><td><span class="toggle"></span></td><td><span class="toggle"></span></td></tr>
+</table>
+</div></div></div>
+<figcaption>Blue toggle = on. Keep important alerts on.</figcaption>
+<button aria-label="Enlarge illustration for Manage notification preferences" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="messages" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Message your lecturer or classmates</h3>
+<p class="why">Ask a private question, politely and clearly.</p>
+<ol>
+<li>Tap the 💬 <b>speech bubble</b> in the top bar.</li>
+<li>Search for a name, or open a course → <b>Participants</b> → tap a person → <span class="kbd">Message</span>.</li>
+<li>Type your message and tap <span class="kbd">Send ➤</span>.</li>
+</ol>
+<div class="tip"><b>Write professionally:</b> greet properly ("Good morning Dr. Kollie"), give your <b>full name, ID and course/section</b>, ask one clear question, and say thank you. See "Learn well online" for a template.</div>
+<div class="note"><b>Be patient:</b> lecturers have many students. Give them a day or two to reply. If a deadline is very close, say so in your message. Don't send the same message many times.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#notification-prefs">← Previous lesson</a><a href="#private-files">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/message/index.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar"><span class="site">UL eLearning</span><span class="icons"><span>🔔</span><span class="pulse round" style="padding:0 4px">💬</span><span class="ava">JD</span></span></div>
+<div class="pad" style="opacity:.35"><p class="h-mock">Dashboard</p><div class="sec" style="height:120px"></div></div>
+<div class="drawer">
+<b style="font-size:.8rem">Dr. A. Kollie</b><div class="muted" style="font-size:.66rem;margin-bottom:6px">Lecturer · ENGL 101</div>
+<div class="bubble me">Good morning Dr. Kollie. I'm John Doe (ID 0000000), ENGL 101 Section 3. Should Essay 1 be typed or handwritten? Thank you.</div>
+<div class="bubble">Good morning John. Typed please, uploaded as PDF.</div>
+<div class="field" style="margin:8px 0 0;font-size:.74rem">Write a message… <span style="float:right;color:var(--m-blue)">➤</span></div>
+</div>
+</div></div>
+<figcaption>Messages open in a side panel.</figcaption>
+<button aria-label="Enlarge illustration for Message your lecturer or classmates" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="private-files" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Use private files</h3>
+<p class="why">Private files is your personal storage space in Moodle. Upload a file once on good internet, then attach it to assignments later.</p>
+<ol>
+<li>Tap your initials → <span class="kbd">Private files</span>.</li>
+<li>Drag a file into the box, or tap <b>📄 Add…</b> → <b>Upload a file</b>.</li>
+<li>Tap <span class="kbd">Save changes</span>.</li>
+<li>When submitting an assignment, open the file picker and choose <b>Private files</b> on the left to pick it.</li>
+</ol>
+<div class="note"><b>Depends on UL:</b> if "Private files" isn't in your menu, the university hasn't turned it on. Storage space is limited.</div>
+<div class="warn"><b>Not a backup:</b> keep your own copies too. Private files aren't visible to lecturers.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#messages">← Previous lesson</a><a href="#moodle-app">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/user/files.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">Private files</p>
+<p class="muted" style="font-size:.68rem;margin:-6px 0 8px">Maximum size for new files: 10 MB · used 3.4 MB</p>
+<div class="row" style="margin-bottom:8px"><span class="mbtn grey pulse">📄 Add…</span><span class="mbtn grey">📁</span></div>
+<div class="sec">
+<div class="filerow" style="padding:6px 10px"><span class="fi dir">📁</span>ENGL101</div>
+<div class="filerow" style="padding:6px 10px"><span class="fi pdf">PDF</span>ENGL101_Essay1_Doe_John.pdf</div>
+<div class="filerow" style="padding:6px 10px;border:0"><span class="fi doc">DOC</span>BIOL101_LabReport_Doe_John.docx</div>
+</div>
+<span class="mbtn">Save changes</span>
+</div></div></div>
+<figcaption>Your own storage area inside Moodle.</figcaption>
+<button aria-label="Enlarge illustration for Use private files" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="moodle-app" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Use the Moodle app on your phone</h3>
+<p class="why">The free official app makes Moodle easier on small screens and can save content for offline use.</p>
+<ol>
+<li>Install <b>Moodle</b> (by <b>Moodle Pty Ltd</b>) from Google Play or the App Store. Check the publisher name; avoid copycat apps.</li>
+<li>Open it and type <span class="kbd">elearning.ul.edu.lr</span> as "Your site", then tap <span class="kbd">Connect to your site</span>.</li>
+<li>Choose <b>UL Email</b> and sign in as usual. The app may open a browser window for the Microsoft sign-in.</li>
+</ol>
+<div class="note"><b>Depends on UL:</b> the university must allow the app. If it says the site isn't available for the app, use Chrome or Safari instead. It works the same.</div>
+<div class="note"><b>Not fully checked:</b> we have seen staff use the app on Android. We have not yet checked student sign-in, iPhones, or offline use at UL.</div><label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#private-files">← Previous lesson</a><a href="#offline-study">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="phone"><div class="notch"></div>
+<div class="pscreen" style="text-align:center">
+<div class="pbar-top"><span>9:41</span><span>📶 🔋</span></div>
+<div class="appicon">m</div>
+<p class="h-mock" style="margin-bottom:4px">Moodle app</p>
+<p class="sub-mock" style="margin:0 0 16px">Connect to Moodle</p>
+<div class="field focus" style="text-align:left"><small>Your site</small><span class="moodle-host">elearning.ul.edu.lr</span></div>
+<span class="mbtn pulse" style="display:block">Connect to your site</span>
+<span class="badge-ill">Example illustration</span>
+</div></div>
+<figcaption>Enter the UL eLearning address in the app.</figcaption>
+<button aria-label="Enlarge illustration for Use the Moodle app on your phone" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="offline-study" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Download course content for offline study</h3>
+<p class="why">Download when you have Wi-Fi or a good signal, then study at home without using data.</p>
+<ol>
+<li><b>In the Moodle app:</b> open a course and tap <b>☁⬇</b> (download) next to a section or file, or use the course menu → <b>Download course</b>.</li>
+<li>Downloaded items show a ✓ and open without internet.</li>
+<li><b>In a browser:</b> some courses have <b>More → Download course content</b>, which saves everything as one <b>.zip</b> file. Otherwise, download files one by one.</li>
+<li>Open a .zip by tapping it in your Files app and choosing <b>Extract</b>.</li>
+</ol>
+<div class="note"><b>Varies:</b> the "Download course content" option only appears if the university and lecturer allow it.</div>
+<div class="warn"><b>Go back online</b> regularly. New announcements and deadlines don't download themselves, and quizzes and uploads need internet.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#moodle-app">← Previous lesson</a><a href="#logout">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="phone"><div class="notch"></div>
+<div class="pscreen">
+<div class="pbar-top"><span>9:41</span><span>📶 🔋</span></div>
+<p class="h-mock">ENGL 101</p>
+<div class="sec"><div class="sh">Week 1 <span class="pulse round" style="margin-left:auto;padding:0 4px">☁⬇</span></div>
+<div class="act"><span class="ic pdf">📄</span>Course outline<span class="meta">✓ 220 KB</span></div>
+<div class="act"><span class="ic vid">🎥</span>Lecture 1<span class="meta">☁⬇ 48 MB</span></div>
+</div>
+<div class="sec"><div class="sh">Week 2 <span style="margin-left:auto">☁⬇</span></div>
+<div class="act"><span class="ic pdf">📄</span>Reading pack<span class="meta">☁⬇ 1.1 MB</span></div>
+</div>
+<span class="badge-ill">Example illustration</span>
+</div></div>
+<figcaption>Download a whole week at once on Wi-Fi.</figcaption>
+<button aria-label="Enlarge illustration for Download course content for offline study" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="logout" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Log out safely</h3>
+<p class="why">On shared computers, the next person could open your account, read your messages or even submit work as you.</p>
+<ol>
+<li>Tap your initials (top-right) → <span class="kbd">Log out</span>.</li>
+<li>On a shared computer, also sign out of Microsoft if it is still signed in. Then close <b>all</b> browser windows and delete any files you downloaded.</li>
+<li>If the browser offers to "save password" on a shared computer, choose <b>Never</b>.</li>
+</ol>
+<div class="tip"><b>Best on shared computers:</b> use a <b>private / incognito window</b> (Ctrl + Shift + N in Chrome). Close all private windows when you finish. Files you downloaded are <b>not</b> deleted automatically, so delete them yourself.</div>
+<details class="selfcheck"><summary>Check your understanding</summary><p><b>Does closing an incognito window remove downloaded files?</b></p><details><summary>Reveal answer</summary><p>No. Downloaded files stay on the computer. Log out of Moodle and Microsoft, close all windows, and delete your downloaded files.</p></details></details><label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#offline-study">← Previous lesson</a><a href="#find-live">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/my/</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen">
+<div class="mbar"><span class="site">UL eLearning</span><span class="icons"><span>🔔</span><span>💬</span><span class="ava">JD</span></span></div>
+<div class="menu"><div>Profile</div><div>Grades</div><div>Calendar</div><div>Private files</div><hr/><div>Preferences</div><hr/><div class="sel pulse">Log out</div></div>
+<div class="pad"><p class="h-mock">Dashboard</p><div class="sec" style="height:120px;max-width:50%"></div></div>
+</div></div>
+<figcaption>Log out is at the bottom of the menu under your initials.</figcaption>
+<button aria-label="Enlarge illustration for Log out safely" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<div class="next-part"><button class="btn btn-plain" data-next="p3" type="button">← Doing your work</button><button class="btn btn-blue" data-next="p5" type="button">Next: Online classes →</button></div>
+</div>
+<!-- ================= PART 5 ================= -->
+<div class="part" data-desc="Find, join and take part in live lectures, and watch recordings." data-part="Attending online classes" id="p5" role="tabpanel">
+<p class="part-intro"><b>Depends on your lecturer:</b> UL lecturers may run live classes through a tool inside Moodle (a "virtual classroom" activity) or by sharing a link to an outside meeting app (such as Zoom, Microsoft Teams or Google Meet). Some courses have no live classes. The buttons below are typical. Look for the same ideas in whichever tool your lecturer uses.</p>
+<article class="step" data-src="varies" id="find-live" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Find a scheduled live lecture</h3>
+<p class="why">Know when and where your online class happens before it starts.</p>
+<ol>
+<li>Read the course <b>Announcements</b>. Lecturers usually post the day, time and link there.</li>
+<li>Look on the course page for a <b>virtual classroom</b> item (🎥) or a <b>link</b> (🔗) named e.g. "Live class – Week 3".</li>
+<li>Check your <b>Calendar</b>. Scheduled sessions may appear there.</li>
+<li>Note the <b>time</b> in your notebook and set a phone alarm 15 minutes before.</li>
+</ol>
+<div class="warn"><b>Only use links from Moodle or your lecturer.</b> Don't trust class links forwarded from unknown WhatsApp numbers.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#logout">← Previous lesson</a><a href="#join-class">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/course/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<div class="sec"><div class="sh">General</div>
+<div class="act"><span class="ic forum">📢</span>Announcements<span class="meta">1 new</span></div>
+<div class="act pulse"><span class="ic vid">🎥</span><div><b>Live class – Week 3</b><br/><span class="muted" style="font-size:.7rem">Virtual classroom · Wed 17 Dec, 2:00–3:00 PM</span></div></div>
+<div class="act"><span class="ic url">🔗</span>Meeting link (backup)</div>
+</div>
+<div class="tl-item"><div class="tl-date">17<small>DEC</small></div><div><b>Live class – Week 3</b><br/><span class="muted" style="font-size:.72rem">ENGL 101 · 2:00 PM</span></div></div>
+</div></div></div>
+<figcaption>Live classes usually appear on the course page and in the calendar.</figcaption>
+<button aria-label="Enlarge illustration for Find a scheduled live lecture" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="join-class" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Join a virtual classroom</h3>
+<p class="why">Enter the live lesson on time and with working sound.</p>
+<ol>
+<li>Join <b>5–10 minutes early</b>. Open the live class item and tap <span class="kbd">Join session</span> (or the meeting link).</li>
+<li>If asked, allow the browser to use your <b>microphone</b> (and camera). Tap <span class="kbd">Allow</span>.</li>
+<li>Choose how to join audio, e.g. <b>Microphone</b> or <b>Listen only</b>. "Listen only" uses less data and avoids noise.</li>
+<li>Do the <b>echo test</b> if offered: speak, and tap "Yes" if you hear yourself.</li>
+</ol>
+<div class="tip"><b>Use earphones:</b> they stop echo and help you hear in a noisy place.</div>
+<div class="note"><b>"Session hasn't started"?</b> Wait. Usually the lecturer must start the class first. Refresh after a minute.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#find-live">← Previous lesson</a><a href="#mic-camera-chat">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/…/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">🎥 Live class – Week 3</p>
+<p class="muted" style="font-size:.74rem;margin:-6px 0 10px">This session is in progress. 34 participants.</p>
+<span class="mbtn pulse">Join session</span>
+<div class="msg-card" style="margin-top:14px">
+<b>How would you like to join the audio?</b>
+<div class="row" style="justify-content:center;margin-top:10px;gap:18px">
+<div style="text-align:center"><div class="cbtn" style="margin:0 auto 4px;background:#0f6cbf">🎤</div>Microphone</div>
+<div style="text-align:center"><div class="cbtn" style="margin:0 auto 4px;background:#0f6cbf">🎧</div>Listen only</div>
+</div>
+</div>
+</div></div></div>
+<figcaption>Tap Join, then choose Microphone or Listen only.</figcaption>
+<button aria-label="Enlarge illustration for Join a virtual classroom" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="mic-camera-chat" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Use the microphone, camera and chat</h3>
+<p class="why">Take part in class: ask questions, answer when called, and save data.</p>
+<ul>
+<li>🎤 <b>Microphone</b>: keep it <b>muted</b> (red, crossed out). Tap to unmute only when it's your turn to speak.</li>
+<li>📷 <b>Camera</b>: usually off to save data, unless the lecturer asks. Video uses much more data than audio.</li>
+<li>💬 <b>Chat</b>: type questions here. Write clearly and stay on topic.</li>
+<li>✋ <b>Raise hand</b> (if available): tap to show you want to speak.</li>
+<li>📞 <b>Leave</b>: tap when the class ends.</li>
+</ul>
+<div class="tip"><b>Weak connection?</b> Turn off your camera, and close other apps. If sound breaks up, leave and rejoin.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#join-class">← Previous lesson</a><a href="#recordings">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="conf" style="position:relative;box-shadow:0 18px 40px -18px rgba(20,40,80,.45)">
+<div class="tiles">
+<div class="tile speak">👩🏾‍🏫 Slides<span class="who">Dr. A. Kollie</span></div>
+<div class="tile">JD<span class="who">John (you) 🔇</span></div>
+<div class="tile">MK<span class="who">Mary K. 🔇</span></div>
+<div style="background:#fff;border-radius:6px;padding:6px;font-size:.66rem;line-height:1.4">
+<b>Chat</b><br/><span class="muted">Mary:</span> Can you repeat slide 4?<br/><span class="muted">John:</span> Thank you, Doctor.
+                <div class="pulse" style="border:1px solid #c9ced8;border-radius:4px;padding:2px 4px;margin-top:4px">Type a message…</div></div>
+</div>
+<div class="confbar" style="margin-top:6px">
+<span class="cbtn off pulse round">🎤</span><span class="cbtn off">📷</span><span class="cbtn">✋</span><span class="cbtn">💬</span><span class="cbtn leave">Leave</span>
+</div>
+<span class="badge-ill">Example illustration</span>
+</div>
+<figcaption>Red = off. Stay muted until it's your turn.</figcaption>
+<button aria-label="Enlarge illustration for Use the microphone, camera and chat" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="recordings" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Watch recorded lectures</h3>
+<p class="why">Missed class because of power or internet? Some lecturers record sessions so you can catch up.</p>
+<ol>
+<li>Open the same live class item. Look for a <b>Recordings</b> list underneath, or a "Recording" link posted in Announcements.</li>
+<li>Tap the recording's <b>name</b> or <b>Play</b> to watch.</li>
+<li>Use pause and replay to take notes (see "Watch lecture videos" in Part 2 for data-saving tips).</li>
+</ol>
+<div class="note"><b>Not guaranteed:</b> recording depends on the lecturer and the tool. Recordings can take some hours to appear, and may be removed later.</div>
+<div class="warn"><b>Respect privacy:</b> don't record classes yourself or share recordings outside the course without permission.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#mic-camera-chat">← Previous lesson</a><a href="#etiquette">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/…/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">🎥 Live class – Weekly sessions</p>
+<p class="muted" style="font-size:.74rem;margin:-6px 0 10px">This session has ended.</p>
+<b style="font-size:.8rem">Recordings</b>
+<table class="tbl" style="margin-top:6px">
+<tr><th>Name</th><th>Date</th><th>Length</th></tr>
+<tr><td class="pulse"><span class="mlink">▶ Week 3 – Essay structure</span></td><td>17 Dec</td><td>58 min</td></tr>
+<tr><td><span class="mlink">▶ Week 2 – Paragraphs</span></td><td>10 Dec</td><td>52 min</td></tr>
+<tr><td><span class="mlink">▶ Week 1 – Introduction</span></td><td>3 Dec</td><td>47 min</td></tr>
+</table>
+</div></div></div>
+<figcaption>Recordings, if available, are usually listed under the live class.</figcaption>
+<button aria-label="Enlarge illustration for Watch recorded lectures" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="etiquette" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Online classroom etiquette</h3>
+<p class="why">Good online manners help everyone learn and show respect to your lecturer and classmates.</p>
+<ol>
+<li><b>Be on time</b> and use your <b>real full name</b> as your display name.</li>
+<li><b>Stay muted</b> unless speaking. Background noise disturbs everyone.</li>
+<li><b>Raise your hand</b> or use chat to ask, and don't interrupt.</li>
+<li><b>Dress and behave</b> as in a real classroom if your camera is on. Check what's behind you.</li>
+<li><b>Be kind in chat</b>: no jokes about others, no spam, no off-topic links.</li>
+<li><b>Pay attention</b>: take notes, and don't do other things while "attending".</li>
+</ol>
+<div class="tip"><b>Technical trouble?</b> Write once in chat ("My audio is breaking up, I'll rejoin") rather than unmuting to complain.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#recordings">← Previous lesson</a><a href="#phone-docs">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span>Virtual classroom</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">Class chat</p>
+<div class="bubble" style="max-width:100%"><b style="font-size:.7rem">Mary K.</b><br/>Good afternoon, Doctor 👋</div>
+<div class="bubble pulse" style="max-width:100%"><b style="font-size:.7rem">John Doe</b><br/>✋ Question: does the essay need a title page?</div>
+<div class="bubble" style="max-width:100%;background:#fde8e8;color:#7d1d1d;text-decoration:line-through"><b style="font-size:.7rem">cool_guy99</b><br/>lol who's here 😂😂</div>
+<p class="muted" style="font-size:.7rem;margin:6px 0 0">✔ real names, clear questions · ✘ nicknames, jokes, spam</p>
+</div></div></div>
+<figcaption>Use your real name and keep chat on topic.</figcaption>
+<button aria-label="Enlarge illustration for Online classroom etiquette" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<div class="next-part"><button class="btn btn-plain" data-next="p4" type="button">← Staying on track</button><button class="btn btn-blue" data-next="p6" type="button">Next: Digital skills →</button></div>
+</div>
+<!-- ================= PART 6 ================= -->
+<div class="part" data-desc="Make, convert, scan, shrink, name, screenshot and find your files." data-part="Essential digital skills" id="p6" role="tabpanel">
+<p class="part-intro">These everyday skills aren't part of Moodle itself, but you'll need them for almost every assignment, especially if you only have a smartphone. App names and menus can change slightly with updates.</p>
+<article class="step" data-src="skill" id="phone-docs" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Create an assignment on your smartphone</h3>
+<p class="why">No laptop? You can type a proper assignment on your phone with a free document app.</p>
+<ol>
+<li>Install a free document app such as <b>Google Docs</b>, <b>Microsoft Word</b> or <b>WPS Office</b> from your app store.</li>
+<li>Tap <b>+</b> (New) → <b>Blank document</b>.</li>
+<li>Type a <b>title</b>, your <b>name, ID, course</b> and the <b>date</b> at the top, then write your work.</li>
+<li>Use the <b>A</b> / format button for headings, bold and lists.</li>
+<li>Rename the document with a clear name (see "Name and organize your files").</li>
+<li>Export it as <b>PDF</b> before uploading (next lesson).</li>
+</ol>
+<div class="tip"><b>Typing tips:</b> turn your phone sideways for a bigger keyboard, and use voice typing (🎤 on the keyboard) for first drafts, then correct it.</div>
+<div class="note"><b>Your UL email</b> may also give you Microsoft Word online. Ask OIT if you're unsure.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#etiquette">← Previous lesson</a><a href="#word-to-pdf">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="phone"><div class="notch"></div>
+<div class="pscreen">
+<div class="pbar-top"><span>9:41</span><span>📶 🔋</span></div>
+<div class="row" style="margin-bottom:8px"><b>ENGL101_Essay1</b><span class="pulse round" style="padding:0 6px;font-weight:800">A</span></div>
+<div style="font-size:.7rem;line-height:1.5;border:1px solid #e3e6eb;border-radius:6px;padding:8px">
+<b>My First Week at UL</b><br/><span class="muted">John Doe · ID 0000000 · ENGL 101 · 10 Dec 2026</span><br/><br/>
+                Walking onto the Capitol Hill campus for the first time, I felt both excited and nervous…<span style="border-left:2px solid #0f6cbf"></span>
+</div>
+<div style="margin-top:10px;background:#e9ecef;border-radius:6px;padding:6px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;font-size:.55rem;text-align:center">
+<span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span>
+<span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span><span>🎤</span>
+</div>
+<span class="badge-ill">Example illustration</span>
+</div></div>
+<figcaption>Put your name, ID and course at the top.</figcaption>
+<button aria-label="Enlarge illustration for Create an assignment on your smartphone" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="skill" id="word-to-pdf" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Convert a Word document to PDF</h3>
+<p class="why">PDFs look the same on every device, so lecturers often ask for them.</p>
+<p><b>On a computer (Microsoft Word):</b></p>
+<ol>
+<li><b>File</b> → <b>Save As</b> (or <b>Save a Copy</b>).</li>
+<li>In <b>Save as type</b>, choose <b>PDF (*.pdf)</b>.</li>
+<li>Choose <b>Minimum size (publishing online)</b> if you see it → <span class="kbd">Save</span>.</li>
+</ol>
+<p><b>On a phone (Google Docs):</b></p>
+<ol>
+<li>Open the document → <b>⋮</b> → <b>Share &amp; export</b> → <b>Save as</b> → <b>PDF</b> → OK.</li>
+<li>In other apps (Word, WPS), look for <b>Export</b>, <b>Save as PDF</b> or <b>Print → Save as PDF</b>.</li>
+</ol>
+<div class="tip"><b>Always open the PDF</b> after saving to check the layout and that every page is there.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#phone-docs">← Previous lesson</a><a href="#scan-handwritten">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url"><span>Save As</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen" style="background:#f6f7f9"><div class="pad">
+<div class="msg-card">
+<div class="field"><small>File name</small>ENGL101_Essay1_Doe_John</div>
+<div class="field focus pulse"><small>Save as type</small>PDF (*.pdf) ▾</div>
+<div style="font-size:.74rem;margin-bottom:10px">Optimize for: <span class="radio" style="display:inline-flex"><i></i>Standard</span>  <span class="radio on" style="display:inline-flex"><i></i>Minimum size</span></div>
+<div style="text-align:right"><span class="mbtn grey">Cancel</span> <span class="mbtn">Save</span></div>
+</div>
+<div class="filerow" style="margin-top:12px"><span class="fi doc">DOC</span>ENGL101_Essay1_Doe_John.docx <span class="muted" style="margin-left:auto">→</span> <span class="fi pdf">PDF</span></div>
+</div></div></div>
+<figcaption>Choose PDF in "Save as type".</figcaption>
+<button aria-label="Enlarge illustration for Convert a Word document to PDF" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="skill" id="scan-handwritten" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Scan handwritten work with your phone</h3>
+<p class="why">Turn handwritten pages (math, diagrams) into one clear PDF, much better than many blurry photos.</p>
+<p><b>Android (Google Drive app):</b> open Drive → <b>+</b> → <b>Scan</b>. Take each page, tap <b>+</b> for more pages, then <b>Save</b> as PDF.</p>
+<p><b>iPhone:</b> open <b>Notes</b> → new note → 📷 → <b>Scan Documents</b> (or Files app → ⋯ → <b>Scan Documents</b>). Capture each page → <b>Save</b>.</p>
+<ol>
+<li>Use <b>dark ink</b> and write neatly. Number your pages.</li>
+<li>Place the page on a <b>dark, flat surface</b> in <b>good light</b>, with no shadows.</li>
+<li>Hold the phone straight above the page. The app finds the edges (green corners).</li>
+<li>Put <b>all pages into one PDF</b>, in order, then name it properly.</li>
+<li>Zoom in to check every word is readable before uploading.</li>
+</ol>
+<div class="tip"><b>No scan app?</b> Other free scanner apps work too. Avoid ones that add big watermarks.</div>
+<details class="selfcheck"><summary>Check your understanding</summary><p><b>What should you check before uploading your scanned work?</b></p><details><summary>Reveal answer</summary><p>All pages are there, in the right order, easy to read, and the file is the right type and not too big.</p></details></details><label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#word-to-pdf">← Previous lesson</a><a href="#compress">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="phone"><div class="notch"></div>
+<div class="pscreen" style="background:#1b1e24;color:#fff">
+<div class="pbar-top" style="color:#cbd5e1"><span>Scan</span><span>Page 2</span></div>
+<div class="scanframe"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+<div class="paper">2. Solve: 3x + 5 = 20<br/>3x = 15<br/>x = 5 ✓<br/><br/>3. Area = ½ × b × h<br/>= ½ × 6 × 4 = 12 cm²</div>
+</div>
+<div class="shutter pulse round"></div>
+<div class="row" style="margin-top:8px;font-size:.68rem;color:#cbd5e1"><span>🖼 2 pages</span><span>Save ✓</span></div>
+<span class="badge-ill">Example illustration</span>
+</div></div>
+<figcaption>Green corners mean the page edges were found.</figcaption>
+<button aria-label="Enlarge illustration for Scan handwritten work with your phone" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="skill" id="compress" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Make large files smaller</h3>
+<p class="why">Moodle has a maximum upload size, and smaller files upload faster and use less data.</p>
+<ol>
+<li><b>Check the size first:</b> Android Files app → tap and hold the file → ⓘ/Details. iPhone → Files → hold → Get Info. Windows → right-click → Properties.</li>
+<li><b>Photos and scans:</b> use a scanner app (previous lesson) instead of camera photos. Scans are much smaller and clearer.</li>
+<li><b>Word documents with pictures:</b> on a computer, click any picture → <b>Picture Format</b> → <b>Compress Pictures</b> → choose a lower resolution (e.g. 150 ppi, "Web") → OK.</li>
+<li><b>PDFs:</b> when saving as PDF, choose <b>Minimum size</b>.</li>
+<li><b>Many files at once:</b> only zip them (Windows: right-click → <b>Send to → Compressed (zipped) folder</b>) if your lecturer accepts .zip.</li>
+</ol>
+<div class="warn"><b>Privacy:</b> be careful with free "compress PDF" websites. Your work is uploaded to a stranger's server. Don't use them for documents containing personal information.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#scan-handwritten">← Previous lesson</a><a href="#naming-files">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="phone"><div class="notch"></div>
+<div class="pscreen">
+<div class="pbar-top"><span>9:41</span><span>📶 🔋</span></div>
+<p class="h-mock">Size check</p>
+<div class="err">✘ 5 camera photos · <b>18.6 MB</b><br/><span style="font-size:.66rem">Too big (max 5 MB)</span></div>
+<div style="text-align:center;font-size:1.2rem">⬇</div>
+<div class="okmsg pulse">✔ 1 scanned PDF · <b>1.3 MB</b><br/><span style="font-size:.66rem">Fits the limit · uploads fast</span></div>
+<div class="filerow"><span class="fi pdf">PDF</span><span style="font-size:.68rem">MATH101_HW3_Doe_John.pdf</span></div>
+<span class="badge-ill">Example illustration</span>
+</div></div>
+<figcaption>One scanned PDF is far smaller than many photos.</figcaption>
+<button aria-label="Enlarge illustration for Make large files smaller" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="skill" id="naming-files" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Name and organize your files</h3>
+<p class="why">Clear names help your lecturer find your work, and help you find the right version.</p>
+<ol>
+<li>Use this pattern: <b>CourseCode_Assignment_LastName_FirstName</b>, e.g. <i>BIOL101_LabReport2_Doe_John.pdf</i>.</li>
+<li>Use letters, numbers and underscores <b>_</b> only. Avoid spaces and symbols like # / : ? *</li>
+<li>Never upload files called <i>Document1</i>, <i>IMG_2045</i> or <i>final final 2</i>.</li>
+<li>Make one folder per semester, with one folder per course inside it.</li>
+<li>For drafts, add <b>_v1</b>, <b>_v2</b>, then <b>_FINAL</b> for the version you submit.</li>
+</ol>
+<div class="note"><b>Your lecturer's rule comes first:</b> if they ask for a different naming style, use theirs.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#compress">← Previous lesson</a><a href="#screenshots">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="phone"><div class="notch"></div>
+<div class="pscreen">
+<div class="pbar-top"><span>Files</span><span>📶 🔋</span></div>
+<p class="muted" style="font-size:.68rem;margin:0 0 6px">UL › 2026-27 Sem 1 › ENGL101</p>
+<div class="filerow"><span class="fi dir">📁</span>Notes</div>
+<div class="filerow"><span class="fi doc">DOC</span><span style="font-size:.66rem">ENGL101_Essay1_Doe_John_v1.docx</span></div>
+<div class="filerow pulse"><span class="fi pdf">PDF</span><span style="font-size:.66rem"><b>ENGL101_Essay1_Doe_John_FINAL.pdf</b></span></div>
+<p class="muted" style="font-size:.66rem;margin:12px 0 4px">✘ Avoid:</p>
+<div class="filerow" style="opacity:.7;text-decoration:line-through"><span class="fi img">IMG</span><span style="font-size:.66rem">IMG_20261210_0931.jpg</span></div>
+<div class="filerow" style="opacity:.7;text-decoration:line-through"><span class="fi doc">DOC</span><span style="font-size:.66rem">Document1 (final) new.docx</span></div>
+<span class="badge-ill">Example illustration</span>
+</div></div>
+<figcaption>One folder per course and a clear name for each file.</figcaption>
+<button aria-label="Enlarge illustration for Name and organize your files" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="skill" id="screenshots" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Take screenshots on any device</h3>
+<p class="why">A screenshot is your proof of submission, and the best way to show an error when asking for help.</p>
+<ul>
+<li><b>Android:</b> press <span class="key">Power</span> + <span class="key">Volume down</span> together. Saved in Photos/Gallery → Screenshots.</li>
+<li><b>iPhone (no Home button):</b> <span class="key">Side</span> + <span class="key">Volume up</span>.</li>
+<li><b>iPhone (with Home button):</b> <span class="key">Side/Top</span> + <span class="key">Home</span>.</li>
+<li><b>Windows:</b> <span class="key">⊞ Win</span> + <span class="key">Shift</span> + <span class="key">S</span>, then drag to select an area. Or <span class="key">⊞ Win</span> + <span class="key">PrtScn</span> saves the whole screen to Pictures → Screenshots.</li>
+<li><b>Mac:</b> <span class="key">Shift</span> + <span class="key">⌘</span> + <span class="key">4</span>.</li>
+</ul>
+<div class="tip"><b>Include the time:</b> make sure the clock or date is visible. It helps prove <i>when</i> something happened.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#naming-files">← Previous lesson</a><a href="#find-downloads">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser" style="padding:16px"><span class="badge-ill">Example illustration</span>
+<div class="devcard"><b>📱 Android</b><div class="keys"><span class="bigkey pulse">Power</span>+<span class="bigkey">Vol −</span></div></div>
+<div class="devcard"><b>🍏 iPhone (Face ID)</b><div class="keys"><span class="bigkey">Side</span>+<span class="bigkey">Vol +</span></div></div>
+<div class="devcard"><b>💻 Windows</b><div class="keys"><span class="bigkey">⊞ Win</span>+<span class="bigkey">Shift</span>+<span class="bigkey">S</span></div></div>
+</div>
+<figcaption>Press the buttons together, quickly, then let go.</figcaption>
+<button aria-label="Enlarge illustration for Take screenshots on any device" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="skill" id="find-downloads" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Find downloaded files</h3>
+<p class="why">"I downloaded it but can't find it!" Here's where files go on each device.</p>
+<ul>
+<li><b>Android:</b> open the <b>Files</b> app (or "My Files" / "File Manager") → <b>Downloads</b>. In Chrome: <b>⋮ → Downloads</b>.</li>
+<li><b>iPhone:</b> open the <b>Files</b> app → <b>Browse</b> → <b>Downloads</b> (in iCloud Drive or On My iPhone). In Safari, tap the <b>⬇</b> icon.</li>
+<li><b>Windows:</b> <b>File Explorer</b> → <b>Downloads</b>, or press <span class="key">Ctrl</span> + <span class="key">J</span> in the browser.</li>
+<li><b>Mac:</b> <b>Finder</b> → <b>Downloads</b>.</li>
+</ul>
+<div class="tip"><b>Use search:</b> type part of the file name in the Files app search bar. Move important files into your course folders straight away.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#screenshots">← Previous lesson</a><a href="#quiz-disconnect">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="phone"><div class="notch"></div>
+<div class="pscreen">
+<div class="pbar-top"><span>Files</span><span>📶 🔋</span></div>
+<div class="search" style="margin-bottom:8px">🔍 Search files</div>
+<div class="filerow pulse"><span class="fi dir">⬇</span><b>Downloads</b><span class="muted" style="margin-left:auto;font-size:.66rem">12 items</span></div>
+<div class="filerow"><span class="fi dir">🖼</span>Images</div>
+<div class="filerow"><span class="fi dir">📄</span>Documents</div>
+<p class="muted" style="font-size:.66rem;margin:10px 0 4px">Recent</p>
+<div class="filerow"><span class="fi pdf">PDF</span><span style="font-size:.68rem">course_outline.pdf</span></div>
+<div class="filerow"><span class="fi zip">ZIP</span><span style="font-size:.68rem">ENGL101_content.zip</span></div>
+<span class="badge-ill">Example illustration</span>
+</div></div>
+<figcaption>Most downloads land in the Downloads folder.</figcaption>
+<button aria-label="Enlarge illustration for Find downloaded files" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<div class="next-part"><button class="btn btn-plain" data-next="p5" type="button">← Online classes</button><button class="btn btn-blue" data-next="p7" type="button">Next: Solving problems →</button></div>
+</div>
+<!-- ================= PART 7 ================= -->
+<div class="part" data-desc="Calm, step-by-step fixes for the problems students meet most." data-part="Solving common problems" id="p7" role="tabpanel">
+<p class="part-intro">Problems happen to everyone: power cuts, weak signal, error messages. Don't panic. Follow these steps, collect evidence (screenshots and times), and tell the right person <b>early</b>.</p>
+<article class="step" data-src="general" id="quiz-disconnect" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Internet cut off during a quiz</h3>
+<p class="why">Your answers may still be safe. Act quickly, because the timer keeps running.</p>
+<ol>
+<li><b>Stay calm.</b> Note the time and take a screenshot of any error.</li>
+<li>Reconnect: switch mobile data / Wi-Fi off and on, or move to a better spot.</li>
+<li>Go back to the quiz and tap <span class="kbd">Continue your attempt</span> (or "Continue the last attempt"). Answers that were saved before the connection dropped will still be there. Check each one when you get back in.</li>
+<li>If an answer you typed shows a <b>connection lost</b> warning, copy it somewhere safe, then paste it back when you reconnect.</li>
+<li>If time ran out or you couldn't get back in, <b>message your lecturer the same day</b> with your name, ID, course, quiz name, the times, and screenshots.</li>
+</ol>
+<div class="warn"><b>Only open the quiz in one tab or device.</b> Opening it twice can cause errors.</div>
+<div class="note"><b>No promises:</b> whether you get another attempt is the lecturer's decision.</div>
+<details class="selfcheck"><summary>Check your understanding</summary><p><b>What evidence should you send if you cannot resume?</b></p><details><summary>Reveal answer</summary><p>The exact error message, the time, your course and the quiz name, plus a screenshot. Send it to your lecturer. Never include your password.</p></details></details><label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#find-downloads">← Previous lesson</a><a href="#upload-errors">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/quiz/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<div class="err">⚠ Connection to the server has been lost. Please check your connection and try again. Answers you entered since then may not have been saved.</div>
+<p class="h-mock">Midterm Test</p>
+<table class="tbl" style="margin-bottom:10px">
+<tr><th>Attempt</th><th>State</th></tr>
+<tr><td>1</td><td><span class="status wait">In progress</span> · Time left 21:40</td></tr>
+</table>
+<span class="mbtn pulse">Continue your attempt</span>
+</div></div></div>
+<figcaption>Reconnect, then continue the same attempt.</figcaption>
+<button aria-label="Enlarge illustration for Internet cut off during a quiz" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="upload-errors" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Fix assignment upload errors</h3>
+<p class="why">Read the message carefully. It usually tells you exactly what's wrong.</p>
+<ul>
+<li><b>"File is too large"</b> → make it smaller (Part 6, "Make large files smaller").</li>
+<li><b>"File type cannot be accepted"</b> → convert to an accepted type, usually PDF (Part 6).</li>
+<li><b>"Maximum number of files reached"</b> → delete the old file first, or combine pages into one PDF.</li>
+<li><b>Upload stuck or "network error"</b> → refresh the page, move to a stronger signal, or try a computer.</li>
+<li><b>No "Add submission" button</b> → the assignment may not be open yet, or the cut-off date has passed. Message your lecturer.</li>
+<li><b>Status still "Draft"</b> → you forgot <span class="kbd">Submit assignment</span>.</li>
+</ul>
+<div class="tip"><b>Close to the deadline and still failing?</b> Screenshot the error (with the time visible) and message your lecturer <b>before</b> the deadline, attaching or describing your work.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#quiz-disconnect">← Previous lesson</a><a href="#missing-course">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/mod/assign/view.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">File picker</p>
+<div class="err pulse">✘ The file "Essay1_photos.zip" is too large. The maximum size you can upload is 5 MB.</div>
+<div class="err">✘ Essay1.pages filetype cannot be accepted.</div>
+<p class="muted" style="font-size:.72rem;margin:0 0 6px">Accepted file types: <b>PDF document .pdf</b>, <b>Word document .docx</b></p>
+<div class="okmsg">✔ Fix: export as PDF under 5 MB, then upload again.</div>
+</div></div></div>
+<figcaption>The error message tells you what to fix.</figcaption>
+<button aria-label="Enlarge illustration for Fix assignment upload errors" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="varies" id="missing-course" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>What to do when a course is missing</h3>
+<p class="why">Courses appear in Moodle when you're enrolled. If one is missing, work through this list.</p>
+<ol>
+<li>On <b>My courses</b>, set the filter to <b>All</b> and search for the course code.</li>
+<li>Check that your <b>registration</b> for that course is complete and correct on the university's registration system.</li>
+<li>Wait a few days. Being added to a course may not happen right away, and your lecturer may not have opened the course yet.</li>
+<li>Ask classmates in the same section whether they can see it.</li>
+<li>Still missing? Tell your <b>lecturer or department</b>, with your full name, ID, course code and section. They'll direct you to OIT if needed.</li>
+</ol>
+<div class="note"><b>Depends on UL:</b> how and when students are added to courses is decided by the university.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#upload-errors">← Previous lesson</a><a href="#moodle-down">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 <span class="moodle-host">elearning.ul.edu.lr</span><span>/my/courses.php</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<p class="h-mock">My courses</p>
+<div class="row" style="margin-bottom:10px"><span class="chip on pulse round">All ▾</span><span class="search" style="flex:1">🔍 HIST 101</span></div>
+<div class="offline" style="padding:20px 10px"><div class="dino">🗂️</div><b>No courses</b><span class="muted" style="font-size:.74rem">Check registration → wait a few days → ask your lecturer/department.</span></div>
+</div></div></div>
+<figcaption>Set the filter to All before you worry.</figcaption>
+<button aria-label="Enlarge illustration for What to do when a course is missing" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="moodle-down" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>What to do when Moodle won't load</h3>
+<p class="why">Find out if the problem is your connection or the site, then protect your deadlines.</p>
+<ol>
+<li><b>Test your internet:</b> open another site (e.g. a news site). If that also fails, the problem is your data or Wi-Fi.</li>
+<li><b>Refresh</b> the page, or close and reopen the browser. Try another browser or the Moodle app.</li>
+<li>If you see <b>"Site is undergoing maintenance"</b> or <b>"This site can't be reached"</b> while other sites work, UL eLearning may be down for everyone. Ask classmates, wait, and try again later.</li>
+<li><b>Screenshot</b> the error with the time showing.</li>
+<li>If a deadline is close, <b>tell your lecturer</b> as soon as you can (email or message), and include the screenshot.</li>
+</ol>
+<div class="tip"><b>Avoid rush hour:</b> Moodle is slowest just before big deadlines. Submitting early avoids most problems.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#missing-course">← Previous lesson</a><a href="#report-problem">Next lesson →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">⚠ <span class="moodle-host">elearning.ul.edu.lr</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="offline">
+<div class="dino">📡</div>
+<p class="h-mock" style="margin-bottom:4px">This site can't be reached</p>
+<p class="muted" style="font-size:.74rem;margin:0 0 12px">The connection was reset. Try checking the connection.</p>
+<span class="mbtn pulse">Reload</span>
+</div></div></div>
+<figcaption>Test another website first to find out where the problem is.</figcaption>
+<button aria-label="Enlarge illustration for What to do when Moodle won't load" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<article class="step" data-src="general" id="report-problem" tabindex="-1">
+<div>
+<div class="head"><span class="num"></span></div>
+<h3>Report a technical problem effectively</h3>
+<p class="why">A clear report gets a faster fix. "Moodle not working" doesn't give anyone enough to help.</p>
+<ol>
+<li><b>Who:</b> your full name, student ID, course code and section.</li>
+<li><b>What you were doing:</b> e.g. "uploading Essay 1".</li>
+<li><b>What happened:</b> copy the <b>exact error message</b>.</li>
+<li><b>When:</b> date and time.</li>
+<li><b>Device and browser:</b> e.g. "Tecno phone, Chrome" or "Windows laptop, Edge".</li>
+<li><b>What you already tried</b>, plus a <b>screenshot</b>.</li>
+<li>Send it to the right person: <b>lecturer</b> for course issues, <b>OIT</b> for login or system problems.</li>
+</ol>
+<div class="warn"><b>Never include your password</b> in any report. Real support staff never need it.</div>
+<label class="done-row"><input type="checkbox"/> I've done this</label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#moodle-down">← Previous lesson</a><a href="#safety">Safety tips →</a></nav>
+</div>
+<figure>
+<div aria-hidden="true" class="browser"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url"><span>New message</span></div></div><span class="badge-ill">Example illustration</span>
+<div class="screen"><div class="pad">
+<div class="msg-card">
+<div class="lbl">Subject</div><b>Upload error – ENGL 101 Essay 1 – John Doe (ID 0000000)</b>
+<div class="lbl" style="margin-top:8px">Message</div>
+                Good morning,<br/>
+                I'm John Doe (ID 0000000), ENGL 101 Section 3.<br/>
+                On 10 Dec at 3:05 PM I tried to upload Essay 1 and got: <i>"The file is too large…"</i><br/>
+                Device: Tecno phone, Chrome. I tried exporting as PDF and a different network.<br/>
+<span class="pulse" style="display:inline-block;margin-top:4px">📎 screenshot_error.png</span><br/>
+                Thank you for your help.
+              </div>
+</div></div></div>
+<figcaption>Who, what, when, which device, plus a screenshot.</figcaption>
+<button aria-label="Enlarge illustration for Report a technical problem effectively" class="enlarge linkbtn" type="button">Enlarge illustration</button></figure>
+</article>
+<div class="next-part"><button class="btn btn-plain" data-next="p6" type="button">← Digital skills</button><a class="btn" href="#safety" style="background:var(--ok);color:#fff">Finished! Read the safety tips →</a></div>
+</div>
+</div>
+</section>
+<!-- ================= SAFETY ================= -->
+<section class="dark" id="safety">
+<div class="wrap">
+<span class="eyebrow">Stay safe</span>
+<h2>Protect your account and your personal information</h2>
+<p class="lead">Your UL email account opens your Moodle, your email and possibly other university services. Guard it like the key to your room.</p>
+<div class="safe-grid">
+<div class="safe-card"><h3>🔒 Keep your password secret</h3><p>Never give it to friends, "helpers", or anyone who calls, emails or WhatsApps you, even if they say they're from UL or Microsoft. Real staff never ask for it.</p></div>
+<div class="safe-card"><h3>🔑 Use a strong, unique password</h3><p>Three or four random words plus a number. Don't reuse your Facebook or WhatsApp password. Change it at once if you think someone knows it.</p></div>
+<div class="safe-card"><h3>📲 Use extra verification</h3><p>If you're asked to add a phone number or authenticator app, do it. It stops strangers getting in even if they learn your password. Never approve a sign-in request you didn't start.</p></div>
+<div class="safe-card"><h3>🔍 Check the address before you sign in</h3><p>Moodle: <b>elearning.ul.edu.lr</b>. Microsoft sign-in: <b>login.microsoftonline.com</b>. Be suspicious of links in messages saying "your account will be closed". Go to the site yourself instead.</p></div>
+<div class="safe-card"><h3>🚪 Shared computers</h3><p>Use a private/incognito window, never save passwords, log out and close the browser. See <a href="#logout">Log out safely</a>.</p></div>
+<div class="safe-card"><h3>🪪 Protect personal information</h3><p>Don't post your phone number, address, ID number or photos of your ID card in forums, chats or class WhatsApp groups. Share personal details only with staff, through official channels, when needed.</p></div>
+<div class="safe-card"><h3>📵 Lock your phone</h3><p>Use a PIN or fingerprint lock. If your phone is lost or stolen, change your UL password from another device straight away.</p></div>
+<div class="safe-card"><h3>🧾 This guide never asks for your login</h3><p>This page has no login boxes and collects nothing. If any site claiming to be "Moodle help" asks for your password, close it.</p></div>
+</div>
+</div>
+</section>
+<!-- ================= LEARN WELL ================= -->
+<section id="learnwell">
+<div class="wrap">
+<span class="eyebrow">Learn well online</span>
+<h2>Good habits for successful online study</h2>
+<p class="lead">Knowing which buttons to press is only half of it. These habits help you study honestly, communicate well and stay on top of your work.</p>
+<div class="learn-grid">
+<div class="learn-card">
+<h3>✍️ Academic integrity</h3>
+<ul>
+<li>Submit only work that you wrote and understand.</li>
+<li><b>Cite your sources</b>: if you use someone's words or ideas (book, website, classmate), say where they came from.</li>
+<li>Don't share your answers or files with classmates for individual assignments, and don't copy theirs.</li>
+<li>Don't buy assignments or pay someone to take your quiz. It's cheating and puts your degree at risk.</li>
+<li>Group work? Agree who does what, and share work only inside your group.</li>
+</ul>
+<p class="muted" style="font-size:.88rem;margin:10px 0 0">Follow the University of Liberia's academic rules and each lecturer's instructions. When unsure, ask before you submit.</p>
+</div>
+<div class="learn-card">
+<h3>🤖 Using AI tools responsibly</h3>
+<p style="margin:0 0 6px;font-size:.95rem">AI chatbots can help you learn, but rules differ by lecturer and assignment. <b>Always check what your lecturer allows first.</b></p>
+<div class="dodont">
+<div class="do"><b>✔ Usually OK (if allowed)</b><ul><li>Explaining a difficult idea</li><li>Making practice questions</li><li>Checking your grammar</li><li>Brainstorming, then writing yourself</li></ul></div>
+<div class="dont"><b>✘ Not OK</b><ul><li>Submitting AI text as your own</li><li>Using AI during closed quizzes or exams</li><li>Trusting facts or references without checking</li><li>Pasting personal or exam content into AI</li></ul></div>
+</div>
+<p class="muted" style="font-size:.88rem;margin:10px 0 0">If you used AI and it's allowed, say so honestly (e.g. "I used an AI tool to check grammar").</p>
+</div>
+<div class="learn-card">
+<h3>📝 Preparing for online exams and quizzes</h3>
+<ul>
+<li><b>The day before:</b> check the date, time, time limit and rules. Do a practice quiz if one exists.</li>
+<li><b>Charge everything</b>: phone, laptop, power bank. Buy enough data.</li>
+<li><b>Test your sign-in</b> earlier that day, not 2 minutes before.</li>
+<li><b>Find a quiet spot</b> with the strongest signal. Tell family you're in an exam.</li>
+<li>Close other apps, turn off notifications, and use <b>one tab only</b>.</li>
+<li>Keep your lecturer's contact handy in case of problems (<a href="#quiz-disconnect">see Part 7</a>).</li>
+</ul>
+</div>
+<div class="learn-card">
+<h3>📧 Communicating professionally with lecturers</h3>
+<ul>
+<li>Use your <b>UL email</b> or Moodle messages, not personal social media, unless invited.</li>
+<li>Write a clear subject, greeting, your details, one clear request, and thanks.</li>
+<li>Be polite and patient. Give them a day or two, but report urgent problems right away.</li>
+</ul>
+<div class="email"><b>Subject:</b> ENGL 101 Sec. 3 – Question about Essay 1
+Good morning Dr. Kollie,
+
+I am John Doe (ID 0000000) in ENGL 101, Section 3. Could you please confirm whether Essay 1 should include a title page?
+
+Thank you for your time.
+John Doe</div>
+</div>
+<div class="learn-card">
+<h3>📶 Managing your internet data</h3>
+<ul>
+<li>Normal Moodle pages use little data. PDF files can be small or big (check the size). <b>Videos and live classes use a lot.</b></li>
+<li>Download big files and videos on campus or other Wi-Fi, then study offline (<a href="#offline-study">lesson</a>).</li>
+<li>Lower video quality to 360p or 240p. In live classes, keep your camera off.</li>
+<li>Turn off automatic app updates and backups on mobile data.</li>
+<li>Check your balance before quizzes and live classes, and buy a bundle the day before.</li>
+</ul>
+</div>
+<div class="learn-card">
+<h3>💾 Keeping backups of your work</h3>
+<p style="margin:0 0 6px;font-size:.95rem">Phones get lost, stolen or broken. Keep every important assignment in <b>three places</b>:</p>
+<ul>
+<li>📱 On your device (in your course folder)</li>
+<li>☁️ In the cloud (e.g. your UL email's OneDrive, or Google Drive), or emailed to yourself</li>
+<li>🗂️ On a second device or a USB stick, for big projects</li>
+</ul>
+<p class="muted" style="font-size:.88rem;margin:10px 0 0">Save while you work: every few minutes, and always before closing.</p>
+</div>
+<div class="learn-card" style="grid-column:1/-1">
+<h3>📅 Developing effective online learning habits</h3>
+<ul>
+<li><b>Make a weekly plan</b> and treat online study like a class on your schedule.</li>
+<li><b>Start assignments early</b>, as soon as they're posted. Aim to submit a day early.</li>
+<li><b>Take notes</b> by hand or in an app while reading or watching. Don't just scroll.</li>
+<li><b>Study with others</b>: a respectful study group helps you stay motivated, as long as you don't share individual work.</li>
+<li><b>Ask early</b> when you're confused, before deadlines.</li>
+<li><b>Rest your eyes and body</b>: take a short break every 45 to 60 minutes.</li>
+</ul>
+<div class="week">
+<div><b>Daily · 5 min</b>Timeline, 🔔 and Announcements</div>
+<div><b>Mon</b>Read the week's notes and plan tasks</div>
+<div><b>Tue–Thu</b>Videos, forums, work on assignments</div>
+<div><b>Fri</b>Submit what's due and check status</div>
+<div><b>Weekend</b>Review notes and download next week's files on Wi-Fi</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:0">
+<div class="wrap">
+<span class="eyebrow">Questions</span>
+<h2>Frequently asked questions</h2>
+<p class="lead">Short answers, with links to the full lessons.</p>
+<div class="faq-group">
+<h3>Signing in</h3>
+<details><summary>I don't have a UL student email yet</summary><p>Ask your college, department or the Office of Information Technology (OIT) how to get your student email. We don't know UL's exact steps yet. See <a href="#activate-email">Activate your university email</a>.</p></details>
+<details><summary>Should I use the username/password boxes or the UL Email button?</summary><p>The UL login page has a <b>UL Email</b> button, and staff use it. Ask UL which one students should use. See <a href="#login-ul-email">Log in with UL Email</a>.</p></details>
+<details><summary>Why does a Microsoft page appear when I log in to Moodle?</summary><p>The UL Email button sends you to Microsoft to check your password. Make sure the address bar shows exactly <b>login.microsoftonline.com</b>. See <a href="#microsoft-signin">Understand Microsoft sign-in</a>.</p></details>
+<details><summary>"Your account or password is incorrect"</summary><p>Type your <b>full</b> UL email address, check Caps Lock, and retype the password slowly. After several failed attempts you may be locked out for a while. See <a href="#forgot-password">Forgot your password?</a></p></details>
+<details><summary>It keeps asking me to approve sign-in or enter a code</summary><p>That's extra security. Use the phone or app you set up. If you changed phones or numbers, OIT may need to reset your security info. Never approve a request you didn't start.</p></details>
+</div>
+<div class="faq-group">
+<h3>Courses and work</h3>
+<details><summary>My course isn't showing</summary><p>Set the filter on My courses to <b>All</b> and check your registration. If it is still missing, tell your lecturer or department. See <a href="#missing-course">Missing courses</a>.</p></details>
+<details><summary>How do I know my assignment was really submitted?</summary><p>The status must say <b>Submitted for grading</b>. Take a screenshot. See <a href="#submission-status">Check your submission status</a>.</p></details>
+<details><summary>I uploaded the wrong file</summary><p>Use <b>Edit submission</b> before the deadline, or ask your lecturer to revert it to draft. See <a href="#edit-resubmit">Edit or resubmit</a>.</p></details>
+<details><summary>My file won't upload</summary><p>Usually it's too big or the wrong type. See <a href="#upload-errors">Fix upload errors</a> and <a href="#compress">Make large files smaller</a>.</p></details>
+<details><summary>My internet went off during a quiz</summary><p>Reconnect quickly and continue your attempt. The timer keeps running. See <a href="#quiz-disconnect">Internet cut off during a quiz</a>.</p></details>
+<details><summary>Why can't I see my quiz answers?</summary><p>Lecturers decide when results and correct answers are shown, often after the quiz closes. See <a href="#quiz-review">Review quiz results</a>.</p></details>
+<details><summary>Can I do everything on my phone?</summary><p>Most things work on a phone. Some tests, files or live classes may need a computer or a special app, so check what your lecturer asks for. See <a href="#phone-docs">Phone assignments</a>.</p></details>
+</div>
+<div class="faq-group">
+<h3>About this guide</h3>
+<details><summary>Is this the official University of Liberia guide?</summary><p>No. It's an <b>independent educational resource</b>. Always follow official UL announcements and your lecturers' instructions if anything differs.</p></details>
+<details><summary>The pictures look different from my screen</summary><p>That's normal. Pictures are simplified example drawings, not real UL screenshots. Look for the same <b>words</b> (e.g. "Add submission", "Attempt quiz").</p></details>
+<details><summary>Where is my progress saved? Is it private?</summary><p>Your checkmarks are saved only in your own browser on this device (using "local storage"). This guide does not send your progress anywhere, and you don't need an account. Clearing browser data, private browsing, or using another device starts fresh.</p></details>
+<details><summary>Why are some lessons marked "Depends on UL setup"?</summary><p>Some things, like account activation, password reset, live classes and the app, depend on choices the university makes. We are still waiting for UL to confirm these steps. We show the typical steps and tell you to check official instructions.</p></details>
+</div>
+</div>
+</section>
+<!-- ================= GLOSSARY ================= -->
+<section id="words" style="padding-top:0">
+<div class="wrap">
+<span class="eyebrow">Moodle words</span>
+<h2>Words you'll see, explained simply</h2>
+<p class="lead">Type a word to search, or browse the list.</p>
+<label class="sr-only" for="glossSearch">Search the word list</label>
+<input class="gloss-search" id="glossSearch" placeholder="🔍 Search words, e.g. quiz" type="search"/>
+<div class="gloss" id="gloss">
+<div><b>Activity</b><span>Something to do in a course: an assignment, quiz or forum.</span></div>
+<div><b>Activity completion</b><span>Checkmarks showing which items you've finished.</span></div>
+<div><b>Announcements</b><span>Course news posted by the lecturer, usually also emailed.</span></div>
+<div><b>Attempt</b><span>One try at a quiz.</span></div>
+<div><b>Authenticator app</b><span>A phone app that confirms it's really you when signing in.</span></div>
+<div><b>Browser</b><span>The app you use for websites, e.g. Chrome or Safari.</span></div>
+<div><b>Cache / browser data</b><span>Stored website files. Clearing it can fix pages that behave strangely (it also erases this guide's progress).</span></div>
+<div><b>Course</b><span>The online space for one subject, like ENGL 101.</span></div>
+<div><b>Cut-off date</b><span>The final moment. After it, you can't submit at all.</span></div>
+<div><b>Dashboard</b><span>Your personal home page after you log in.</span></div>
+<div><b>Draft (not submitted)</b><span>Your file is saved but not yet handed in.</span></div>
+<div><b>Due date</b><span>The deadline. Work after this may be marked late.</span></div>
+<div><b>Enrollment</b><span>Being added to a course in Moodle so you can see it. (Moodle may spell it "enrolment".)</span></div>
+<div><b>Feedback</b><span>Your lecturer's comments on your work.</span></div>
+<div><b>File picker</b><span>The window for choosing and uploading files.</span></div>
+<div><b>Forum</b><span>An online discussion board for the class.</span></div>
+<div><b>Gradebook / Grades</b><span>Where your marks and feedback are listed.</span></div>
+<div><b>Incognito / private window</b><span>A browser window that forgets everything when closed. Good for shared computers.</span></div>
+<div><b>KB / MB / GB</b><span>File sizes: 1,000 KB ≈ 1 MB; 1,000 MB ≈ 1 GB. Bigger = more data.</span></div>
+<div><b>Lecturer / instructor</b><span>The teacher of your course. This guide says "lecturer".</span></div>
+<div><b>Learning Management System (LMS)</b><span>A website for running courses online. Moodle is one.</span></div>
+<div><b>Local storage</b><span>Space in your browser where this guide saves your progress, on your device only.</span></div>
+<div><b>Microsoft sign-in</b><span>The page where you enter your UL email and password.</span></div>
+<div><b>Multi-factor authentication (MFA)</b><span>Signing in with your password <i>plus</i> something else, like a phone code.</span></div>
+<div><b>Notification</b><span>An alert (🔔) that something new happened.</span></div>
+<div><b>Password app (password manager)</b><span>A trusted app that safely remembers your passwords for you.</span></div>
+<div><b>Online text</b><span>An assignment you type directly into Moodle.</span></div>
+<div><b>Participants</b><span>The list of people in a course.</span></div>
+<div><b>PDF</b><span>A file type that looks the same on every device.</span></div>
+<div><b>Phishing</b><span>Fake messages or sites that try to steal your password.</span></div>
+<div><b>Plagiarism</b><span>Using someone else's words or ideas as if they were your own.</span></div>
+<div><b>Private files</b><span>Your personal storage area inside Moodle.</span></div>
+<div><b>Recording</b><span>A saved copy of a live class you can watch later.</span></div>
+<div><b>Resource</b><span>Something to read or watch: a file, page, video or link.</span></div>
+<div><b>Section / Topic / Week</b><span>A part of a course, like a chapter.</span></div>
+<div><b>Submit</b><span>Hand in your work so the lecturer can mark it.</span></div>
+<div><b>Timeline</b><span>The Dashboard list of upcoming deadlines.</span></div>
+<div><b>Upload / Download</b><span>Upload = send from your device to Moodle. Download = save from Moodle to your device.</span></div>
+<div><b>Virtual classroom</b><span>A live online class with sound, slides and chat.</span></div>
+<div><b>ZIP file</b><span>Several files packed into one. Tap and choose "Extract" to open.</span></div>
+</div>
+<p class="muted" hidden="" id="glossEmpty">No words match. Try a shorter search.</p>
+</div>
+</section>
+<!-- ================= HELP ================= -->
+<section id="help" style="padding-top:0">
+<div class="wrap">
+<span class="eyebrow">Get help</span>
+<h2>Who to ask</h2>
+<p class="lead">You're not alone. Ask early, before a deadline becomes a problem. We don't list phone numbers or emails here because they can change, so get current contacts from your college, department notice board or official UL announcements.</p>
+<div class="help">
+<div><h3>👩‍🏫 Your lecturer</h3><p>Course content, assignments, deadlines, quiz problems, extensions, missing course items. Message them on Moodle (<a href="#messages">how</a>).</p></div>
+<div><h3>🏛️ Your college or department</h3><p>Registration questions, missing courses, and finding the right office to contact.</p></div>
+<div><h3>💻 Office of Information Technology (OIT)</h3><p>UL email accounts, sign-in and password problems, security info, and system errors. Bring your student ID. Use the <a href="#report-problem">problem report checklist</a>.</p></div>
+<div><h3>📚 Teaching &amp; Learning Center (TLC)</h3><p>The university's center that has provided e-learning and Moodle training. Ask whether student sessions or guides are available.</p></div>
+<div><h3>🤝 Classmates and study groups</h3><p>Great for "where is this button?" questions and staying motivated. Never share passwords or individual assignment answers.</p></div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<p><strong>Moodle Made Easy is an independent educational resource. It is not an official University of Liberia website and is not endorsed by the University of Liberia, Moodle or Microsoft.</strong></p>
+<p>All screen pictures are simplified example illustrations, not real screenshots. Names, emails and marks shown are made up. Features vary with university and course settings. Always follow official UL announcements and your lecturers' instructions.</p>
+<p>This page never asks for or collects your login details. Your lesson progress stays in your own browser.</p>
+<p>Guide last updated: December 5, 2026. Some student sign-in steps and university rules are still waiting for confirmation from UL.</p>
+<p>This guide saves your progress only in your own browser. If the guide is put on a website, that website’s host may keep normal visitor logs. Other websites linked here have their own privacy rules.</p>
+</div></footer>
+<button aria-label="Back to top" class="to-top" type="button">↑</button>
+<dialog aria-labelledby="imageTitle" id="imageDialog"><div class="dialog-head"><h2 id="imageTitle">Illustration</h2><button class="btn btn-plain" id="closeImage" type="button">Close</button></div><p class="muted">Example drawing, not a real screenshot. Scroll sideways if needed.</p><div class="zoom-scroll" id="imageContent"></div></dialog>
+<script>
+(function(){
+  /* ===== SETTINGS ===== */
+  const MOODLE_URL = "https://elearning.ul.edu.lr/";   // UL eLearning (Moodle) address
+  const STORE_KEY  = "ulMoodleGuide.v2";
+  /* ==================== */
+
+  const $  = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+  // Address everywhere
+  const host = MOODLE_URL.replace(/^https?:\/\//,'').replace(/\/$/,'');
+  $$('.moodle-host').forEach(el => el.textContent = host);
+  $$('a.moodle-url').forEach(a => { a.href = MOODLE_URL; a.textContent = host; });
+
+  // Storage (safe if blocked)
+  const store = {
+    get(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {done:[]}; }catch(e){ return {done:[]}; } },
+    set(v){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(v)); }catch(e){} }
+  };
+  let state = store.get(); if(!state || typeof state !== 'object' || Array.isArray(state)) state = {done:[]}; if(!Array.isArray(state.done)) state.done = [];
+
+  const parts = $$('.part');
+  const steps = $$('.step');
+  const SRC = {
+    ul:      ['ul','✔ UL site observed'],
+    general: ['general','📘 General Moodle'],
+    varies:  ['varies','⚙ Depends on UL setup'],
+    skill:   ['skill','🛠 Digital skill']
+  };
+
+  // Number lessons, add source badges and accessible labels
+  steps.forEach((s, i) => {
+    const n = i + 1, title = $('h3', s).textContent.trim();
+    s.dataset.n = n; s.dataset.title = title;
+    $('.num', s).textContent = n;
+    const src = SRC[s.dataset.src] || SRC.general;
+    const b = document.createElement('span'); b.className = 'srcb ' + src[0]; b.textContent = src[1];
+    $('.head', s).appendChild(b);
+    const cb = $('.done-row input', s);
+    cb.setAttribute('aria-label', 'Mark lesson ' + n + ', ' + title + ', as done');
+    cb.checked = state.done.includes(s.id);
+  });
+
+  // Build tabs
+  const tabsEl = $('#tabs');
+  parts.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role','tab'); b.id = 'tab-' + p.id;
+    b.setAttribute('aria-controls', p.id);
+    b.innerHTML = '<small>Part ' + (i+1) + '</small>' + p.dataset.part + '<span class="tc"></span>';
+    p.setAttribute('aria-labelledby', b.id);
+    b.addEventListener('click', () => showPart(p.id));
+    tabsEl.appendChild(b);
+  });
+  const tabs = $$('[role="tab"]', tabsEl);
+  tabsEl.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    let j = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i+1) % tabs.length;
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   j = (i-1+tabs.length) % tabs.length;
+    if (e.key === 'Home') j = 0; if (e.key === 'End') j = tabs.length-1;
+    if (j !== null){ e.preventDefault(); tabs[j].focus(); showPart(parts[j].id); }
+  });
+
+  function showPart(id, scrollTarget, instant){
+    parts.forEach((p, i) => {
+      const on = p.id === id;
+      p.hidden = !on;
+      tabs[i].setAttribute('aria-selected', on);
+      tabs[i].tabIndex = on ? 0 : -1;
+    });
+    state.tab = id; store.set(state);
+    if (scrollTarget) requestAnimationFrame(() => scrollTarget.scrollIntoView({behavior: (instant || reduce()) ? 'instant' : 'smooth', block:'start'}));
+  }
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function goToStep(id, instant){
+    const s = document.getElementById(id); if (!s || !s.classList.contains('step')) return false;
+    showPart(s.closest('.part').id, s, instant);
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    s.focus({preventScroll:true});
+    return true;
+  }
+
+  // Next/prev buttons
+  $$('[data-next]').forEach(b => b.addEventListener('click', () => showPart(b.dataset.next, $('#guide'))));
+
+  // Any in-page link to a lesson opens the right tab
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el && el.classList.contains('step')) { e.preventDefault(); goToStep(id); }
+  });
+
+  // Topic map
+  const map = $('#topicMap');
+  parts.forEach((p, i) => {
+    const g = document.createElement('div'); g.className = 'topic-group';
+    g.innerHTML = '<details'+(i===0?' open':'')+'><summary><h3><span class="pill">Part ' + (i+1) + '</span>' + p.dataset.part + '<span class="cnt" data-cnt="' + p.id + '"></span></h3></summary><p>' + p.dataset.desc + '</p><ol></ol></details>';
+    $$('.step', p).forEach(s => {
+      const li = document.createElement('li');
+      li.innerHTML = '<a href="#' + s.id + '" data-step="' + s.id + '"><span class="n" aria-hidden="true">' + s.dataset.n + '</span><span>' + s.dataset.title + '</span></a>';
+      $('ol', g).appendChild(li);
+    });
+    map.appendChild(g);
+  });
+
+  // Search lesson titles and instructions. Expand only matching categories.
+  const ls=$('#lessonSearch');
+  const groups=$$('.topic-group',map);
+  const searchable=steps.map(s=>[s.id, (s.dataset.title+' '+s.querySelector('.why').textContent+' '+s.querySelector('div').textContent).toLowerCase()]);
+  function filterLessons(){
+    const words=ls.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matches=new Set(searchable.filter(x=>words.every(w=>x[1].includes(w))).map(x=>x[0]));
+    groups.forEach((g,i)=>{let n=0; $$('li',g).forEach(li=>{const m=matches.has($('a',li).dataset.step);li.hidden=!m;if(m)n++;});g.hidden=n===0; if(words.length) $('details',g).open=n>0; else $('details',g).open=i===0;});
+    $('#lessonCount').textContent=matches.size+' of '+steps.length+' lessons'; $('#lessonEmpty').hidden=matches.size!==0;
+  }
+  ls.addEventListener('input',filterLessons); filterLessons();
+  // Original illustration viewer. No external images or libraries.
+  const dlg=$('#imageDialog'), content=$('#imageContent'); let trigger;
+  if (dlg && content && typeof dlg.showModal === 'function') {
+  $$('.enlarge').forEach(b=>b.addEventListener('click',()=>{trigger=b;const art=b.closest('figure').querySelector('.browser,.phone,.conf'); if(!art)return;const copy=art.cloneNode(true); $$('[id]',copy).forEach(x=>x.removeAttribute('id'));content.replaceChildren(copy); $('#imageTitle').textContent=b.closest('.step').dataset.title; dlg.showModal(); $('#closeImage').focus();}));
+  $('#closeImage').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('close',()=>{content.replaceChildren();if(trigger)trigger.focus();});
+  } else { $$('.enlarge').forEach(b=>b.hidden=true); }
+  // Browser back and forward restore the correct category.
+  window.addEventListener('hashchange',()=>{const el=document.getElementById(location.hash.slice(1));if(el&&el.classList.contains('step'))goToStep(el.id);});
+  // Hero + lead text (dynamic totals)
+  $('#heroStats').innerHTML = '<span>' + steps.length + ' short lessons</span><span>' + parts.length + ' parts</span><span>Free · no sign-up</span><span>Phone-friendly</span>';
+  $('#topicsLead').textContent = 'There are ' + steps.length + ' short lessons in ' + parts.length + ' parts. Go in order if you\'re brand new, or tap any lesson to jump straight to it. A green checkmark shows what you\'ve finished.';
+
+  // Progress
+  function update(){
+    state.done = steps.filter(s => $('.done-row input', s).checked).map(s => s.id);
+    store.set(state);
+    const total = steps.length, done = state.done.length, pct = Math.round(done/total*100);
+    $('#fill').style.width = pct + '%';
+    $('#pbar').setAttribute('aria-valuenow', pct);
+    $('#plabel').textContent = done === total ? 'All ' + total + ' lessons done. Well done! 🎉' : done + ' of ' + total + ' lessons done (' + pct + '%)';
+    steps.forEach(s => s.classList.toggle('is-done', state.done.includes(s.id)));
+    $('#startBtn').textContent = done ? (done === total ? 'Review the lessons' : 'Continue learning') : 'Start learning';
+    $$('[data-step]').forEach(a => {
+      const d = state.done.includes(a.dataset.step);
+      a.classList.toggle('done', d);
+      $('.n', a).textContent = d ? '✓' : document.getElementById(a.dataset.step).dataset.n;
+      a.setAttribute('aria-label',document.getElementById(a.dataset.step).dataset.title+(d?' (completed)':''));
+    });
+    parts.forEach((p, i) => {
+      const ps = $$('.step', p), pd = ps.filter(s => state.done.includes(s.id)).length;
+      const txt = pd + ' / ' + ps.length + (pd === ps.length ? ' ✓' : '');
+      $('.tc', tabs[i]).textContent = txt;
+      $('[data-cnt="' + p.id + '"]').textContent = txt;
+    });
+  }
+  steps.forEach(s => $('.done-row input', s).addEventListener('change', update));
+
+  // Reset (two clicks, no pop-up)
+  const reset = $('#resetBtn'); let armed = false, t;
+  reset.addEventListener('click', () => {
+    if (!armed){ armed = true; reset.textContent = 'Tap again to erase all your checkmarks'; t = setTimeout(() => { armed = false; reset.textContent = 'Reset my progress'; }, 4000); return; }
+    clearTimeout(t); armed = false; reset.textContent = 'Reset my progress';
+    steps.forEach(s => $('.done-row input', s).checked = false); update();
+  });
+
+  // Start button: first unfinished lesson
+  $('#startBtn').addEventListener('click', e => {
+    e.preventDefault();
+    const next = steps.find(s => !state.done.includes(s.id)) || steps[0];
+    goToStep(next.id);
+  });
+
+  // Glossary search
+  const gs = $('#glossSearch'), gi = $$('#gloss > div');
+  gs.addEventListener('input', () => {
+    const q = gs.value.trim().toLowerCase(); let shown = 0;
+    gi.forEach(d => { const m = !q || d.textContent.toLowerCase().includes(q); d.hidden = !m; if (m) shown++; });
+    $('#glossEmpty').hidden = shown > 0;
+  });
+
+  // Sticky nav highlight + back-to-top
+  const links = $$('nav.toc a'), topBtn = $('.to-top');
+  window.addEventListener('scroll', () => {
+    topBtn.classList.toggle('show', scrollY > 600);
+    let cur = null;
+    links.forEach(l => { const s = $(l.getAttribute('href')); if (s && s.getBoundingClientRect().top < 120) cur = l; });
+    links.forEach(l => l.classList.toggle('active', l === cur));
+  }, {passive:true});
+  topBtn.addEventListener('click', () => scrollTo({top:0, behavior: reduce() ? 'auto' : 'smooth'}));
+
+  // Initial state
+  const hashId = location.hash.slice(1);
+  const startOnLesson = hashId && document.getElementById(hashId) && document.getElementById(hashId).classList.contains('step');
+  if (!startOnLesson) showPart(parts.some(p => p.id === state.tab) ? state.tab : parts[0].id);
+  update();
+  // Open a shared lesson link after the page has finished laying out, so it lands on the right lesson.
+  if (startOnLesson) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; showPart(document.getElementById(hashId).closest('.part').id); window.addEventListener('load', () => setTimeout(() => goToStep(hashId, true), 0)); }
+})();
+</script>
+</body>
+</html>
