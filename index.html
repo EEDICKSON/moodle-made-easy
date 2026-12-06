@@ -368,13 +368,13 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 .zoom-scroll>.browser{min-width:540px}.zoom-scroll>.phone{width:300px}.zoom-scroll>.conf{min-width:480px}
 .zoom-scroll .screen,.zoom-scroll .pscreen{font-size:1rem}.zoom-scroll .mbar .links{display:flex}
 
+@media (max-width:1100px){.toplinks{display:none}}
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr}
   .dash{grid-template-columns:1fr 1fr}
   .dash .lvl{grid-column:1/-1}
   .badges{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
   .step{grid-template-columns:1fr;padding:22px;gap:20px}
-  .toplinks{display:none}
   .weekrow{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 }
 @media (max-width:600px){
@@ -413,6 +413,69 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
+}
+
+/* ===== Phase 1: essentials path ===== */
+.ess{display:inline-flex;align-items:center;font-size:.74rem;font-weight:900;padding:3px 10px;border-radius:99px;background:#fef3c7;color:#92400e;white-space:nowrap}
+.ess-top{display:flex;align-items:center;gap:14px;margin:-8px 0 26px;flex-wrap:wrap}
+.ess-meter{flex:1;min-width:160px;max-width:420px;height:14px;background:#e9e8f1;border-radius:99px;overflow:hidden}
+.ess-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#f97316);border-radius:99px;transition:width .4s}
+.epath{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 12px}
+.epath li{position:relative;text-align:center}
+.epath li:not(:nth-child(5n)):not(:last-child)::after{content:"";position:absolute;top:38px;left:calc(50% + 40px);width:calc(100% - 68px);height:5px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 16px)}
+.epath a{display:block;text-decoration:none;color:var(--ink);border-radius:18px;padding:6px 4px}
+.epath a:hover .eci{transform:translateY(-3px)}
+.epath .eci{position:relative;width:80px;height:80px;margin:0 auto 10px;border-radius:50%;background:#fff;border:5px solid var(--c);color:var(--d);display:grid;place-items:center;box-shadow:0 12px 24px -14px rgba(0,0,0,.5);transition:transform .2s}
+.epath .eci .ico{width:34px;height:34px;stroke-width:1.8}
+.epath .en{position:absolute;top:-8px;left:-8px;width:30px;height:30px;border-radius:50%;background:var(--d);color:#fff;font-weight:900;font-size:.85rem;display:grid;place-items:center;border:3px solid var(--bg)}
+.epath b{display:block;font-size:.98rem;font-weight:900;line-height:1.2}
+.epath small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.epath li.done .eci{background:var(--ok);border-color:var(--ok);color:#fff}
+.epath li.done .en{background:var(--ok)}
+.epath li.next .eci{box-shadow:0 0 0 6px #fde68a,0 12px 24px -14px rgba(0,0,0,.5)}
+.epath li.next small{color:#b45309;font-weight:900}
+
+/* ===== Phase 1: part quizzes ===== */
+.pquiz{background:#fff;border-radius:var(--radius);padding:24px;margin:6px 0 26px;border:3px solid var(--c);position:relative}
+.pq-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.pq-head .ci{width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.pq-head h3{margin:0;font-size:1.3rem;font-weight:900}
+.pq-head p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.pq-status{margin-left:auto;font-weight:900;font-size:.85rem;border-radius:99px;padding:5px 12px;background:var(--bg);color:var(--muted)}
+.pq-status.passed{background:var(--ok-soft);color:var(--ok)}
+.qq{border:0;margin:0 0 16px;padding:16px;background:var(--bg);border-radius:16px}
+.qq legend{float:left;width:100%;font-weight:900;margin-bottom:10px;padding:0;font-size:1.02rem}
+.qq legend span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:.82rem;margin-right:8px}
+.qopts{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.qopt{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink);min-height:48px}
+.qopt:hover:not(:disabled){border-color:var(--c)}
+.qopt .lt{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem;color:var(--muted)}
+.qopt:disabled{cursor:default}
+.qopt.right{border-color:#16a34a;background:#e3f6ea}.qopt.right .lt{background:#16a34a;border-color:#16a34a;color:#fff}
+.qopt.wrong{border-color:#e11d48;background:#ffe4e6}.qopt.wrong .lt{background:#e11d48;border-color:#e11d48;color:#fff}
+.qopt.dim{opacity:.55}
+.qfb{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:.93rem}
+.qfb.ok{background:#e3f6ea;color:#134f32}.qfb.no{background:#fff1e3;color:#9a3d00}
+.pq-result{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#eef2ff,#faf5ff);border-radius:16px;padding:16px}
+.pq-score{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.4rem;color:#fff;background:var(--c);flex:none}
+.pq-result.pass .pq-score{background:#16a34a}
+.pq-result b{display:block;font-size:1.1rem}
+.pq-result p{margin:2px 0 0;color:var(--muted)}
+.pq-result .btn{margin-left:auto}
+.badge .qstar{position:absolute;right:-2px;top:-2px;font-size:1rem;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.badge{position:relative}
+.tg .qdone{font-size:.7rem;font-weight:900;background:rgba(255,255,255,.25);padding:1px 7px;border-radius:99px;margin-left:6px}
+@media (max-width:900px){.epath{grid-template-columns:repeat(2,minmax(0,1fr))}.epath li::after{display:none}}
+@media (max-width:600px){
+  .epath{grid-template-columns:1fr;gap:8px}
+  .epath li{text-align:left}
+  .epath a{display:flex;align-items:center;gap:14px;padding:8px 0}
+  .epath .eci{width:62px;height:62px;margin:0;flex:none}
+  .epath .eci .ico{width:28px;height:28px}
+  .epath li:not(:last-child)::after,.epath li:not(:nth-child(5n)):not(:last-child)::after{display:block!important;content:"";position:absolute;left:29px!important;top:70px!important;width:5px!important;height:calc(100% - 62px)!important;background:repeating-linear-gradient(180deg,var(--c) 0 8px,transparent 8px 13px)!important;border-radius:5px}
+  .pquiz{padding:16px}
+  .pq-status{margin-left:0}
+  .pq-result .btn{margin-left:0;width:100%}
 }
 
 /* ===== drawn Moodle screens ===== */
@@ -559,7 +622,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
  <div class="wrap">
   <a class="brand" href="#top"><span class="logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><span class="t">Moodle Made Easy</span></a>
   <nav class="toplinks" aria-label="Page sections">
-   <a href="#start">Start</a><a href="#progress">My progress</a><a href="#topics">Lessons</a><a href="#safety">Stay safe</a><a href="#learnwell">Study smart</a><a href="#faq">Questions</a><a href="#help">Help</a>
+   <a href="#essentials">Essentials</a><a href="#topics">Lessons</a><a href="#progress">Progress</a><a href="#safety">Stay safe</a><a href="#learnwell">Study smart</a><a href="#help">Help</a>
   </nav>
   <div class="stats">
    <a class="pill xp" href="#progress" title="Your points"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><b id="xpTop">0</b><span class="lbl">XP</span></a>
@@ -596,6 +659,17 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
    </div>
    <p class="wheel-hint">Tap a circle to open that part</p>
   </div>
+ </div>
+</section>
+
+<!-- ESSENTIALS PATH -->
+<section id="essentials">
+ <div class="wrap">
+  <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg> New here? Start with these</span>
+  <h2>The 10 essentials</h2>
+  <p class="lead">These 10 lessons are enough to use Moodle on your own. Do them in order, then explore the rest when you need it.</p>
+  <div class="ess-top"><div class="ess-meter"><i id="essFill"></i></div><b id="essCount">0 of 10 done</b></div>
+  <ol class="epath" id="epath"></ol>
  </div>
 </section>
 
@@ -648,7 +722,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
  <div class="wrap">
   <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M9 21h6M10 17h4v4h-4z"/></svg> My progress</span>
   <h2>Learn a little every day</h2>
-  <p class="lead">Earn <b>10 XP</b> for each lesson, level up from New student to Moodle Graduate, and collect a badge for every part.</p>
+  <p class="lead">Earn <b>10 XP</b> for each lesson and <b>20 XP</b> for each part quiz you pass. Level up from New student to Moodle Graduate and collect a badge for every part (⭐ when you pass its quiz).</p>
   <div class="dash">
    <div class="dcard lvl"><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><h3>Your level</h3><div class="big" id="lvlName">New student</div>
     <div class="xpbar"><i id="xpFill"></i></div><p id="lvlNext">50 XP to Freshman</p></div>
@@ -684,7 +758,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
   <noscript><p class="notice">JavaScript is off. All lessons are shown below in order. Search and progress need JavaScript.</p></noscript>
   <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg> Step-by-step</span>
   <h2>Learn it, try it, check it off</h2>
-  <p class="lead">Pick a part. Follow the numbered steps on your own phone or computer, then tap <b>Mark as done</b>.</p>
+  <p class="lead">Pick a part. Follow the numbered steps on your own phone or computer, then tap <b>Mark as done</b>. Each part ends with a short quiz.</p>
   <div class="tabs" role="tablist" aria-label="Course parts" id="tabs"></div>
   <div class="progress"><div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><div class="fill" id="fill"></div></div><span class="label" id="plabel" aria-live="polite"></span></div>
   
@@ -694,7 +768,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <article class="step" id="open-site" data-src="ul" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="num">1</span></div>
-<div><h3>Open the UL Moodle website</h3><p class="why">Find the real UL eLearning site and save it so you can always get back safely.</p><span class="srcb ul">✔ Seen on UL site</span></div></div>
+<div><h3>Open the UL Moodle website</h3><p class="why">Find the real UL eLearning site and save it so you can always get back safely.</p><span class="srcb ul">✔ Seen on UL site</span> <span class="ess">⭐ Essential</span></div></div>
 <ol>
 <li>Open a web browser such as <b>Chrome</b> (Android) or <b>Safari</b> (iPhone).</li>
 <li>Tap the address bar at the top and type <span class="kbd">elearning.ul.edu.lr</span>.</li>
@@ -751,7 +825,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <article class="step" id="login-ul-email" data-src="ul" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span class="num">3</span></div>
-<div><h3>Log in with the "UL Email" button</h3><p class="why">The UL login page has a <b>UL Email</b> button that opens a Microsoft sign-in page. (We have seen staff use it. Ask UL if students use it too.)</p><span class="srcb ul">✔ Seen on UL site</span></div></div>
+<div><h3>Log in with the "UL Email" button</h3><p class="why">The UL login page has a <b>UL Email</b> button that opens a Microsoft sign-in page. (We have seen staff use it. Ask UL if students use it too.)</p><span class="srcb ul">✔ Seen on UL site</span> <span class="ess">⭐ Essential</span></div></div>
 <ol>
 <li>On UL eLearning, tap <span class="kbd">Log in</span> (top-right).</li>
 <li>Tap <span class="kbd">UL Email</span>, if UL has told you to sign in this way.</li>
@@ -868,7 +942,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <article class="step" id="dashboard" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="num">7</span></div>
-<div><h3>Find your way around the Dashboard</h3><p class="why">The Dashboard is your home page after logging in. Knowing the top bar saves you time every day.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Find your way around the Dashboard</h3><p class="why">The Dashboard is your home page after logging in. Knowing the top bar saves you time every day.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
 <ul>
 <li><b>Home</b>: the main site page.</li>
 <li><b>Dashboard</b>: your upcoming deadlines (Timeline) and calendar.</li>
@@ -927,6 +1001,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <figcaption>Open the menu under your initials, then Profile.</figcaption>
 <button aria-label="Enlarge illustration for Your profile and privacy settings" class="enlarge linkbtn" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4M11 8v6M8 11h6"></path></svg> Enlarge picture</button></figure>
 </article></div>
+<section class="pquiz" data-quiz="p1" aria-label="Part 1 quiz"></section>
 <div class="next-part"><span></span><button class="btn btn-blue" data-next="p2" type="button">Next: Your courses →</button></div>
 </div>
 <div class="part" id="p2" role="tabpanel" data-part="Your courses" data-desc="Find your courses, read announcements, get notes and videos, track progress." data-icon="book" style="--c:#ef5b3a;--d:#b23a1f">
@@ -935,7 +1010,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <article class="step" id="open-courses" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg><span class="num">9</span></div>
-<div><h3>Open your courses</h3><p class="why">Go into the online classroom for each subject you're taking this semester.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Open your courses</h3><p class="why">Go into the online classroom for each subject you're taking this semester.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
 <ol>
 <li>Tap <span class="kbd">My courses</span> in the top bar (☰ on a phone).</li>
 <li>You'll see a card for each course you're enrolled in.</li>
@@ -1035,7 +1110,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <article class="step" id="announcements" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8"/></svg><span class="num">12</span></div>
-<div><h3>Read course announcements</h3><p class="why">Lecturers use Announcements for important news: changed deadlines, class times, exam information.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Read course announcements</h3><p class="why">Lecturers use Announcements for important news: changed deadlines, class times, exam information.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
 <ol>
 <li>Open a course. <b>Announcements</b> is usually the first item at the top.</li>
 <li>Tap it to see all posts, newest first. Tap a post title to read it fully.</li>
@@ -1141,6 +1216,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <figcaption>Green = done. Grey = still to do.</figcaption>
 <button aria-label="Enlarge illustration for Understand activity completion and progress" class="enlarge linkbtn" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4M11 8v6M8 11h6"></path></svg> Enlarge picture</button></figure>
 </article></div>
+<section class="pquiz" data-quiz="p2" aria-label="Part 2 quiz"></section>
 <div class="next-part"><button class="btn btn-plain" data-next="p1" type="button">← Getting in</button><button class="btn btn-blue" data-next="p3" type="button">Next: Doing your work →</button></div>
 </div>
 <div class="part" id="p3" role="tabpanel" data-part="Doing your work" data-desc="Assignments, quizzes, discussions, grades and feedback." data-icon="edit" style="--c:#e0314b;--d:#a8182e">
@@ -1182,7 +1258,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <article class="step" id="submit-file" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M4 4h16"/></svg><span class="num">17</span></div>
-<div><h3>Submit a file assignment</h3><p class="why">Hand in a document (essay, report, scanned work) to your lecturer through Moodle.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Submit a file assignment</h3><p class="why">Hand in a document (essay, report, scanned work) to your lecturer through Moodle.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
 <ol>
 <li>Open the assignment (📝). Read the instructions and <b>due date</b>.</li>
 <li>Tap <span class="kbd">Add submission</span>.</li>
@@ -1236,7 +1312,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <article class="step" id="submission-status" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="num">19</span></div>
-<div><h3>Check your submission status</h3><p class="why">Make sure your work really arrived. This is your proof.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Check your submission status</h3><p class="why">Make sure your work really arrived. This is your proof.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
 <ul>
 <li><b>Submission status</b>: should say <span class="status ok">Submitted for grading</span>.</li>
 <li><b>Grading status</b>: "Not graded" until your lecturer marks it.</li>
@@ -1294,7 +1370,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <article class="step" id="take-quiz" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span class="num">21</span></div>
-<div><h3>Take a quiz</h3><p class="why">Answer online questions set by your lecturer, from short practice quizzes to graded tests.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Take a quiz</h3><p class="why">Answer online questions set by your lecturer, from short practice quizzes to graded tests.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
 <ol>
 <li>Open the quiz (✅). Read the information: <b>opens/closes</b>, <b>time limit</b>, <b>attempts allowed</b>.</li>
 <li>Tap <span class="kbd">Attempt quiz</span> (and <span class="kbd">Start attempt</span> if asked).</li>
@@ -1403,7 +1479,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <article class="step" id="grades" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span class="num">25</span></div>
-<div><h3>See your grades and feedback</h3><p class="why">Check your marks and read your lecturer's comments so you can improve.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>See your grades and feedback</h3><p class="why">Check your marks and read your lecturer's comments so you can improve.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
 <ol>
 <li>Inside a course, tap <span class="kbd">Grades</span> in the course menu, <b>or</b> tap your initials → <span class="kbd">Grades</span> for all courses.</li>
 <li>Tap an item name to see the full <b>feedback</b>, including any comments or files the lecturer attached.</li>
@@ -1430,6 +1506,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <figcaption>Your marks and the lecturer's comments.</figcaption>
 <button aria-label="Enlarge illustration for See your grades and feedback" class="enlarge linkbtn" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4M11 8v6M8 11h6"></path></svg> Enlarge picture</button></figure>
 </article></div>
+<section class="pquiz" data-quiz="p3" aria-label="Part 3 quiz"></section>
 <div class="next-part"><button class="btn btn-plain" data-next="p2" type="button">← Your courses</button><button class="btn btn-blue" data-next="p4" type="button">Next: Staying on track →</button></div>
 </div>
 <div class="part" id="p4" role="tabpanel" data-part="Staying on track" data-desc="Deadlines, reminders, alerts, messages, files, the app and offline study." data-icon="calendar" style="--c:#b8327e;--d:#8c1f5e">
@@ -1646,7 +1723,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <article class="step" id="logout" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span class="num">33</span></div>
-<div><h3>Log out safely</h3><p class="why">On shared computers, the next person could open your account, read your messages or even submit work as you.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Log out safely</h3><p class="why">On shared computers, the next person could open your account, read your messages or even submit work as you.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
 <ol>
 <li>Tap your initials (top-right) → <span class="kbd">Log out</span>.</li>
 <li>On a shared computer, also sign out of Microsoft if it is still signed in. Then close <b>all</b> browser windows and delete any files you downloaded.</li>
@@ -1666,6 +1743,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <figcaption>Log out is at the bottom of the menu under your initials.</figcaption>
 <button aria-label="Enlarge illustration for Log out safely" class="enlarge linkbtn" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4M11 8v6M8 11h6"></path></svg> Enlarge picture</button></figure>
 </article></div>
+<section class="pquiz" data-quiz="p4" aria-label="Part 4 quiz"></section>
 <div class="next-part"><button class="btn btn-plain" data-next="p3" type="button">← Doing your work</button><button class="btn btn-blue" data-next="p5" type="button">Next: Online classes →</button></div>
 </div>
 <div class="part" id="p5" role="tabpanel" data-part="Attending online classes" data-desc="Find, join and take part in live lectures, and watch recordings." data-icon="video" style="--c:#7b4fb8;--d:#5a3591">
@@ -1819,6 +1897,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <figcaption>Use your real name and keep chat on topic.</figcaption>
 <button aria-label="Enlarge illustration for Online classroom etiquette" class="enlarge linkbtn" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4M11 8v6M8 11h6"></path></svg> Enlarge picture</button></figure>
 </article></div>
+<section class="pquiz" data-quiz="p5" aria-label="Part 5 quiz"></section>
 <div class="next-part"><button class="btn btn-plain" data-next="p4" type="button">← Staying on track</button><button class="btn btn-blue" data-next="p6" type="button">Next: Digital skills →</button></div>
 </div>
 <div class="part" id="p6" role="tabpanel" data-part="Essential digital skills" data-desc="Make, convert, scan, shrink, name, screenshot and find your files." data-icon="phone" style="--c:#1f8fd1;--d:#0e5f96">
@@ -2031,6 +2110,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <figcaption>Most downloads land in the Downloads folder.</figcaption>
 <button aria-label="Enlarge illustration for Find downloaded files" class="enlarge linkbtn" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4M11 8v6M8 11h6"></path></svg> Enlarge picture</button></figure>
 </article></div>
+<section class="pquiz" data-quiz="p6" aria-label="Part 6 quiz"></section>
 <div class="next-part"><button class="btn btn-plain" data-next="p5" type="button">← Online classes</button><button class="btn btn-blue" data-next="p7" type="button">Next: Solving problems →</button></div>
 </div>
 <div class="part" id="p7" role="tabpanel" data-part="Solving common problems" data-desc="Calm, step-by-step fixes for the problems students meet most." data-icon="alert" style="--c:#19a38f;--d:#0b6e60">
@@ -2178,6 +2258,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 <figcaption>Who, what, when, which device, plus a screenshot.</figcaption>
 <button aria-label="Enlarge illustration for Report a technical problem effectively" class="enlarge linkbtn" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4M11 8v6M8 11h6"></path></svg> Enlarge picture</button></figure>
 </article></div>
+<section class="pquiz" data-quiz="p7" aria-label="Part 7 quiz"></section>
 <div class="next-part"><button class="btn btn-plain" data-next="p6" type="button">← Digital skills</button><a class="btn" href="#safety" style="background:var(--ok);color:#fff">Finished! Read the safety tips →</a></div>
 </div>
  </div>
@@ -2373,8 +2454,62 @@ John Doe</div>
   /* ===== SETTINGS ===== */
   const MOODLE_URL = "https://elearning.ul.edu.lr/";
   const STORE_KEY  = "ulMoodleGuide.v2";   // same key as before, so old progress is kept
-  const XP_PER = 10;
-  const LEVELS = [[0,'New student'],[50,'Freshman'],[150,'Sophomore'],[250,'Junior'],[400,'Senior'],[500,'Moodle Graduate 🎓']];
+  const XP_PER = 10, XP_QUIZ = 20, PASS = 4;
+  const LEVELS = [[0,'New student'],[60,'Freshman'],[180,'Sophomore'],[320,'Junior'],[480,'Senior'],[640,'Moodle Graduate 🎓']];
+  const ESSENTIALS = [['open-site','Open the site'],['login-ul-email','Log in'],['dashboard','Your Dashboard'],['open-courses','Open a course'],['announcements','Read announcements'],['submit-file','Hand in work'],['submission-status','Check it arrived'],['take-quiz','Take a quiz'],['grades','See your marks'],['logout','Log out safely']];
+  /* ===== PART QUIZZES: 5 questions each. c = index of the correct answer. ===== */
+  const QUIZ = {
+   p1:[
+    {q:"What is the web address of UL's Moodle site?",a:["elearning.ul.edu.lr","ul-elearning.com","moodle-ul.net","elearning-ul.com"],c:0,f:"Type it yourself or use a bookmark. Look-alike addresses can be fake."},
+    {q:"Which button on the UL login page takes you to the Microsoft sign-in?",a:["Lost password?","UL Email","Log in as a guest","Cookies notice"],c:1,f:"The UL Email button opens the Microsoft sign-in page."},
+    {q:"The Microsoft sign-in page should show which address?",a:["Any address with a 🔒","login.microsoftonline.com","microsoft-ul-login.com","Whatever the link says"],c:1,f:"Check for exactly login.microsoftonline.com. A 🔒 alone doesn't prove a site is real."},
+    {q:"Your phone asks you to approve a sign-in, but you didn't try to sign in. What should you do?",a:["Approve it","Deny it, and tell OIT if it keeps happening","Approve it later","Send the code to a friend"],c:1,f:"Someone may know your password. Deny it and consider changing your password."},
+    {q:"You're on a computer lab PC. The page asks \"Stay signed in?\" What do you choose?",a:["Yes","No","It doesn't matter"],c:1,f:"On shared computers choose No, so the next person can't open your account."}
+   ],
+   p2:[
+    {q:"Where do lecturers post important news, like a changed deadline?",a:["Announcements","Private files","Your profile","Participants"],c:0,f:"Check Announcements in every course at least once a day."},
+    {q:"A course is missing from My courses. What should you check first?",a:["Make a new account","Set the filter to All and search for it","Reinstall your browser","Wait a month"],c:1,f:"It may be hidden under Past, Future or Removed from view."},
+    {q:"Which file uses the least data to download?",a:["220 KB","2 MB","48 MB","1 GB"],c:0,f:"KB is smaller than MB, and MB is smaller than GB."},
+    {q:"How can you use less data when watching a lecture video?",a:["Use full screen","Lower the quality to 360p or 240p","Turn up the volume","Watch it twice"],c:1,f:"Lower quality uses much less data, and most lectures are still clear."},
+    {q:"Next to an assignment you see \"To do: Submit\". What does it mean?",a:["It is already marked","You still need to hand it in","The lecturer deleted it","It is optional"],c:1,f:"Completion labels show what you still need to do."}
+   ],
+   p3:[
+    {q:"Your assignment says \"Draft (not submitted)\". Is it handed in?",a:["Yes, it's done","No, tap Submit assignment and confirm","Only on weekends"],c:1,f:"It is handed in only when the status says Submitted for grading."},
+    {q:"Which status means your work really was handed in?",a:["Draft (not submitted)","Submitted for grading","No attempt","Not graded"],c:1,f:"\"Not graded\" only means the lecturer hasn't marked it yet."},
+    {q:"Your internet cuts off during a timed quiz. What happens to the timer?",a:["It pauses","It keeps running","It starts again","You get extra time"],c:1,f:"Reconnect quickly and continue your attempt."},
+    {q:"You uploaded the wrong file and there's no \"Edit submission\" button. What should you do?",a:["Post it in a forum","Message your lecturer and ask them to revert it to draft","Make a new account","Do nothing"],c:1,f:"Be polite and quick, ideally before the deadline."},
+    {q:"Why might you not see the correct quiz answers yet?",a:["You failed the quiz","The lecturer chooses when to show them","Your phone is broken","Moodle deleted them"],c:1,f:"Answers are often shown only after the quiz closes for everyone."}
+   ],
+   p4:[
+    {q:"Where can you see upcoming deadlines from all your courses?",a:["Timeline on the Dashboard","Participants","Private files","Your profile picture"],c:0,f:"Also check the Calendar and the 🔔 bell."},
+    {q:"You add a reminder to the Moodle calendar. Which event type keeps it private?",a:["Course","Site","User","Group"],c:2,f:"\"User\" events are seen only by you."},
+    {q:"What do you type in the Moodle app's \"Your site\" box?",a:["Your password","elearning.ul.edu.lr","Your student ID","google.com"],c:1,f:"Then sign in the same way as on the website."},
+    {q:"Which is the best way to start a message to a lecturer?",a:["hey","pls reply fast","Good morning Dr. Kollie, I'm John Doe (ID…), ENGL 101 Section 3.","answer my question"],c:2,f:"Greeting, your name, ID and course, then one clear question."},
+    {q:"You used a shared computer. What should you do when you finish?",a:["Save your password","Stay signed in","Log out, close all windows and delete your downloads","Leave it open for a friend"],c:2,f:"Closing a private window doesn't delete files you downloaded."}
+   ],
+   p5:[
+    {q:"Where should you get the link for a live class?",a:["A link forwarded from an unknown WhatsApp number","The course page or Announcements","Any search result","A pop-up ad"],c:1,f:"Only trust links from Moodle or your lecturer."},
+    {q:"In a live class, when should your microphone be on?",a:["All the time","Only when it's your turn to speak","Never","When you have music on"],c:1,f:"Stay muted to avoid background noise."},
+    {q:"Your connection is weak during a live class. What helps most?",a:["Turn your camera off","Turn your camera on in HD","Open more tabs","Share your screen"],c:0,f:"Video uses far more data than sound."},
+    {q:"You see \"The session has not started yet\". What should you do?",a:["Assume the class is cancelled","Wait, then refresh after a minute","Reset your phone","Make a new account"],c:1,f:"Usually the lecturer must start the session first."},
+    {q:"What display name should you use in an online class?",a:["A funny nickname","Your real full name","Your phone number","Leave it blank"],c:1,f:"It helps your lecturer know who is there."}
+   ],
+   p6:[
+    {q:"Which file type looks the same on every device, so lecturers often ask for it?",a:["PDF","PAGES","EXE","MP3"],c:0,f:"Export or save your document as PDF before uploading."},
+    {q:"What's the best way to hand in 4 handwritten pages?",a:["4 separate camera photos","Scan them into one PDF","Record a voice note","A video of the pages"],c:1,f:"A scanner app makes one clear, small PDF."},
+    {q:"Which is the best file name?",a:["Document1.docx","IMG_2045.jpg","ENGL101_Essay1_Doe_John.pdf","final final 2.docx"],c:2,f:"Course, assignment, last name, first name."},
+    {q:"How do you take a screenshot on most Android phones?",a:["Power + Volume down","Home + Back","Volume up + Volume down","Hold Power for 10 seconds"],c:0,f:"Press both buttons together, quickly."},
+    {q:"Where do downloaded files usually go?",a:["The Downloads folder","The recycle bin","Your contacts","Settings"],c:0,f:"Open your Files app and look for Downloads."}
+   ],
+   p7:[
+    {q:"Your internet cuts off during a quiz. What should you do first?",a:["Give up","Stay calm, note the time, take a screenshot and reconnect","Open the quiz in 3 tabs","Start a new account"],c:1,f:"Then continue your attempt as fast as you can."},
+    {q:"Moodle says \"The file is too large\". What fixes it?",a:["Rename the file","Make it smaller, e.g. scan to PDF or save at minimum size","Upload it 10 times","Change your password"],c:1,f:"Check the maximum file size shown in the upload box."},
+    {q:"Moodle won't load. What should you check first?",a:["Whether other websites open","Buy a new phone","Delete your files","Change your password"],c:0,f:"If other sites fail too, the problem is your data or Wi-Fi."},
+    {q:"What should a good problem report include?",a:["Your password","Only \"Moodle not working\"","Your name, ID, course, the exact error, the time, your device and a screenshot","Nothing, they'll know"],c:2,f:"Never include your password."},
+    {q:"Who should you contact about sign-in or password problems?",a:["OIT (the university's IT office)","A stranger who says they can fix it","Nobody","Any website"],c:0,f:"Real support staff never ask for your password."}
+   ]
+  };
+
   /* ==================== */
 
   const $  = (s, r=document) => r.querySelector(s);
@@ -2395,6 +2530,9 @@ John Doe</div>
   if (!state || typeof state !== 'object' || Array.isArray(state)) state = {};
   if (!Array.isArray(state.done)) state.done = [];
   if (!Array.isArray(state.days)) state.days = [];
+  if (!state.quiz || typeof state.quiz !== 'object' || Array.isArray(state.quiz)) state.quiz = {};
+  const passedParts = () => Object.keys(state.quiz).filter(k => state.quiz[k] >= PASS);
+  const xpNow = () => state.done.length * XP_PER + passedParts().length * XP_QUIZ;
 
   const parts = $$('.part');
   const steps = $$('.step');
@@ -2489,6 +2627,65 @@ John Doe</div>
   }
   ls.addEventListener('input', filterLessons); filterLessons();
 
+  // ---------- essentials path ----------
+  const epath = $('#epath');
+  ESSENTIALS.forEach(([id, short], i) => {
+    const s = document.getElementById(id); if (!s) return;
+    const li = document.createElement('li'); li.dataset.ess = id; li.style.cssText = s.closest('.part').getAttribute('style');
+    li.innerHTML = '<a href="#' + id + '"><span class="eci">' + $('.licon svg', s).outerHTML + '<span class="en">' + (i+1) + '</span></span><span><b>' + short + '</b><small>Lesson ' + s.dataset.n + '</small></span></a>';
+    epath.appendChild(li);
+  });
+  const essItems = $$('li', epath);
+
+  // ---------- part quizzes ----------
+  const shuffle = arr => { const r = arr.slice(); for (let i = r.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+  function renderQuiz(box){
+    const pid = box.dataset.quiz, qs = QUIZ[pid]; if (!qs) { box.hidden = true; return; }
+    const part = document.getElementById(pid), pn = parts.indexOf(part) + 1, best = state.quiz[pid];
+    box.innerHTML = '<div class="pq-head"><span class="ci">' + iconOf('trophy') + '</span><div><h3>Part ' + pn + ' quiz</h3><p>' + qs.length + ' questions · get ' + PASS + ' right to pass · +' + XP_QUIZ + ' XP</p></div><span class="pq-status"></span></div><div class="pq-body"></div><div class="pq-result" hidden></div>';
+    const st = $('.pq-status', box);
+    if (best >= PASS) { st.textContent = '✓ Passed · best ' + best + '/' + qs.length; st.classList.add('passed'); }
+    else if (best != null) { st.textContent = 'Best so far: ' + best + '/' + qs.length; }
+    else st.textContent = 'Not tried yet';
+    const body = $('.pq-body', box); let answered = 0, right = 0;
+    qs.forEach((q, qi) => {
+      const fs = document.createElement('fieldset'); fs.className = 'qq';
+      const lg = document.createElement('legend'); const num = document.createElement('span'); num.textContent = qi + 1; lg.append(num, document.createTextNode(q.q)); fs.appendChild(lg);
+      const opts = document.createElement('div'); opts.className = 'qopts';
+      const fb = document.createElement('div'); fb.className = 'qfb'; fb.hidden = true; fb.setAttribute('aria-live', 'polite');
+      shuffle(q.a.map((t, k) => [t, k])).forEach(([t, k], oi) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'qopt'; b.dataset.k = k;
+        const lt = document.createElement('span'); lt.className = 'lt'; lt.textContent = 'ABCD'[oi];
+        const tx = document.createElement('span'); tx.textContent = t; b.append(lt, tx);
+        b.addEventListener('click', () => {
+          $$('.qopt', opts).forEach(x => { x.disabled = true; if (+x.dataset.k === q.c) x.classList.add('right'); else if (x !== b) x.classList.add('dim'); });
+          const ok = k === q.c; if (!ok) b.classList.add('wrong');
+          fb.hidden = false; fb.className = 'qfb ' + (ok ? 'ok' : 'no'); fb.textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + q.f;
+          answered++; if (ok) right++;
+          if (answered === qs.length) finish();
+        });
+        opts.appendChild(b);
+      });
+      fs.append(opts, fb); body.appendChild(fs);
+    });
+    function finish(){
+      const res = $('.pq-result', box), wasPassed = state.quiz[pid] >= PASS, passed = right >= PASS, before = levelOf(xpNow()).cur[1];
+      state.quiz[pid] = Math.max(state.quiz[pid] || 0, right); store.set(state);
+      const st2 = $('.pq-status', box), bestNow = state.quiz[pid];
+      st2.classList.toggle('passed', bestNow >= PASS);
+      st2.textContent = bestNow >= PASS ? '✓ Passed · best ' + bestNow + '/' + qs.length : 'Best so far: ' + bestNow + '/' + qs.length;
+      res.hidden = false; res.className = 'pq-result' + (passed ? ' pass' : '');
+      res.innerHTML = '<span class="pq-score"></span><div><b></b><p></p></div><button class="btn btn-blue" type="button">Try again</button>';
+      $('.pq-score', res).textContent = right + '/' + qs.length;
+      $('b', res).textContent = passed ? (right === qs.length ? 'Perfect score! 🎉' : 'You passed! 🎉') : 'Almost there!';
+      $('p', res).textContent = passed ? (wasPassed ? 'Great review. You already earned the XP for this quiz.' : '+' + XP_QUIZ + ' XP, and a ⭐ on your Part ' + pn + ' badge.') : 'You need ' + PASS + ' right to pass. Read the feedback above, then try again.';
+      $('button', res).addEventListener('click', () => { renderQuiz(box); box.scrollIntoView({behavior: reduce() ? 'instant' : 'smooth', block:'start'}); });
+      update();
+      if (passed && !wasPassed){ const r = res.getBoundingClientRect(); confetti(r.left + 40, r.top); const after = levelOf(xpNow()).cur[1]; toast(after !== before ? '⭐ Level up! You are now a ' + after : '🏆 Part ' + pn + ' quiz passed · +' + XP_QUIZ + ' XP'); }
+      res.scrollIntoView({behavior: reduce() ? 'instant' : 'smooth', block:'nearest'});
+    }
+  }
+
   // ---------- badges ----------
   const badgesEl = $('#badges');
   parts.forEach((p, i) => {
@@ -2534,7 +2731,7 @@ John Doe</div>
   function update(){
     state.done = steps.filter(s => $('.done-btn input', s).checked).map(s => s.id);
     store.set(state);
-    const total = steps.length, done = state.done.length, pct = Math.round(done/total*100), xp = done * XP_PER;
+    const total = steps.length, done = state.done.length, pct = Math.round(done/total*100), xp = xpNow();
     $('#fill').style.width = pct + '%';
     $('#pbar').setAttribute('aria-valuenow', pct);
     $('#plabel').textContent = done === total ? 'All ' + total + ' lessons done. Well done! 🎉' : done + ' of ' + total + ' lessons done (' + pct + '%)';
@@ -2552,8 +2749,11 @@ John Doe</div>
       $('.tbar i', groups[i]).style.width = (pd/ps.length*100) + '%';
       $('.pdone', petals[i]).textContent = full ? '✓' : txt;
       petals[i].classList.toggle('complete', full);
-      $$('.badge', badgesEl)[i].classList.toggle('earned', full);
-      $$('.badge', badgesEl)[i].title = full ? 'Badge earned!' : 'Finish all ' + ps.length + ' lessons to earn this badge';
+      const bd = $$('.badge', badgesEl)[i], qp = state.quiz[p.id] >= PASS;
+      bd.classList.toggle('earned', full);
+      let star = $('.qstar', bd); if (qp && !star){ star = document.createElement('span'); star.className = 'qstar'; star.textContent = '⭐'; $('.hex', bd).after(star); } if (!qp && star) star.remove();
+      bd.title = (full ? 'Badge earned!' : 'Finish all ' + ps.length + ' lessons to earn this badge') + (qp ? ' Quiz passed ⭐' : ' Pass the part quiz for a ⭐');
+      const sum = $('summary .tt b', groups[i]); let qd = $('.qdone', sum); if (qp && !qd){ qd = document.createElement('span'); qd.className = 'qdone'; qd.textContent = 'Quiz ✓'; sum.appendChild(qd); } if (!qp && qd) qd.remove();
     });
     // hub ring + level
     const L = levelOf(xp);
@@ -2577,20 +2777,26 @@ John Doe</div>
       s.title = key; wd.appendChild(s);
     }
     // next up
-    const next = steps.find(s => !state.done.includes(s.id));
-    if (next){ $('#nextTitle').textContent = next.dataset.title; $('#nextMeta').textContent = 'Lesson ' + next.dataset.n + ' · ' + next.closest('.part').dataset.part; }
+    const essLeft = ESSENTIALS.map(e => e[0]).filter(id => !state.done.includes(id));
+    const essDone = ESSENTIALS.length - essLeft.length;
+    $('#essFill').style.width = (essDone / ESSENTIALS.length * 100) + '%';
+    $('#essCount').textContent = essDone === ESSENTIALS.length ? 'All 10 essentials done! ⭐' : essDone + ' of ' + ESSENTIALS.length + ' essentials done';
+    essItems.forEach(li => { li.classList.toggle('done', state.done.includes(li.dataset.ess)); li.classList.toggle('next', li.dataset.ess === essLeft[0]); });
+    const next = essLeft.length ? document.getElementById(essLeft[0]) : steps.find(s => !state.done.includes(s.id));
+    if (next){ $('#nextTitle').textContent = next.dataset.title; $('#nextMeta').textContent = essLeft.length ? 'Essential ' + (essDone + 1) + ' of ' + ESSENTIALS.length + ' · Lesson ' + next.dataset.n : 'Lesson ' + next.dataset.n + ' · ' + next.closest('.part').dataset.part; }
     else { $('#nextTitle').textContent = 'You finished every lesson!'; $('#nextMeta').textContent = 'Review any lesson whenever you need it.'; }
     $('#startBtn span').textContent = done ? (done === total ? 'Review the lessons' : 'Continue learning') : 'Start learning';
   }
   steps.forEach(s => $('.done-btn input', s).addEventListener('change', e => {
     if (e.target.checked){
       const t = today(); if (!state.days.includes(t)) { state.days.push(t); state.days = state.days.slice(-60); }
-      const before = levelOf((state.done.length) * XP_PER).cur[1];
+      const before = levelOf(xpNow()).cur[1], essBefore = ESSENTIALS.every(e => state.done.includes(e[0]));
       update();
       const r = e.target.closest('.done-btn').getBoundingClientRect(); confetti(r.left + 20, r.top);
       const p = s.closest('.part'), ps = $$('.step', p), full = ps.every(x => state.done.includes(x.id));
-      const after = levelOf(state.done.length * XP_PER).cur[1];
-      if (state.done.length === steps.length) toast('🎓 All lessons done. You are a Moodle Graduate!');
+      const after = levelOf(xpNow()).cur[1], essNow = ESSENTIALS.every(e => state.done.includes(e[0]));
+      if (state.done.length === steps.length) toast('🎓 All lessons done! Pass every part quiz to become a Moodle Graduate.');
+      else if (essNow && !essBefore) toast('⭐ All 10 essentials done! You can use Moodle on your own.');
       else if (full) toast('🏅 Badge earned: ' + p.dataset.part + '!');
       else if (after !== before) toast('⭐ Level up! You are now a ' + after);
       else toast('+' + XP_PER + ' XP · Nice work!');
@@ -2602,11 +2808,11 @@ John Doe</div>
   reset.addEventListener('click', () => {
     if (!armed){ armed = true; reset.textContent = 'Tap again to erase all your progress'; rt = setTimeout(() => { armed = false; reset.textContent = 'Reset my progress'; }, 4000); return; }
     clearTimeout(rt); armed = false; reset.textContent = 'Reset my progress';
-    steps.forEach(s => $('.done-btn input', s).checked = false); state.days = []; update(); toast('Progress reset');
+    steps.forEach(s => $('.done-btn input', s).checked = false); state.days = []; state.quiz = {}; update(); $$('.pquiz').forEach(renderQuiz); toast('Progress reset');
   });
 
   // start / continue
-  function goNext(e){ e.preventDefault(); const next = steps.find(s => !state.done.includes(s.id)) || steps[0]; goToStep(next.id); }
+  function goNext(e){ e.preventDefault(); const eid = ESSENTIALS.map(x => x[0]).find(id => !state.done.includes(id)); const next = (eid && document.getElementById(eid)) || steps.find(s => !state.done.includes(s.id)) || steps[0]; goToStep(next.id); }
   $('#startBtn').addEventListener('click', goNext);
   $('#nextBtn').addEventListener('click', goNext);
 
@@ -2623,10 +2829,12 @@ John Doe</div>
   window.addEventListener('scroll', () => {
     topBtn.classList.toggle('show', scrollY > 700);
     let cur = '#top';
-    ['#start','#progress','#topics','#guide','#safety','#learnwell','#faq','#words','#help'].forEach(h => { const s = $(h); if (s && s.getBoundingClientRect().top < 140) cur = h; });
+    ['#essentials','#start','#progress','#topics','#guide','#safety','#learnwell','#faq','#words','#help'].forEach(h => { const s = $(h); if (s && s.getBoundingClientRect().top < 140) cur = h; });
     links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === cur || (cur === '#topics' && l.getAttribute('href') === '#guide' && l.closest('.botnav'))));
   }, {passive:true});
   topBtn.addEventListener('click', () => scrollTo({top:0, behavior: reduce() ? 'instant' : 'smooth'}));
+
+  $$('.pquiz').forEach(renderQuiz);
 
   // initial state
   const hashId = location.hash.slice(1);
