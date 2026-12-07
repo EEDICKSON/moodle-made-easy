@@ -601,6 +601,59 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 .pbadges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}
 @media (max-width:600px){.pbadges{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}}
 
+/* ===== Shorter page: lesson menus ===== */
+.lmenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-bottom:16px}
+.ltile{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;min-height:64px;transition:border-color .15s,transform .15s}
+.ltile:hover{border-color:var(--c);transform:translateY(-2px)}
+.lt-ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:1.2rem}
+.lt-ic .ico{width:22px;height:22px;stroke-width:2}
+.lt-t{flex:1;min-width:0}
+.lt-t small{display:block;font-size:.72rem;font-weight:800;color:var(--muted)}
+.lt-t b{display:block;font-size:.95rem;line-height:1.25}
+.lt-ok{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem;color:transparent}
+.ltile.done .lt-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.ltile.quiz{border-style:dashed;border-color:var(--c);background:var(--bg)}
+.lbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.lbar-back{background:var(--c);color:#fff;border:0;border-radius:99px;padding:10px 16px;font:inherit;font-weight:900;cursor:pointer;min-height:44px}
+.lbar-where{font-size:.85rem;font-weight:800;color:var(--muted)}
+.part-banner{margin-bottom:16px}
+/* ===== Shorter page: folded sections ===== */
+section.fold{padding:6px 0}
+section.fold.open{padding:14px 0 36px}
+.fold-head{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px;font:inherit;color:var(--ink);cursor:pointer;min-height:64px;box-shadow:0 8px 20px -18px rgba(30,27,75,.5)}
+.fold-head:hover{border-color:#c7c4e6}
+.fold-ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.fold-ic .ico{width:22px;height:22px}
+.fold-t{flex:1;min-width:0}
+.fold-t b{display:block;font-size:1.08rem;font-weight:900}
+.fold-t small{display:block;color:var(--muted);font-size:.88rem}
+.fold-chev{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:900;transition:transform .2s}
+.fold.open .fold-chev{transform:rotate(180deg)}
+.fold-body{padding-top:18px}
+.fold-h2{display:none}
+section.fold.dark{background:transparent;color:var(--ink)}
+section.fold.dark.open{background:var(--indigo);color:#e0e7ff}
+section.fold.dark.open .fold-head{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff}
+section.fold.dark.open .fold-t small{color:#c7d2fe}
+#lab .fold-ic{background:#fef3c7;color:#b45309}
+#progress .fold-ic{background:#ffe4e6;color:#e11d48}
+#safety .fold-ic{background:#dbeafe;color:#1d4ed8}
+#guide{padding-top:40px}
+@media (max-width:600px){
+  .epath{display:flex!important;overflow-x:auto;gap:10px!important;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin:0 -14px;padding-left:14px}
+  .epath li{flex:0 0 118px;scroll-snap-align:start;text-align:center!important}
+  .epath li::after{display:none!important}
+  .epath a{display:block!important;padding:6px 2px!important}
+  .epath .eci{margin:0 auto 8px!important;width:64px!important;height:64px!important}
+  .lmenu{grid-template-columns:1fr}
+  .fold-head{padding:10px 12px}
+}
+
+@media (max-width:600px){
+  .epath li:not(:last-child)::after,.epath li:not(:nth-child(5n)):not(:last-child)::after{display:none!important;content:none!important}
+  .epath b{font-size:.9rem}
+}
+
 /* ===== drawn Moodle screens ===== */
 
   figure{margin:0}
@@ -2619,7 +2672,7 @@ John Doe</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button aria-label="Back to top" class="to-top" type="button">↑</button>
 <dialog aria-labelledby="imageTitle" id="imageDialog"><div class="dialog-head"><h2 id="imageTitle">Picture</h2><button class="btn btn-plain" id="closeImage" type="button">Close</button></div><p class="muted">Example drawing, not a real screenshot. Scroll sideways if needed.</p><div class="zoom-scroll" id="imageContent"></div></dialog>
-<template id="icons"><span data-i="login"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span data-i="book"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg></span><span data-i="edit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg></span><span data-i="calendar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span data-i="video"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><span data-i="phone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span data-i="alert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><span data-i="trophy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M9 21h6M10 17h4v4h-4z"/></svg></span><span data-i="upload"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M4 4h16"/></svg></span><span data-i="question"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span data-i="chart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg></span><span data-i="target"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span></template>
+<template id="icons"><span data-i="login"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span data-i="book"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg></span><span data-i="edit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg></span><span data-i="calendar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span data-i="video"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><span data-i="phone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span data-i="alert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><span data-i="trophy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M9 21h6M10 17h4v4h-4z"/></svg></span><span data-i="upload"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M4 4h16"/></svg></span><span data-i="question"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span data-i="chart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg></span><span data-i="target"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span data-i="bulb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><span data-i="shield"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span data-i="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span data-i="heart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></span></template>
 <script>
 (function(){
   /* ===== SETTINGS ===== */
@@ -2739,13 +2792,17 @@ John Doe</div>
     if (j !== null){ e.preventDefault(); tabs[j].focus(); showPart(parts[j].id); }
   });
   function showPart(id, scrollTarget, instant){
+    const pEl = document.getElementById(id); if (pEl && pEl.__menu) showMenu(pEl);
     parts.forEach((p, i) => { const on = p.id === id; p.hidden = !on; tabs[i].setAttribute('aria-selected', on); tabs[i].tabIndex = on ? 0 : -1; if (on) tabsEl.scrollLeft = Math.max(0, tabs[i].offsetLeft - 24); });
     state.tab = id; store.set(state);
     if (scrollTarget) requestAnimationFrame(() => scrollTarget.scrollIntoView({behavior: (instant || reduce()) ? 'instant' : 'smooth', block:'start'}));
   }
   function goToStep(id, instant){
     const s = document.getElementById(id); if (!s || !s.classList.contains('step')) return false;
-    showPart(s.closest('.part').id, s, instant);
+    const pEl = s.closest('.part');
+    showPart(pEl.id);
+    openItem(pEl, s);
+    requestAnimationFrame(() => pEl.__bar.scrollIntoView({behavior: (instant || reduce()) ? 'instant' : 'smooth', block:'start'}));
     if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     s.focus({preventScroll:true});
     return true;
@@ -2757,6 +2814,33 @@ John Doe</div>
     if (el && el.classList.contains('step')) { e.preventDefault(); goToStep(el.id); }
   });
   window.addEventListener('hashchange', () => { const el = document.getElementById(location.hash.slice(1)); if (el && el.classList.contains('step')) goToStep(el.id); });
+
+  // ---------- compact lesson menus (one lesson open at a time) ----------
+  function showMenu(p){ p.__menu.hidden = false; p.__bar.hidden = true; $$('.step', p).forEach(s => s.hidden = true); const q = $('.pquiz', p); if (q) q.hidden = true; const np = $('.next-part', p); if (np) np.hidden = false; }
+  function openItem(p, el){
+    p.__menu.hidden = true; p.__bar.hidden = false;
+    $$('.step', p).forEach(s => s.hidden = s !== el); const q = $('.pquiz', p); if (q) q.hidden = q !== el;
+    const np = $('.next-part', p); if (np) np.hidden = true;
+    const ls = $$('.step', p), k = ls.indexOf(el);
+    $('.lbar-where', p.__bar).textContent = k >= 0 ? 'Lesson ' + el.dataset.n + ' · ' + (k + 1) + ' of ' + ls.length + ' in this part' : 'Part quiz';
+  }
+  parts.forEach((p, pi) => {
+    const menu = document.createElement('div'); menu.className = 'lmenu';
+    $$('.step', p).forEach(s => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ltile'; b.dataset.tile = s.id;
+      b.innerHTML = '<span class="lt-ic">' + $('.licon svg', s).outerHTML + '</span><span class="lt-t"><small>Lesson ' + s.dataset.n + (s.querySelector('.ess') ? ' · ⭐ Essential' : '') + '</small><b>' + s.dataset.title + '</b></span><span class="lt-ok" aria-hidden="true">✓</span>';
+      b.addEventListener('click', () => goToStep(s.id));
+      menu.appendChild(b);
+    });
+    const q = $('.pquiz', p);
+    if (q){ const b = document.createElement('button'); b.type = 'button'; b.className = 'ltile quiz'; b.innerHTML = '<span class="lt-ic">🏆</span><span class="lt-t"><small>Test yourself</small><b>Part ' + (pi+1) + ' quiz</b></span><span class="lt-ok" aria-hidden="true">✓</span>'; b.addEventListener('click', () => { openItem(p, q); p.__bar.scrollIntoView({behavior: reduce() ? 'instant' : 'smooth', block:'start'}); }); menu.appendChild(b); p.__quizTile = b; }
+    const bar = document.createElement('div'); bar.className = 'lbar'; bar.hidden = true;
+    bar.innerHTML = '<button type="button" class="lbar-back">← All ' + p.dataset.part + ' lessons</button><span class="lbar-where"></span>';
+    $('.lbar-back', bar).addEventListener('click', () => { showMenu(p); $('#guide').scrollIntoView({behavior: reduce() ? 'instant' : 'smooth', block:'start'}); });
+    const lessons = $('.lessons', p); lessons.before(menu); lessons.before(bar);
+    p.__menu = menu; p.__bar = bar;
+    showMenu(p);
+  });
 
   // ---------- learning wheel ----------
   const wheel = $('#wheel');
@@ -2907,6 +2991,8 @@ John Doe</div>
     $('#pbar').setAttribute('aria-valuenow', pct);
     $('#plabel').textContent = done === total ? 'All ' + total + ' lessons done. Well done! 🎉' : done + ' of ' + total + ' lessons done (' + pct + '%)';
     steps.forEach(s => { const d = state.done.includes(s.id); s.classList.toggle('is-done', d); $('.dl', s).textContent = d ? 'Done!' : 'Mark as done'; });
+    $$('.ltile[data-tile]').forEach(t => t.classList.toggle('done', state.done.includes(t.dataset.tile)));
+    parts.forEach(p => { if (p.__quizTile) p.__quizTile.classList.toggle('done', state.quiz[p.id] >= PASS); });
     $$('[data-step]').forEach(a => {
       const d = state.done.includes(a.dataset.step), st = document.getElementById(a.dataset.step);
       a.classList.toggle('done', d); $('.n', a).textContent = d ? '✓' : st.dataset.n;
@@ -3364,9 +3450,48 @@ John Doe</div>
     if (e.key === 'Tab') { const f = $$('button:not([disabled]):not([hidden]), a[href], input, [tabindex="0"]', ov).filter(x => x.offsetParent !== null); if (!f.length) return; const a = f[0], z = f[f.length-1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
   });
 
+  // ---------- shorter main page: new order + foldable sections ----------
+  const mainEl = $('main');
+  ['essentials','guide','lab','progress','start','topics','safety','learnwell','faq','words','help'].forEach(id => { const s = document.getElementById(id); if (s) mainEl.appendChild(s); });
+  const FOLD = {
+    lab:['target','Practice Lab','Practise 5 Moodle tasks safely and earn badges'],
+    progress:['trophy','My progress','Your XP, level, streak and badges'],
+    start:['bulb','Moodle basics','Moodle in 4 steps, and what you need'],
+    topics:['search','Find a lesson','Search all lessons by word'],
+    safety:['shield','Stay safe','8 rules to protect your account'],
+    learnwell:['bulb','Study smart','Honesty, AI, tests, data and backups'],
+    faq:['question','Questions','Quick answers to common problems'],
+    words:['book','Moodle words','New words, made simple'],
+    help:['heart','Get help','Who to ask when you are stuck']
+  };
+  const folds = {};
+  Object.entries(FOLD).forEach(([id, [ic, title, sub]]) => {
+    const sec = document.getElementById(id); if (!sec) return;
+    const wrap = $('.wrap', sec);
+    const body = document.createElement('div'); body.className = 'fold-body'; body.id = id + '-body'; body.hidden = true;
+    [...wrap.childNodes].forEach(n => body.appendChild(n));
+    const k = $('.kicker', body); if (k) k.remove();
+    const h = $('h2', body); if (h) h.classList.add('fold-h2');
+    const head = document.createElement('button'); head.type = 'button'; head.className = 'fold-head'; head.setAttribute('aria-expanded', 'false'); head.setAttribute('aria-controls', body.id);
+    head.innerHTML = '<span class="fold-ic">' + iconOf(ic) + '</span><span class="fold-t"><b>' + title + '</b><small>' + sub + '</small></span><span class="fold-chev" aria-hidden="true">▾</span>';
+    head.addEventListener('click', () => setFold(id, body.hidden));
+    wrap.append(head, body);
+    sec.classList.add('fold');
+    folds[id] = {sec, body, head};
+  });
+  function setFold(id, open){ const f = folds[id]; if (!f) return; f.body.hidden = !open; f.head.setAttribute('aria-expanded', open); f.sec.classList.toggle('open', open); }
+  function openFor(el){ const s = el && el.closest('section.fold'); if (s) setFold(s.id, true); }
+  // links to folded sections open them first (before the browser scrolls)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1)); if (el) openFor(el);
+  }, true);
+  window.addEventListener('hashchange', () => openFor(document.getElementById(location.hash.slice(1))));
+
   // initial state
   const hashId = location.hash.slice(1);
   const startOnLesson = hashId && document.getElementById(hashId) && document.getElementById(hashId).classList.contains('step');
+  if (hashId && !startOnLesson) { const t = document.getElementById(hashId); if (t) { openFor(t); window.addEventListener('load', () => setTimeout(() => t.scrollIntoView({behavior:'instant'}), 0)); } }
   if (!startOnLesson) showPart(parts.some(p => p.id === state.tab) ? state.tab : parts[0].id);
   update();
   if (startOnLesson) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; showPart(document.getElementById(hashId).closest('.part').id); window.addEventListener('load', () => setTimeout(() => goToStep(hashId, true), 0)); }
