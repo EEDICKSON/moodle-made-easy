@@ -5,6 +5,7 @@ A free, independent, step-by-step guide to using Moodle for University of Liberi
 **Open the guide:** https://eedickson.github.io/moodle-made-easy/
 
 - 50 short, visual lessons in 7 parts, a 10-lesson Essentials path, end-of-part quizzes, points, levels, badges and a daily streak
+- A Practice Lab with 5 safe simulations (log in, submit an assignment, take a quiz, check grades, join a live class), each with guided and on-your-own modes
 - [Questions to confirm with UL](docs/UL-confirmation-checklist.md)
 - Works on phones and low-data connections
 - One self-contained HTML file, with no sign-up and no tracking. Progress is saved only in the student's own browser.

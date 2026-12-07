@@ -478,6 +478,122 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
   .pq-result .btn{margin-left:0;width:100%}
 }
 
+/* ===== Phase 2: Practice Lab ===== */
+.lab-how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.lab-how>div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;border:1px solid var(--line)}
+.lab-how b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900}
+.lab-how span{font-size:.86rem;color:var(--muted);line-height:1.3}
+.lab-how strong{display:block;color:var(--ink);font-size:.98rem}
+.lab-count{margin:0 0 12px}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.labcard{background:#fff;border-radius:var(--radius);padding:20px;border-top:8px solid var(--c);box-shadow:0 16px 30px -24px rgba(30,27,75,.5);display:flex;flex-direction:column}
+.labcard.mastered{background:linear-gradient(#fff,#f3fbf6)}
+.lc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lc-ic{width:58px;height:58px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}
+.lc-ic .ico{width:28px;height:28px}
+.lc-lvl{font-size:.75rem;font-weight:900;background:var(--bg);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.labcard h3{margin:0 0 8px;font-size:1.12rem;font-weight:900}
+.labcard ul{margin:0 0 14px;padding-left:18px;font-size:.9rem;color:var(--muted)}
+.lc-stages{list-style:none;padding:0;margin:auto 0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;counter-reset:x}
+.lc-stages li{counter-increment:x;text-align:center;font-size:.7rem;font-weight:800;color:var(--muted);position:relative;padding-top:30px}
+.lc-stages li::before{content:counter(x);position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#e9e8f1;display:grid;place-items:center;color:var(--muted)}
+.lc-stages li.on{color:var(--ink)}
+.lc-stages li.on::before{content:"✓";background:var(--c);color:#fff}
+.labcard.mastered .lc-stages li[data-st="m"]::before{content:"🏅";background:#fef3c7}
+.lc-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.practice-btn{display:inline-flex;align-items:center;gap:6px;background:#fef3c7;color:#92400e;border:2px solid #fde68a;border-radius:99px;padding:8px 14px;font:inherit;font-weight:900;font-size:.9rem;cursor:pointer;min-height:48px}
+.practice-btn:hover{background:#fde68a}
+/* simulator overlay */
+.sim-ov{position:fixed;inset:0;z-index:100;background:rgba(15,12,40,.82);display:grid;place-items:center;padding:12px;overflow:auto}
+.sim-box{background:#fff;border-radius:22px;width:min(820px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:18px 20px 22px;border-top:8px solid var(--c)}
+.sim-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sim-ic{width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.sim-head h2{flex:1;font-size:1.25rem;margin:0}
+.sim-x{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer;flex:none}
+.sim-badge{display:inline-block;background:#fef3c7;color:#92400e;font-weight:900;font-size:.78rem;border-radius:99px;padding:4px 12px;margin:0 0 8px}
+.sim-intro ul{margin:6px 0 10px;padding-left:20px}
+.sim-choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
+.sim-card{text-align:left;border:3px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;font:inherit;cursor:pointer;color:var(--ink)}
+.sim-card b{display:block;font-size:1.05rem;margin-bottom:2px}
+.sim-card span{font-size:.88rem;color:var(--muted)}
+.sim-card.g{border-color:var(--c)}
+.sim-card:disabled{opacity:.5;cursor:not-allowed}
+.sim-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sim-mode{font-weight:900;font-size:.78rem;border-radius:99px;padding:4px 10px;background:#fef3c7;color:#92400e}
+.sim-mode.i{background:#ede9fe;color:#5b21b6}
+.sim-bar{flex:1;min-width:100px;height:10px;background:#e9e8f1;border-radius:99px;overflow:hidden}
+.sim-bar i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+.sim-say{background:var(--bg);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px;font-size:1.02rem;margin-bottom:8px}
+.sim-goal{display:inline-block;margin-top:4px;color:var(--d);font-weight:800}
+.sim-msg{border-radius:12px;padding:10px 14px;font-weight:700;font-size:.95rem;margin-bottom:8px}
+.sim-msg.ok{background:#e3f6ea;color:#134f32}.sim-msg.no{background:#fff1e3;color:#9a3d00}.sim-msg.hint{background:#fef3c7;color:#78350f;font-weight:600}
+#simHint{margin-bottom:8px;display:inline-block}
+.sim-device{border:1px solid #d5d9e1;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(20,40,80,.4);margin-top:6px}
+.sim-device .chrome{background:#eef0f4;padding:8px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #dde1e8}
+.sim-screen{min-height:320px;position:relative;font-size:.92rem;background:#fff}
+.sim-practice{background:#fef3c7;color:#92400e;font-size:.7rem;font-weight:900;text-align:center;padding:4px 8px;letter-spacing:.02em}
+.sim-screen .spad{padding:16px 18px}
+.sim-screen .narrow{max-width:360px;margin:0 auto}
+.sim-screen .card{background:#fff;border:1px solid #e3e6eb;border-radius:10px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.sim-screen .center{text-align:center}
+.sim-screen .right{text-align:right;margin-top:10px}
+.sim-screen .small{font-size:.84rem}
+.sim-screen .block{display:block;width:100%}
+.sim-screen button{font:inherit;cursor:pointer}
+.sbtn{display:inline-block;background:var(--m-blue);color:#fff;border:2px solid var(--m-blue);border-radius:8px;padding:9px 16px;font-weight:700;font-size:.9rem;min-height:44px}
+.sbtn.ghost{background:#fff;color:#2b3140;border-color:#c9ced8}
+.sbtn.outline{background:#fff;color:#0b3f73;border-color:#0b3f73}
+.sbtn.danger{background:#b3261e;border-color:#b3261e}
+.slink{background:none;border:0;color:var(--m-blue);font-weight:700;padding:6px 4px;min-height:36px;text-decoration:underline}
+.slink.on{text-decoration:none;box-shadow:inset 0 -2px 0 var(--m-blue)}
+.sbtn-icon{background:none;border:0;padding:2px;border-radius:50%}
+.smenu{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 12px;color:var(--ink);font-weight:700}
+.sim-screen .menu{top:46px}
+.act.sa,.ccard.sc{width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #f0f1f4;color:var(--ink);font:inherit;min-height:44px}
+.ccard.sc{border:1px solid #e3e6eb;padding:0}
+.slab{display:block;font-weight:700;font-size:.88rem;margin:8px 0}
+.sin{display:block;width:100%;border:1.5px solid #9aa2b1;border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;margin-top:4px;background:#fff;min-width:0}
+.sin:focus{border-color:var(--m-blue);outline:3px solid #cfe1f7}
+.pwrow{display:flex;gap:6px;align-items:flex-end}
+.pwrow .sin{flex:1}
+.scheck{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin:10px 0}
+.scheck input,.sradio input{width:20px;height:20px;flex:none;margin-top:2px}
+.sradio{display:flex;gap:10px;align-items:center;padding:8px 6px;border-radius:8px;cursor:pointer}
+.sradio:hover{background:#f5f7fb}
+.schoices{display:grid;gap:8px;margin-top:6px}
+.schoices.row2{grid-template-columns:1fr 1fr}
+.sstat{border:0;font:inherit;font-weight:800;padding:6px 10px;border-radius:99px;min-height:36px}
+.sstat.plain{background:#f1f0f7;color:var(--ink)}
+.sqn{width:34px;height:36px;border:1.5px solid #c9ced8;border-radius:6px;background:#fff;font-weight:800}
+.sqn.ans{background:#e5effa}.sqn.cur{border:2.5px solid var(--m-blue)}
+.smodal{position:absolute;inset:24px 0 0 0;background:rgba(20,20,40,.45);display:grid;place-items:center;padding:14px}
+.smodal .card{max-width:380px;width:100%}
+.schat{background:#fff;border-radius:6px;padding:6px;font-size:.78rem;display:grid;gap:4px;align-content:start}
+.schat .sin{padding:6px 8px;font-size:14px}
+.schat .sbtn{padding:6px 10px;min-height:36px}
+.cbtn{border:0;cursor:pointer;width:44px;height:44px}
+.cbtn.live{background:#16a34a}
+.sim-screen .conf{border-radius:0;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.sim-target{position:relative;outline:4px solid var(--hl)!important;outline-offset:3px;border-radius:8px;animation:simPulse 1.2s ease-in-out infinite}
+@keyframes simPulse{50%{outline-color:#fdba74;outline-offset:6px}}
+.sim-done{text-align:center;padding:10px 0}
+.sim-trophy{width:90px;height:90px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#fbbf24,#f97316);color:#fff;display:grid;place-items:center}
+.sim-trophy .ico{width:44px;height:44px}
+.sim-done h3{font-size:1.5rem;margin:0 0 6px;font-weight:900}
+.sim-done .sim-choose{max-width:620px;margin:16px auto 0}
+@media (max-width:600px){
+  .lab-how{grid-template-columns:1fr 1fr}
+  .sim-ov{padding:0;place-items:stretch}
+  .sim-box{border-radius:0;max-height:100vh;min-height:100vh;padding:14px 12px 30px}
+  .sim-screen .mbar .links{display:flex}
+  .sim-screen .ccards{grid-template-columns:1fr!important}
+}
+
+.sim-idcard{display:flex;gap:12px;align-items:center;background:#fff;border:2px dashed var(--c);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:.9rem}
+.sim-idcard>span{font-size:1.6rem}
+.sim-idcard b{display:block}
+.sim-idcard code{font-weight:800;background:var(--bg);padding:0 6px;border-radius:6px;overflow-wrap:anywhere}
+
 /* ===== drawn Moodle screens ===== */
 
   figure{margin:0}
@@ -622,7 +738,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
  <div class="wrap">
   <a class="brand" href="#top"><span class="logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><span class="t">Moodle Made Easy</span></a>
   <nav class="toplinks" aria-label="Page sections">
-   <a href="#essentials">Essentials</a><a href="#topics">Lessons</a><a href="#progress">Progress</a><a href="#safety">Stay safe</a><a href="#learnwell">Study smart</a><a href="#help">Help</a>
+   <a href="#essentials">Essentials</a><a href="#topics">Lessons</a><a href="#lab">Practice Lab</a><a href="#progress">Progress</a><a href="#learnwell">Study smart</a><a href="#help">Help</a>
   </nav>
   <div class="stats">
    <a class="pill xp" href="#progress" title="Your points"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><b id="xpTop">0</b><span class="lbl">XP</span></a>
@@ -722,7 +838,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
  <div class="wrap">
   <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M9 21h6M10 17h4v4h-4z"/></svg> My progress</span>
   <h2>Learn a little every day</h2>
-  <p class="lead">Earn <b>10 XP</b> for each lesson and <b>20 XP</b> for each part quiz you pass. Level up from New student to Moodle Graduate and collect a badge for every part (⭐ when you pass its quiz).</p>
+  <p class="lead">Earn <b>10 XP</b> for each lesson, <b>20 XP</b> for each part quiz you pass and <b>30 XP</b> for each Practice Lab task you master. Level up from New student to Moodle Graduate and collect a badge for every part (⭐ when you pass its quiz).</p>
   <div class="dash">
    <div class="dcard lvl"><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><h3>Your level</h3><div class="big" id="lvlName">New student</div>
     <div class="xpbar"><i id="xpFill"></i></div><p id="lvlNext">50 XP to Freshman</p></div>
@@ -733,6 +849,24 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
    <div class="dcard badges" id="badges" aria-label="Part badges"></div>
   </div>
   <p class="store-note" style="margin-top:14px">🔒 Your progress is saved <b>only in this browser on this device</b>. Nothing is sent anywhere, and you don't need an account. Clearing your browser data or using another device starts fresh. <button class="linkbtn" id="resetBtn" type="button">Reset my progress</button></p>
+ </div>
+</section>
+
+<!-- PRACTICE LAB -->
+<section id="lab" style="padding-top:0">
+ <div class="wrap">
+  <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Practice Lab</span>
+  <h2>Practise safely before the real thing</h2>
+  <p class="lead">Don't just read what to tap. Try it here first, on pretend Moodle screens. Nothing is real: no real account, no real uploads, no real class. Practise as many times as you like.</p>
+  <div class="lab-how">
+   <div style="--c:#f7931e"><b>1</b><span><strong>Learn</strong>Read the lesson</span></div>
+   <div style="--c:#e0314b"><b>2</b><span><strong>Guided</strong>Follow the orange rings</span></div>
+   <div style="--c:#7b4fb8"><b>3</b><span><strong>On your own</strong>No rings, no help</span></div>
+   <div style="--c:#19a38f"><b>4</b><span><strong>Mastered</strong>+30 XP and a badge</span></div>
+  </div>
+  <p class="lab-count"><b id="labCount">0 of 5 mastered</b></p>
+  <div class="lab-grid" id="labGrid"></div>
+  <p class="notice">The practice screens are simplified examples, not UL's real system. The live-class practice shows a typical class tool. UL's real tool (for example Teams, Zoom or BigBlueButton) may look different.</p>
  </div>
 </section>
 
@@ -2443,19 +2577,47 @@ John Doe</div>
 </footer>
 
 <nav class="botnav" aria-label="Quick menu">
- <a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg>Home</a><a href="#guide"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg>Lessons</a><a href="#progress"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M9 21h6M10 17h4v4h-4z"/></svg>Progress</a><a href="#help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Help</a>
+ <a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg>Home</a><a href="#guide"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg>Lessons</a><a href="#lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Practice</a><a href="#progress"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M9 21h6M10 17h4v4h-4z"/></svg>Progress</a>
 </nav>
+<div class="sim-ov" id="simOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="simTitle">
+ <div class="sim-box">
+  <div class="sim-head"><span class="sim-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h2 id="simTitle" tabindex="-1">Practice</h2><button class="sim-close sim-x" type="button" aria-label="Close practice">✕</button></div>
+  <div id="simIntro" class="sim-intro">
+   <p class="sim-badge">PRACTICE MODE · pretend screens, nothing is real</p>
+   <p><b>You will practise:</b></p><ul id="simIntroList"></ul>
+   <p class="small muted">First time? <a id="simLesson" href="#">Read the lesson</a>, then start with guided practice.</p>
+   <div class="sim-choose">
+    <button class="sim-card g" id="simG" type="button"><b>Guided practice</b><span>Orange rings show you where to tap.</span></button>
+    <button class="sim-card i" id="simInd" type="button"><b>On your own</b><span>No rings. Finish without hints to master it.</span></button>
+   </div>
+   <p class="small muted" id="simIndNote">"On your own" unlocks after guided practice.</p>
+  </div>
+  <div id="simRun" hidden>
+   <div class="sim-top"><span class="sim-mode" id="simMode">Guided practice</span><div class="sim-bar"><i id="simFill"></i></div><span class="small" id="simCount"></span></div>
+   <div class="sim-say" id="simSay" tabindex="-1" aria-live="polite"></div>
+   <div class="sim-idcard" id="simIdCard" hidden><span>🪪</span><div><b>Practice account (made up)</b>Email: <code>practice.student@ul.example</code><br>Password: <code>Learn2026</code></div></div>
+   <div class="sim-msg" id="simMsg" hidden aria-live="assertive"></div>
+   <button class="linkbtn" id="simHint" type="button">💡 Need a hint?</button>
+   <div class="sim-device"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🎮 <span>practice · not a real website</span></div></div><div class="sim-screen screen" id="simScreen"></div></div>
+  </div>
+  <div id="simDone" class="sim-done" hidden>
+   <div class="sim-trophy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M9 21h6M10 17h4v4h-4z"/></svg></div>
+   <h3 id="simDoneTitle" tabindex="-1"></h3><p id="simDoneText"></p>
+   <div class="sim-choose"><button class="btn btn-plain" id="simAgainG" type="button">Guided again</button><button class="btn btn-blue" id="simAgainInd" type="button">Try on your own</button><button class="btn btn-main sim-close" type="button">Done</button></div>
+  </div>
+ </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button aria-label="Back to top" class="to-top" type="button">↑</button>
 <dialog aria-labelledby="imageTitle" id="imageDialog"><div class="dialog-head"><h2 id="imageTitle">Picture</h2><button class="btn btn-plain" id="closeImage" type="button">Close</button></div><p class="muted">Example drawing, not a real screenshot. Scroll sideways if needed.</p><div class="zoom-scroll" id="imageContent"></div></dialog>
-<template id="icons"><span data-i="login"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span data-i="book"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg></span><span data-i="edit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg></span><span data-i="calendar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span data-i="video"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><span data-i="phone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span data-i="alert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><span data-i="trophy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M9 21h6M10 17h4v4h-4z"/></svg></span></template>
+<template id="icons"><span data-i="login"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span data-i="book"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg></span><span data-i="edit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg></span><span data-i="calendar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span data-i="video"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><span data-i="phone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span data-i="alert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><span data-i="trophy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M9 21h6M10 17h4v4h-4z"/></svg></span><span data-i="upload"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M4 4h16"/></svg></span><span data-i="question"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span data-i="chart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg></span><span data-i="target"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span></template>
 <script>
 (function(){
   /* ===== SETTINGS ===== */
   const MOODLE_URL = "https://elearning.ul.edu.lr/";
   const STORE_KEY  = "ulMoodleGuide.v2";   // same key as before, so old progress is kept
   const XP_PER = 10, XP_QUIZ = 20, PASS = 4;
-  const LEVELS = [[0,'New student'],[60,'Freshman'],[180,'Sophomore'],[320,'Junior'],[480,'Senior'],[640,'Moodle Graduate 🎓']];
+  const LEVELS = [[0,'New student'],[60,'Freshman'],[200,'Sophomore'],[380,'Junior'],[560,'Senior'],[790,'Moodle Graduate 🎓']];
   const ESSENTIALS = [['open-site','Open the site'],['login-ul-email','Log in'],['dashboard','Your Dashboard'],['open-courses','Open a course'],['announcements','Read announcements'],['submit-file','Hand in work'],['submission-status','Check it arrived'],['take-quiz','Take a quiz'],['grades','See your marks'],['logout','Log out safely']];
   /* ===== PART QUIZZES: 5 questions each. c = index of the correct answer. ===== */
   const QUIZ = {
@@ -2532,7 +2694,7 @@ John Doe</div>
   if (!Array.isArray(state.days)) state.days = [];
   if (!state.quiz || typeof state.quiz !== 'object' || Array.isArray(state.quiz)) state.quiz = {};
   const passedParts = () => Object.keys(state.quiz).filter(k => state.quiz[k] >= PASS);
-  const xpNow = () => state.done.length * XP_PER + passedParts().length * XP_QUIZ;
+  const xpNow = () => state.done.length * XP_PER + passedParts().length * XP_QUIZ + (state.sim ? Object.values(state.sim).filter(r => r && r.i).length : 0) * 30;
 
   const parts = $$('.part');
   const steps = $$('.step');
@@ -2785,6 +2947,7 @@ John Doe</div>
     const next = essLeft.length ? document.getElementById(essLeft[0]) : steps.find(s => !state.done.includes(s.id));
     if (next){ $('#nextTitle').textContent = next.dataset.title; $('#nextMeta').textContent = essLeft.length ? 'Essential ' + (essDone + 1) + ' of ' + ESSENTIALS.length + ' · Lesson ' + next.dataset.n : 'Lesson ' + next.dataset.n + ' · ' + next.closest('.part').dataset.part; }
     else { $('#nextTitle').textContent = 'You finished every lesson!'; $('#nextMeta').textContent = 'Review any lesson whenever you need it.'; }
+    if (typeof renderLab === 'function' && document.querySelector('.labcard')) renderLab();
     $('#startBtn span').textContent = done ? (done === total ? 'Review the lessons' : 'Continue learning') : 'Start learning';
   }
   steps.forEach(s => $('.done-btn input', s).addEventListener('change', e => {
@@ -2795,7 +2958,7 @@ John Doe</div>
       const r = e.target.closest('.done-btn').getBoundingClientRect(); confetti(r.left + 20, r.top);
       const p = s.closest('.part'), ps = $$('.step', p), full = ps.every(x => state.done.includes(x.id));
       const after = levelOf(xpNow()).cur[1], essNow = ESSENTIALS.every(e => state.done.includes(e[0]));
-      if (state.done.length === steps.length) toast('🎓 All lessons done! Pass every part quiz to become a Moodle Graduate.');
+      if (state.done.length === steps.length) toast('🎓 All lessons done! Pass every quiz and master the Practice Lab to become a Moodle Graduate.');
       else if (essNow && !essBefore) toast('⭐ All 10 essentials done! You can use Moodle on your own.');
       else if (full) toast('🏅 Badge earned: ' + p.dataset.part + '!');
       else if (after !== before) toast('⭐ Level up! You are now a ' + after);
@@ -2808,7 +2971,7 @@ John Doe</div>
   reset.addEventListener('click', () => {
     if (!armed){ armed = true; reset.textContent = 'Tap again to erase all your progress'; rt = setTimeout(() => { armed = false; reset.textContent = 'Reset my progress'; }, 4000); return; }
     clearTimeout(rt); armed = false; reset.textContent = 'Reset my progress';
-    steps.forEach(s => $('.done-btn input', s).checked = false); state.days = []; state.quiz = {}; update(); $$('.pquiz').forEach(renderQuiz); toast('Progress reset');
+    steps.forEach(s => $('.done-btn input', s).checked = false); state.days = []; state.quiz = {}; state.sim = {}; update(); $$('.pquiz').forEach(renderQuiz); toast('Progress reset');
   });
 
   // start / continue
@@ -2829,12 +2992,348 @@ John Doe</div>
   window.addEventListener('scroll', () => {
     topBtn.classList.toggle('show', scrollY > 700);
     let cur = '#top';
-    ['#essentials','#start','#progress','#topics','#guide','#safety','#learnwell','#faq','#words','#help'].forEach(h => { const s = $(h); if (s && s.getBoundingClientRect().top < 140) cur = h; });
+    ['#essentials','#start','#progress','#lab','#topics','#guide','#safety','#learnwell','#faq','#words','#help'].forEach(h => { const s = $(h); if (s && s.getBoundingClientRect().top < 140) cur = h; });
     links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === cur || (cur === '#topics' && l.getAttribute('href') === '#guide' && l.closest('.botnav'))));
   }, {passive:true});
   topBtn.addEventListener('click', () => scrollTo({top:0, behavior: reduce() ? 'instant' : 'smooth'}));
 
   $$('.pquiz').forEach(renderQuiz);
+
+  /* ================= PRACTICE LAB: 5 safe Moodle simulations ================= */
+  const XP_SIM = 30;
+  const PRACTICE_USER = 'practice.student@ul.example', PRACTICE_PW = 'Learn2026';
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const bar = (title, right) => '<div class="mbar"><span class="site">' + title + '</span><span class="icons">' + (right || '') + '</span></div>';
+  const userBtn = '<button class="sbtn-icon" data-act="usermenu" aria-label="User menu"><span class="ava">PS</span></button>';
+  const dashBar = active => '<div class="mbar"><span class="site">UL eLearning</span><span class="links"><button class="slink' + (active==='dash'?' on':'') + '" data-act="dashboard">Dashboard</button><button class="slink' + (active==='courses'?' on':'') + '" data-act="mycourses">My courses</button></span><span class="icons">🔔 ' + userBtn + '</span></div>';
+
+  const SIMS = {
+   login: {
+    title:'Logging into Moodle', icon:'login', level:'Easy', lesson:'login-ul-email', c:'#f7931e', d:'#a64b00',
+    learn:['Open the sign-in page','Use the practice account','Show and hide your password','Fix a wrong password','Reach your Dashboard, then log out safely'],
+    goal:'Sign in with the practice account, reach your Dashboard, then log out.',
+    steps:[
+     {s:'home', want:'login-link', say:'Tap <b>Log in</b> at the top right.', goal:'Open the login page'},
+     {s:'login', want:'ulemail', say:'Tap the <b>UL Email</b> button to sign in with your university account.', goal:'Choose how to sign in'},
+     {s:'email', want:'next', say:'Type the practice email <b>' + PRACTICE_USER + '</b>, then tap <b>Next</b>.', goal:'Enter the practice email',
+      check:st => (st.email||'').trim().toLowerCase() === PRACTICE_USER ? true : "We couldn't find that account. Check the practice card and try again."},
+     {s:'pw', want:'signin', say:'See what a mistake looks like: type a <b>wrong</b> password on purpose, then tap <b>Sign in</b>.', goal:'Try a wrong password to see the error',
+      check:st => !(st.pw||'').length ? 'Type something in the password box first.' : (st.pw === PRACTICE_PW ? 'That is the correct password! For this step, type a wrong one to see the error.' : true),
+      after:st => { st.err = 'Your account or password is incorrect.'; st.pw = ''; }},
+     {s:'pw', want:'eye', say:'Now type the correct password <b>' + PRACTICE_PW + '</b>, then tap <b>👁 Show</b> to check it.', goal:'Type the right password and show it',
+      check:st => (st.pw||'').length ? true : 'Type the password first.', after:st => { st.show = true; st.err = ''; }},
+     {s:'pw', want:'eye', say:'Check it matches. Then tap <b>Hide</b>, so people nearby can\'t see it.', goal:'Hide the password again', after:st => st.show = false},
+     {s:'pw', want:'signin', say:'Tap <b>Sign in</b>.', goal:'Sign in',
+      check:st => st.pw === PRACTICE_PW ? true : 'That password is not right. Tap Show to check it. The practice password is ' + PRACTICE_PW + '.'},
+     {s:'stay', want:'stay-no', say:'You are on a shared lab computer. Choose <b>No</b>.', goal:'Answer "Stay signed in?" safely (shared computer)',
+      wrong:{'stay-yes':'On a shared computer, choose No, or the next person could open your account.'}},
+     {s:'dash', want:'usermenu', say:'You\'re in! Check your name, then tap your initials <b>PS</b> at the top right.', goal:'Open your user menu'},
+     {s:'dashmenu', want:'logout', say:'Tap <b>Log out</b>.', goal:'Log out'},
+     {s:'bye', want:null}
+    ],
+    screens:{
+     home: st => bar('UL eLearning', '<button class="slink" data-act="login-link">Log in</button>') + '<div class="spad center"><div style="font-size:2rem">🎓</div><p class="h-mock">Welcome to UL eLearning</p><p class="sub-mock" style="margin:0">Practice copy for learning</p></div>',
+     login: st => '<div class="spad narrow"><p class="h-mock center">Log in to UL eLearning</p><p class="muted center small">Log in using your account on:</p><button class="sbtn outline block" data-act="ulemail">✉ UL Email</button><p class="muted center small" style="margin-top:14px"><button class="slink" data-act="lost">Lost password?</button></p></div>',
+     email: st => '<div class="spad narrow card"><p class="small muted">Practice sign-in</p><p class="h-mock">Sign in</p>' + (st.err ? '<div class="err">' + esc(st.err) + '</div>' : '') + '<label class="slab">Email<input class="sin" data-bind="email" autocomplete="off" spellcheck="false" autocapitalize="off" value="' + esc(st.email||'') + '" placeholder="name@ul.example"></label><div class="right"><button class="sbtn" data-act="next">Next</button></div></div>',
+     pw: st => '<div class="spad narrow card"><p class="small muted">← ' + PRACTICE_USER + '</p><p class="h-mock">Enter password</p>' + (st.err ? '<div class="err">' + esc(st.err) + '</div>' : '') + '<label class="slab">Password<span class="pwrow"><input class="sin" data-bind="pw" type="' + (st.show?'text':'password') + '" autocomplete="off" value="' + esc(st.pw||'') + '"><button class="sbtn ghost" data-act="eye" aria-label="' + (st.show?'Hide':'Show') + ' password">' + (st.show?'Hide':'👁 Show') + '</button></span></label><p class="small"><button class="slink" data-act="forgot">Forgot my password</button></p><div class="right"><button class="sbtn" data-act="signin">Sign in</button></div></div>',
+     stay: st => '<div class="spad narrow card"><p class="h-mock">Stay signed in?</p><p class="muted small">Do this to reduce the number of times you are asked to sign in.</p><div class="right"><button class="sbtn ghost" data-act="stay-no">No</button> <button class="sbtn" data-act="stay-yes">Yes</button></div></div>',
+     dash: st => dashBar('dash') + '<div class="spad"><p class="h-mock">Hi, Practice Student! 👋</p><div class="sec"><div class="sh">Timeline</div><div class="act">📝 Essay 1 is due · 12 Dec</div><div class="act">✅ Quiz 1 closes · 15 Dec</div></div></div>',
+     dashmenu: st => SIMS.login.screens.dash(st) + '<div class="menu"><div>Profile</div><div>Grades</div><div>Calendar</div><hr><div>Preferences</div><hr><button class="smenu" data-act="logout">Log out</button></div>',
+     bye: st => '<div class="spad center"><div style="font-size:2rem">👋</div><p class="h-mock">You have logged out</p><p class="muted small">On a shared computer, also close all browser windows.</p></div>'
+    }
+   },
+   assign: {
+    title:'Submitting an assignment', icon:'upload', level:'Medium', lesson:'submit-file', c:'#e0314b', d:'#a8182e',
+    learn:['Find your course and the assignment','Read the instructions and due date','Pick the right file','Save, then submit','Check the status says "Submitted for grading"'],
+    goal:'Hand in Essay 1 in ENGL 101 and prove it was submitted.',
+    steps:[
+     {s:'dash', want:'mycourses', say:'Tap <b>My courses</b>.', goal:'Go to your courses'},
+     {s:'courses', want:'c-engl', say:'Tap the <b>ENGL 101</b> course card.', goal:'Open ENGL 101'},
+     {s:'course', want:'assign', say:'Find <b>Essay 1</b> (📝) in Week 1 and tap it.', goal:'Open the Essay 1 assignment'},
+     {s:'brief', want:'due-ok', say:'Read the instructions. <b>When is Essay 1 due?</b> Tap the right answer.', goal:'Check the due date',
+      wrong:{'due-1':'Look again at "Due:" near the top.','due-2':'Look again at "Due:" near the top.'}},
+     {s:'brief', want:'addsub', say:'Tap <b>Add submission</b>.', goal:'Start your submission'},
+     {s:'pick', want:'f-good', say:'Choose the right file: a <b>PDF</b> with a clear name, under <b>5 MB</b>.', goal:'Choose the correct file to upload',
+      wrong:{'f-big':'That file is too large. The maximum is 5 MB.','f-bad':'"Document1" could be anything. Choose the file with a clear name.'}},
+     {s:'added', want:'save', say:'Your file is in the box. Tap <b>Save changes</b>.', goal:'Save your submission'},
+     {s:'draft', want:'submit', say:'The status says <b>Draft (not submitted)</b>. That is not handed in yet! Tap <b>Submit assignment</b>.', goal:'Hand it in (not just a draft)'},
+     {s:'confirm', want:'continue', say:'Tick the box saying it is your own work, then tap <b>Continue</b>.', goal:'Confirm the submission',
+      check:st => st.own ? true : 'First tick the box saying this is your own work.'},
+     {s:'done', want:'status-ok', say:'Last check: tap the line that <b>proves</b> your work was handed in.', goal:'Find the proof it was submitted',
+      wrong:{'status-grade':'"Not graded" only means it hasn\'t been marked yet. Look at the submission status.'}},
+     {s:'done', want:null}
+    ],
+    screens:{
+     dash: st => dashBar('dash') + '<div class="spad"><p class="h-mock">Hi, Practice Student! 👋</p><div class="sec"><div class="sh">Timeline</div><div class="act">📝 Essay 1 is due · ENGL 101</div></div></div>',
+     courses: st => dashBar('courses') + '<div class="spad"><p class="h-mock">My courses</p><div class="ccards"><button class="ccard sc" data-act="c-math"><div class="img" style="background:linear-gradient(135deg,#9ad8b3,#23794a)"></div><div class="t">MATH 101 – College Algebra</div></button><button class="ccard sc" data-act="c-engl"><div class="img" style="background:linear-gradient(135deg,#7fb3e8,#0f5ea8)"></div><div class="t">ENGL 101 – Freshman English</div></button><button class="ccard sc" data-act="c-biol"><div class="img" style="background:linear-gradient(135deg,#f6c58b,#c2410c)"></div><div class="t">BIOL 101 – General Biology</div></button></div></div>',
+     course: st => bar('ENGL 101', userBtn) + '<div class="spad"><div class="sec"><div class="sh">General</div><button class="act sa" data-act="ann"><span class="ic forum">📢</span>Announcements</button></div><div class="sec"><div class="sh">▾ Week 1 – Introduction</div><button class="act sa" data-act="outline"><span class="ic pdf">📄</span>Course outline</button><button class="act sa" data-act="assign"><span class="ic asg">📝</span>Essay 1: My first week at UL</button><button class="act sa" data-act="quiz"><span class="ic quiz">✅</span>Quiz 1: Grammar basics</button></div></div>',
+     brief: st => bar('ENGL 101', userBtn) + '<div class="spad"><p class="h-mock">Essay 1: My first week at UL</p><p class="small"><b>Due:</b> Friday, 12 December, 11:59 PM</p><p class="small">Write 300–400 words about your first week. Upload <b>one PDF</b>, maximum <b>5 MB</b>.</p>' +
+       (st.step === 3 ? '<p class="small"><b>When is Essay 1 due?</b></p><div class="schoices"><button class="sbtn ghost" data-act="due-1">Monday, 8 December</button><button class="sbtn ghost" data-act="due-ok">Friday, 12 December</button><button class="sbtn ghost" data-act="due-2">Sunday, 14 December</button></div>' : '<table class="tbl"><tr><th>Submission status</th><td>No attempt</td></tr><tr><th>Time remaining</th><td>5 days 2 hours</td></tr></table><div style="margin-top:12px"><button class="sbtn" data-act="addsub">Add submission</button></div>') + '</div>',
+     pick: st => bar('ENGL 101', userBtn) + '<div class="spad"><p class="h-mock">File picker</p><p class="small muted">Practice files (nothing is really uploaded). Max size 5 MB.</p>' + (st.err ? '<div class="err">' + esc(st.err) + '</div>' : '') + '<div class="sec"><button class="act sa" data-act="f-big"><span class="fi img">IMG</span>IMG_20261210_0931.jpg<span class="meta">8.4 MB</span></button><button class="act sa" data-act="f-bad"><span class="fi doc">DOC</span>Document1.docx<span class="meta">40 KB</span></button><button class="act sa" data-act="f-good"><span class="fi pdf">PDF</span>ENGL101_Essay1_Doe_John.pdf<span class="meta">1.2 MB</span></button></div></div>',
+     added: st => bar('ENGL 101', userBtn) + '<div class="spad"><p class="h-mock">Essay 1: My first week at UL</p><div class="dropzone" style="padding:10px"><span class="fi pdf">PDF</span> ENGL101_Essay1_Doe_John.pdf · 1.2 MB</div><button class="sbtn" data-act="save">Save changes</button> <button class="sbtn ghost" data-act="cancel">Cancel</button></div>',
+     draft: st => bar('ENGL 101', userBtn) + '<div class="spad"><p class="h-mock">Submission status</p><table class="tbl"><tr><th>Submission status</th><td><span class="status wait">Draft (not submitted)</span></td></tr><tr><th>File</th><td>📄 ENGL101_Essay1_Doe_John.pdf</td></tr></table><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="sbtn ghost" data-act="edit">Edit submission</button><button class="sbtn" data-act="submit">Submit assignment</button></div></div>',
+     confirm: st => bar('ENGL 101', userBtn) + '<div class="spad"><div class="card"><p class="h-mock">Confirm submission</p><label class="scheck"><input type="checkbox" data-bind="own"' + (st.own?' checked':'') + '> This submission is my own work, except where I have acknowledged the work of others.</label><p class="small muted">Are you sure you want to submit? You will not be able to make changes.</p>' + (st.err ? '<div class="err">' + esc(st.err) + '</div>' : '') + '<div class="right"><button class="sbtn ghost" data-act="cancel">Cancel</button> <button class="sbtn" data-act="continue">Continue</button></div></div></div>',
+     done: st => bar('ENGL 101', userBtn) + '<div class="spad"><p class="h-mock">Submission status</p><table class="tbl"><tr><th>Submission status</th><td><button class="status ok sstat" data-act="status-ok">Submitted for grading</button></td></tr><tr><th>Grading status</th><td><button class="sstat plain" data-act="status-grade">Not graded</button></td></tr><tr><th>File</th><td>📄 ENGL101_Essay1_Doe_John.pdf</td></tr></table></div>'
+    }
+   },
+   quiz: {
+    title:'Taking an online quiz', icon:'question', level:'Medium', lesson:'take-quiz', c:'#7b4fb8', d:'#5a3591',
+    learn:['Read the quiz rules','Start an attempt','Answer different question types','Move between questions and watch the timer','Review and submit'],
+    goal:'Complete and submit Quiz 1 in ENGL 101.',
+    steps:[
+     {s:'course', want:'quiz', say:'Tap <b>Quiz 1: Grammar basics</b> (✅).', goal:'Open the quiz'},
+     {s:'info', want:'tl-ok', say:'Read the rules. <b>How much time will you have?</b>', goal:'Check the time limit',
+      wrong:{'tl-1':'Look at "Time limit" in the table.','tl-2':'Look at "Time limit" in the table.'}},
+     {s:'info', want:'attempt', say:'Tap <b>Attempt quiz</b>.', goal:'Start the quiz'},
+     {s:'start', want:'start', say:'The timer starts now. Tap <b>Start attempt</b>.', goal:'Confirm and start the timer'},
+     {s:'q1', want:'next', say:'Question 1 (multiple choice): pick the correct sentence, then tap <b>Next page</b>.', goal:'Answer question 1',
+      check:st => st.q1 != null ? true : 'Choose an answer first.'},
+     {s:'q2', want:'timer', say:'See the <b>Time left</b> box? Tap <b>Hide</b> if the timer makes you nervous. (You can show it again.)', goal:'Find the timer and hide it'},
+     {s:'q2', want:'next', say:'Question 2 (true or false): choose an answer, then tap <b>Next page</b>.', goal:'Answer question 2',
+      check:st => st.q2 != null ? true : 'Choose True or False first.'},
+     {s:'q3', want:'nav1', say:'Question 3 (short answer): type your answer. Then use the <b>question numbers</b> to go back to <b>question 1</b> and check it.', goal:'Answer question 3 and go back to question 1',
+      check:st => (st.q3||'').trim() ? true : 'Type an answer in the box first.'},
+     {s:'q1', want:'finish', say:'Your answers are saved. Tap <b>Finish attempt…</b>', goal:'Finish the attempt'},
+     {s:'summary', want:'submitall', say:'Check that every question says <b>Answer saved</b>, then tap <b>Submit all and finish</b>.', goal:'Submit all your answers',
+      wrong:{'return':'That goes back to the questions. All answers are saved, so you can submit.'}},
+     {s:'sure', want:'confirm', say:'Once you submit, you can\'t change your answers. Tap <b>Submit all and finish</b> to confirm.', goal:'Confirm'},
+     {s:'review', want:null}
+    ],
+    screens:{
+     course: st => SIMS.assign.screens.course(st),
+     info: st => bar('ENGL 101', userBtn) + '<div class="spad"><p class="h-mock">Quiz 1: Grammar basics</p><table class="tbl"><tr><th>Opens</th><td>Mon, 8 Dec, 9:00 AM</td></tr><tr><th>Time limit</th><td><b>10 mins</b></td></tr><tr><th>Attempts allowed</th><td>2</td></tr></table>' +
+       (st.step === 1 ? '<p class="small" style="margin-top:10px"><b>How much time will you have?</b></p><div class="schoices"><button class="sbtn ghost" data-act="tl-1">2 attempts</button><button class="sbtn ghost" data-act="tl-ok">10 minutes</button><button class="sbtn ghost" data-act="tl-2">Until 9:00 AM</button></div>' : '<div style="margin-top:12px"><button class="sbtn" data-act="attempt">Attempt quiz</button></div>') + '</div>',
+     start: st => SIMS.quiz.screens.info(st) + '<div class="smodal"><div class="card"><p class="h-mock">Start attempt</p><p class="small">This quiz has a time limit of 10 mins. Time will count down from the moment you start your attempt.</p><div class="right"><button class="sbtn ghost" data-act="cancel">Cancel</button> <button class="sbtn" data-act="start">Start attempt</button></div></div></div>',
+     q1: st => SIMS.quiz.qframe(st, 1, '<b>Choose the correct sentence:</b>' + ['She don\'t like rice.','She doesn\'t like rice.','She not like rice.'].map((t,i) => '<label class="sradio"><input type="radio" name="q1" data-bind="q1" value="' + i + '"' + (st.q1 == i ? ' checked' : '') + '> ' + t + '</label>').join('')),
+     q2: st => SIMS.quiz.qframe(st, 2, '<b>True or false: You can upload a 9 MB file when the limit is 5 MB.</b>' + ['True','False'].map((t,i) => '<label class="sradio"><input type="radio" name="q2" data-bind="q2" value="' + i + '"' + (st.q2 == i ? ' checked' : '') + '> ' + t + '</label>').join('')),
+     q3: st => SIMS.quiz.qframe(st, 3, '<label class="slab"><b>Short answer: What word means "to hand in your work"?</b><input class="sin" data-bind="q3" autocomplete="off" value="' + esc(st.q3||'') + '" placeholder="Type your answer"></label>'),
+     summary: st => bar('ENGL 101', userBtn) + '<div class="spad"><p class="h-mock">Summary of attempt</p><table class="tbl"><tr><th>Question</th><th>Status</th></tr><tr><td>1</td><td>Answer saved</td></tr><tr><td>2</td><td>Answer saved</td></tr><tr><td>3</td><td>Answer saved</td></tr></table><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="sbtn ghost" data-act="return">Return to attempt</button><button class="sbtn" data-act="submitall">Submit all and finish</button></div></div>',
+     sure: st => SIMS.quiz.screens.summary(st) + '<div class="smodal"><div class="card"><p class="h-mock">Submit all your answers and finish?</p><p class="small">You will no longer be able to change your answers for this attempt.</p><div class="right"><button class="sbtn ghost" data-act="cancel">Cancel</button> <button class="sbtn" data-act="confirm">Submit all and finish</button></div></div></div>',
+     review: st => { const sc = (st.q1 == 1 ? 1 : 0) + (st.q2 == 1 ? 1 : 0) + (/submit/i.test(st.q3||'') ? 1 : 0); return bar('ENGL 101', userBtn) + '<div class="spad"><p class="h-mock">Quiz 1 – Review</p><div class="okmsg">Finished. Grade: <b>' + sc + ' out of 3</b></div><p class="small">Correct answers: 1) She doesn\'t like rice. 2) False. 3) Submit.</p><p class="small muted">Your real lecturer decides when you can see answers like this.</p></div>'; }
+    },
+    qframe: (st, n, body) => bar('ENGL 101', userBtn) + '<div class="spad"><div class="row" style="margin-bottom:8px"><div class="qnav">' + [1,2,3].map(i => '<button class="sqn' + (i===n?' cur':'') + ((i===1&&st.q1!=null)||(i===2&&st.q2!=null)||(i===3&&(st.q3||'').trim()) ? ' ans' : '') + '" data-act="nav' + i + '" aria-label="Question ' + i + '">' + i + '</button>').join('') + '</div>' +
+       (st.timerHidden ? '<button class="slink" data-act="timer">Show timer</button>' : '<span class="timer">⏱ Time left <span id="simTimer">' + simClock() + '</span> <button class="slink" data-act="timer">Hide</button></span>') + '</div><div class="q"><div class="qh">Question ' + n + ' of 3</div>' + body + '</div><div class="row">' + (n > 1 ? '<button class="sbtn ghost" data-act="prev">Previous page</button>' : '<span></span>') + (n < 3 ? '<button class="sbtn" data-act="next">Next page</button>' : '<button class="sbtn" data-act="finish">Finish attempt…</button>') + '</div>' + (n < 3 ? '<p class="small right" style="margin-top:8px"><button class="slink" data-act="finish">Finish attempt…</button></p>' : '') + '</div>'
+   },
+   grades: {
+    title:'Checking grades and feedback', icon:'chart', level:'Easy', lesson:'grades', c:'#19a38f', d:'#0b6e60',
+    learn:['Open your grades','Choose the right course','Understand marks and percentages','Read lecturer feedback','Spot work that is not graded yet'],
+    goal:'Find your Lab report 1 mark in BIOL 101 and read the feedback.',
+    steps:[
+     {s:'dash', want:'usermenu', say:'Tap your initials <b>PS</b> at the top right.', goal:'Open your user menu'},
+     {s:'dashmenu', want:'grades', say:'Tap <b>Grades</b>.', goal:'Open your grades'},
+     {s:'overview', want:'g-biol', say:'You need your Biology mark. Tap <b>BIOL 101</b>.', goal:'Choose BIOL 101'},
+     {s:'report', want:'g-lab1', say:'Find <b>Lab report 1</b> and tap its <b>mark</b>.', goal:'Find the Lab report 1 mark',
+      wrong:{'g-quiz':'That is Quiz 1. Look for Lab report 1.','g-lab2':'That is Lab report 2. Look for Lab report 1.'}},
+     {s:'pct', want:'p-90', say:'You got <b>18 out of 20</b>. What percentage is that?', goal:'Work out the percentage',
+      wrong:{'p-18':'18 is the mark, not the percentage. 18 ÷ 20 × 100 = ?','p-80':'Close! 18 ÷ 20 × 100 = 90.'}},
+     {s:'report', want:'lab1', say:'Tap the name <b>Lab report 1</b> to read the full feedback.', goal:'Open the feedback'},
+     {s:'fb', want:'fb-ok', say:'Read the feedback. <b>What should you improve next time?</b>', goal:'Understand the feedback',
+      wrong:{'fb-1':'Read the lecturer\'s comment again.','fb-2':'Read the lecturer\'s comment again.'}},
+     {s:'fb', want:'back', say:'Tap <b>← Back to grades</b>.', goal:'Go back'},
+     {s:'report', want:'g-lab2', say:'One activity is <b>still waiting to be graded</b>. Tap its mark.', goal:'Find the work that is not graded yet',
+      wrong:{'g-quiz':'That one already has a mark. Look for "–".','g-lab1':'That one already has a mark. Look for "–".'}},
+     {s:'report', want:null}
+    ],
+    screens:{
+     dash: st => SIMS.login.screens.dash(st),
+     dashmenu: st => SIMS.login.screens.dash(st) + '<div class="menu"><div>Profile</div><button class="smenu" data-act="grades">Grades</button><div>Calendar</div><hr><div>Preferences</div><hr><div>Log out</div></div>',
+     overview: st => bar('Grades', userBtn) + '<div class="spad"><p class="h-mock">Courses I am taking</p><table class="tbl"><tr><th>Course</th><th>Grade</th></tr><tr><td><button class="slink" data-act="g-engl">ENGL 101</button></td><td>82%</td></tr><tr><td><button class="slink" data-act="g-math">MATH 101</button></td><td>74%</td></tr><tr><td><button class="slink" data-act="g-biol">BIOL 101</button></td><td>86%</td></tr></table></div>',
+     report: st => bar('BIOL 101', userBtn) + '<div class="spad"><p class="h-mock">User report</p><table class="tbl"><tr><th>Grade item</th><th>Grade</th><th>%</th></tr><tr><td>✅ Quiz 1</td><td><button class="sstat plain" data-act="g-quiz">8.00</button> / 10</td><td>80%</td></tr><tr><td><button class="slink" data-act="lab1">📝 Lab report 1</button></td><td><button class="sstat plain" data-act="g-lab1">18.00</button> / 20</td><td>' + (st.step > 4 ? '90%' : '?') + '</td></tr><tr><td>📝 Lab report 2</td><td><button class="sstat plain" data-act="g-lab2">–</button> / 20</td><td>–</td></tr></table>' + (st.step === 9 ? '<div class="okmsg" style="margin-top:10px">"–" means your lecturer hasn\'t marked it yet.</div>' : '') + '</div>',
+     pct: st => SIMS.grades.screens.report(st) + '<div class="smodal"><div class="card"><p class="h-mock">18 out of 20 is…</p><div class="schoices"><button class="sbtn ghost" data-act="p-18">18%</button><button class="sbtn ghost" data-act="p-80">80%</button><button class="sbtn ghost" data-act="p-90">90%</button></div></div></div>',
+     fb: st => bar('BIOL 101', userBtn) + '<div class="spad"><p class="h-mock">Lab report 1</p><table class="tbl"><tr><th>Grade</th><td>18.00 / 20.00</td></tr><tr><th>Graded by</th><td>Dr. M. Sirleaf</td></tr></table><div class="bubble" style="max-width:100%;margin-top:10px"><b>Feedback:</b> Clear method and good diagrams. Next time, <b>explain your results</b> in the conclusion, not just list them.</div>' +
+       (st.step === 6 ? '<p class="small"><b>What should you improve next time?</b></p><div class="schoices"><button class="sbtn ghost" data-act="fb-1">Draw more diagrams</button><button class="sbtn ghost" data-act="fb-ok">Explain results in the conclusion</button><button class="sbtn ghost" data-act="fb-2">Write a longer method</button></div>' : '<div style="margin-top:12px"><button class="sbtn ghost" data-act="back">← Back to grades</button></div>') + '</div>'
+    }
+   },
+   live: {
+    title:'Joining a live class', icon:'video', level:'Harder', lesson:'join-class', c:'#1f8fd1', d:'#0e5f96',
+    learn:['Find the scheduled class','Join and set up your audio','Mute and unmute','Raise your hand and use chat','Leave the class'],
+    goal:'Join the Week 3 live class, take part, and leave properly.',
+    steps:[
+     {s:'course', want:'live', say:'Find <b>Live class – Week 3</b> on the course page and tap it.', goal:'Find the scheduled class'},
+     {s:'session', want:'join', say:'The class has started. Tap <b>Join session</b>.', goal:'Join the class'},
+     {s:'audio', want:'a-mic', say:'You want to speak later, so choose <b>Microphone</b>.', goal:'Choose how to join audio',
+      wrong:{'a-listen':'Listen only is good for saving data, but today you will need to speak. Choose Microphone.'}},
+     {s:'echo', want:'echo-yes', say:'Echo test: say something. If you can hear yourself, tap <b>Yes</b>.', goal:'Pass the echo test'},
+     {s:'room', want:'mic', say:'Your microphone is <b>on</b>, and everyone can hear your background noise. Tap 🎤 to <b>mute</b>.', goal:'Mute yourself', after:st => st.muted = true},
+     {s:'room', want:'hand', say:'You have a question. Tap ✋ to <b>raise your hand</b>.', goal:'Raise your hand', after:st => st.hand = true},
+     {s:'room', want:'mic', say:'The lecturer says: "Yes, Practice Student, go ahead." Tap 🎤 to <b>unmute</b>.', goal:'Unmute when it is your turn', after:st => { st.muted = false; st.hand = false; }},
+     {s:'room', want:'mic', say:'You finished speaking. Tap 🎤 to <b>mute again</b>.', goal:'Mute again', after:st => st.muted = true},
+     {s:'room', want:'chat', say:'Tap 💬 to open the <b>chat</b>.', goal:'Open the chat', after:st => st.chatOpen = true},
+     {s:'room', want:'send', say:'Type a short, polite message (e.g. <i>Thank you, Doctor</i>) and tap <b>Send</b>.', goal:'Send a chat message',
+      check:st => (st.chat||'').trim() ? true : 'Type a message first.', after:st => { st.sent = st.chat; st.chat = ''; }},
+     {s:'room', want:'leave', say:'Class is over. Tap <b>Leave</b>.', goal:'Leave the class'},
+     {s:'leave', want:'leave-ok', say:'Confirm: tap <b>Leave meeting</b>.', goal:'Confirm leaving'},
+     {s:'left', want:null}
+    ],
+    screens:{
+     course: st => bar('ENGL 101', userBtn) + '<div class="spad"><div class="sec"><div class="sh">General</div><button class="act sa" data-act="ann"><span class="ic forum">📢</span>Announcements<span class="meta">1 new</span></button><button class="act sa" data-act="live"><span class="ic vid">🎥</span><span><b>Live class – Week 3</b><br><span class="muted small">Today, 2:00–3:00 PM</span></span></button></div><div class="sec"><div class="sh">Week 3</div><button class="act sa" data-act="outline"><span class="ic pdf">📄</span>Reading: Essay structure</button></div></div>',
+     session: st => bar('ENGL 101', userBtn) + '<div class="spad"><p class="h-mock">🎥 Live class – Week 3</p><p class="small muted">This session is in progress. 34 participants.</p><button class="sbtn" data-act="join">Join session</button></div>',
+     audio: st => SIMS.live.screens.session(st) + '<div class="smodal"><div class="card center"><p class="h-mock">How would you like to join the audio?</p><div class="schoices row2"><button class="sbtn" data-act="a-mic">🎤 Microphone</button><button class="sbtn ghost" data-act="a-listen">🎧 Listen only</button></div></div></div>',
+     echo: st => SIMS.live.screens.session(st) + '<div class="smodal"><div class="card center"><p class="h-mock">This is a private echo test</p><p class="small">Speak a few words. Do you hear yourself?</p><div class="schoices row2"><button class="sbtn" data-act="echo-yes">👍 Yes</button><button class="sbtn ghost" data-act="echo-no">👎 No</button></div></div></div>',
+     room: st => '<div class="conf"><div class="tiles"><div class="tile speak">👩🏾‍🏫 Slides<span class="who">Dr. A. Kollie</span></div><div class="tile">PS' + (st.hand ? ' ✋' : '') + '<span class="who">You ' + (st.muted ? '🔇' : '🎤') + '</span></div><div class="tile">MK<span class="who">Mary K. 🔇</span></div>' +
+       (st.chatOpen ? '<div class="schat"><b>Chat</b><div class="small"><span class="muted">Mary:</span> Good afternoon!</div>' + (st.sent ? '<div class="small"><span class="muted">You:</span> ' + esc(st.sent) + '</div>' : '') + '<div class="pwrow"><input class="sin" data-bind="chat" autocomplete="off" placeholder="Message" value="' + esc(st.chat||'') + '"><button class="sbtn" data-act="send">Send</button></div></div>' : '<div class="tile">JT<span class="who">Joseph T. 🔇</span></div>') +
+       '</div><div class="confbar"><button class="cbtn' + (st.muted ? ' off' : ' live') + '" data-act="mic" aria-label="' + (st.muted ? 'Unmute' : 'Mute') + '">' + (st.muted ? '🔇' : '🎤') + '</button><button class="cbtn off" data-act="cam" aria-label="Camera">📷</button><button class="cbtn' + (st.hand ? ' live' : '') + '" data-act="hand" aria-label="Raise hand">✋</button><button class="cbtn" data-act="chat" aria-label="Chat">💬</button><button class="cbtn leave" data-act="leave">Leave</button></div></div>',
+     leave: st => SIMS.live.screens.room(st) + '<div class="smodal"><div class="card center"><p class="h-mock">Leave the meeting?</p><div class="schoices row2"><button class="sbtn ghost" data-act="stay">Cancel</button><button class="sbtn danger" data-act="leave-ok">Leave meeting</button></div></div></div>',
+     left: st => '<div class="spad center"><div style="font-size:2rem">✅</div><p class="h-mock">You left the session</p><p class="small muted">Recordings, if any, usually appear on the same page later.</p></div>'
+    }
+   }
+  };
+  const SIM_ORDER = ['login','assign','quiz','grades','live'];
+  const LESSON_SIM = {'login-ul-email':'login','microsoft-signin':'login','submit-file':'assign','submission-status':'assign','take-quiz':'quiz','timed-quiz':'quiz','grades':'grades','join-class':'live','mic-camera-chat':'live'};
+  if (!state.sim || typeof state.sim !== 'object' || Array.isArray(state.sim)) state.sim = {};
+  const simRec = id => state.sim[id] || (state.sim[id] = {g:false, i:false});
+  const masteredSims = () => SIM_ORDER.filter(id => state.sim[id] && state.sim[id].i);
+
+  // simulated quiz clock (just for show; it never ends the attempt)
+  let clockStart = 0, clockT;
+  function simClock(){ const left = Math.max(0, 600 - Math.floor((Date.now() - clockStart) / 1000)); return Math.floor(left/60) + ':' + String(left%60).padStart(2,'0'); }
+
+  // ---------- Practice Lab cards ----------
+  const lab = $('#labGrid');
+  SIM_ORDER.forEach((id, i) => {
+    const S = SIMS[id], card = document.createElement('article');
+    card.className = 'labcard'; card.style.cssText = '--c:' + S.c + ';--d:' + S.d; card.dataset.sim = id;
+    card.innerHTML = '<div class="lc-top"><span class="lc-ic">' + iconOf(S.icon) + '</span><span class="lc-lvl">' + S.level + '</span></div><h3>' + (i+1) + '. ' + S.title + '</h3><ul>' + S.learn.map(t => '<li>' + t + '</li>').join('') + '</ul>' +
+      '<ol class="lc-stages" aria-label="Your stages"><li data-st="learn">Learn</li><li data-st="g">Guided</li><li data-st="i">On your own</li><li data-st="m">Mastered</li></ol>' +
+      '<div class="lc-actions"><a class="linkbtn" href="#' + S.lesson + '">Read the lesson</a><button class="btn btn-blue lc-go" type="button">Practise</button></div>';
+    $('.lc-go', card).addEventListener('click', () => openSim(id));
+    lab.appendChild(card);
+  });
+  // "Practise this" in lessons
+  Object.entries(LESSON_SIM).forEach(([lid, sid]) => {
+    const s = document.getElementById(lid); if (!s) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'practice-btn'; b.innerHTML = '🎮 Practise this safely';
+    b.addEventListener('click', () => openSim(sid));
+    $('.lfoot', s).insertBefore(b, $('.lesson-nav', s));
+  });
+
+  // ---------- the simulator ----------
+  const ov = $('#simOverlay'), scr = $('#simScreen');
+  let cur = null, lastFocus = null;
+  function openSim(id){
+    lastFocus = document.activeElement;
+    const S = SIMS[id], rec = simRec(id);
+    cur = {id, S, mode:null, step:0, st:{}, hints:0, mistakes:0};
+    ov.style.cssText = '--c:' + S.c + ';--d:' + S.d;
+    $('#simTitle').textContent = S.title;
+    $('#simIntro').hidden = false; $('#simRun').hidden = true; $('#simDone').hidden = true;
+    $('#simIntroList').innerHTML = S.learn.map(t => '<li>' + t + '</li>').join('');
+    $('#simLesson').href = '#' + S.lesson;
+    $('#simInd').disabled = !rec.g;
+    $('#simIndNote').hidden = rec.g;
+    ov.hidden = false; document.body.style.overflow = 'hidden';
+    $('#simTitle').focus();
+  }
+  function closeSim(){
+    ov.hidden = true; document.body.style.overflow = ''; clearInterval(clockT); cur = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function startMode(mode){
+    cur.mode = mode; cur.step = 0; cur.st = {step:0}; cur.hints = 0; cur.mistakes = 0;
+    clockStart = Date.now(); clearInterval(clockT);
+    clockT = setInterval(() => { const t = $('#simTimer'); if (t) t.textContent = simClock(); }, 1000);
+    $('#simIntro').hidden = true; $('#simDone').hidden = true; $('#simRun').hidden = false;
+    $('#simMode').textContent = mode === 'g' ? 'Guided practice' : 'On your own';
+    $('#simMode').className = 'sim-mode ' + mode;
+    $('#simHint').hidden = mode === 'g';
+    $('#simIdCard').hidden = cur.id !== 'login';
+    render(true);
+  }
+  function render(first){
+    const S = cur.S, step = S.steps[cur.step], total = S.steps.length - 1;
+    cur.st.step = cur.step;
+    scr.innerHTML = '<div class="sim-practice">PRACTICE · not the real UL site · never type your real password here</div>' + S.screens[step.s](cur.st);
+    $('#simFill').style.width = (cur.step / total * 100) + '%';
+    $('#simCount').textContent = step.want ? 'Step ' + (cur.step + 1) + ' of ' + total : 'Done';
+    const say = $('#simSay');
+    if (cur.mode === 'g') say.innerHTML = step.say;
+    else say.innerHTML = '<b>Your task:</b> ' + esc(S.goal) + '<br><span class="sim-goal">Now: ' + esc(step.goal || '') + '</span>';
+    $('#simMsg').hidden = true;
+    if (cur.mode === 'g' && step.want) highlight(step.want);
+    $$('[data-bind]', scr).forEach(inp => {
+      const k = inp.dataset.bind;
+      const set = () => { cur.st[k] = inp.type === 'checkbox' ? inp.checked : inp.value; };
+      inp.addEventListener(inp.type === 'checkbox' || inp.type === 'radio' ? 'change' : 'input', set);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter' && step.want) { e.preventDefault(); const b = $('[data-act="' + step.want + '"]', scr); if (b) b.click(); } });
+    });
+    if (first) say.focus();
+    if (!step.want) finish();
+  }
+  function highlight(act){ $$('.sim-target', scr).forEach(x => x.classList.remove('sim-target')); const t = $('[data-act="' + act + '"]', scr); if (t) { t.classList.add('sim-target'); } }
+  function say(msg, ok){ const m = $('#simMsg'); m.hidden = false; m.className = 'sim-msg ' + (ok ? 'ok' : 'no'); m.textContent = msg; }
+  scr.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b || !cur) return;
+    e.preventDefault();
+    const step = cur.S.steps[cur.step], act = b.dataset.act;
+    if (!step.want) return;
+    if (act !== step.want){
+      cur.mistakes++;
+      const w = (step.wrong && step.wrong[act]) || (cur.mode === 'g' ? 'Not that one. Look for the orange ring.' : 'Not quite. Think about the task, or tap "Need a hint?".');
+      if (step.s === 'pick' && act === 'f-big') { cur.st.err = 'The file "IMG_20261210_0931.jpg" is too large. The maximum size you can upload is 5 MB.'; render(); }
+      say(w, false); return;
+    }
+    if (step.check){
+      const r = step.check(cur.st);
+      if (r !== true){ cur.mistakes++; if (step.s === 'email' || step.s === 'pw') { cur.st.err = r; render(); } say(r, false); return; }
+    }
+    cur.st.err = '';
+    if (step.after) step.after(cur.st);
+    cur.step++;
+    render();
+    if (cur.S.steps[cur.step].want) say(cur.st.err ? 'That is the error you get with a wrong password. Now fix it.' : '✓ Good!', !cur.st.err);
+  });
+  $('#simHint').addEventListener('click', () => {
+    if (!cur) return; const step = cur.S.steps[cur.step]; if (!step.want) return;
+    cur.hints++; highlight(step.want);
+    const m = $('#simMsg'); m.hidden = false; m.className = 'sim-msg hint'; m.innerHTML = '💡 ' + step.say;
+  });
+  function finish(){
+    clearInterval(clockT);
+    const rec = simRec(cur.id), S = cur.S, before = levelOf(xpNow()).cur[1];
+    let title, text, mastered = false;
+    if (cur.mode === 'g'){
+      rec.g = true; title = 'Guided practice complete! 🎉';
+      text = 'Now try it <b>on your own</b>, without the orange rings. Finish without hints to master it and earn +' + XP_SIM + ' XP.';
+    } else if (cur.hints === 0){
+      const first = !rec.i; rec.i = true; mastered = true; title = 'Mastered! 🏅';
+      text = first ? 'You did it on your own. <b>+' + XP_SIM + ' XP</b> and the "' + esc(S.title) + '" practice badge.' : 'Great review. You already mastered this one.';
+    } else {
+      title = 'Task complete!'; text = 'You used ' + cur.hints + ' hint' + (cur.hints > 1 ? 's' : '') + '. Try once more <b>without hints</b> to master it.';
+    }
+    store.set(state); update(); renderLab();
+    setTimeout(() => {
+      $('#simRun').hidden = true; $('#simDone').hidden = false;
+      $('#simDoneTitle').textContent = title; $('#simDoneText').innerHTML = text + (cur.mistakes ? '<br><span class="muted">Mistakes along the way: ' + cur.mistakes + '. That\'s how you learn!</span>' : '<br><span class="muted">No mistakes. Excellent!</span>');
+      $('#simAgainInd').hidden = false;
+      $('#simAgainG').textContent = cur.mode === 'g' ? 'Repeat guided' : 'Guided again';
+      $('#simDoneTitle').focus();
+      if (mastered && !reduce()) { const r = $('#simDone').getBoundingClientRect(); confetti(r.left + r.width/2, r.top + 40); }
+      const after = levelOf(xpNow()).cur[1];
+      if (after !== before) toast('⭐ Level up! You are now a ' + after);
+    }, 700);
+  }
+  function renderLab(){
+    $$('.labcard', lab).forEach(card => {
+      const r = state.sim[card.dataset.sim] || {}, les = state.done.includes(SIMS[card.dataset.sim].lesson);
+      $('[data-st="learn"]', card).classList.toggle('on', les || !!r.g);
+      $('[data-st="g"]', card).classList.toggle('on', !!r.g);
+      $('[data-st="i"]', card).classList.toggle('on', !!r.i);
+      $('[data-st="m"]', card).classList.toggle('on', !!r.i);
+      card.classList.toggle('mastered', !!r.i);
+      $('.lc-go', card).textContent = r.i ? 'Practise again' : (r.g ? 'Try on your own' : 'Practise');
+    });
+    $('#labCount').textContent = masteredSims().length + ' of ' + SIM_ORDER.length + ' mastered';
+  }
+  $('#simG').addEventListener('click', () => startMode('g'));
+  $('#simInd').addEventListener('click', () => startMode('i'));
+  $('#simAgainG').addEventListener('click', () => startMode('g'));
+  $('#simAgainInd').addEventListener('click', () => { simRec(cur.id).g = true; startMode('i'); });
+  $$('.sim-close').forEach(b => b.addEventListener('click', closeSim));
+  $('#simLesson').addEventListener('click', e => { const id = cur && cur.S.lesson; closeSim(); if (id) { e.preventDefault(); goToStep(id); } });
+  ov.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); closeSim(); return; }
+    if (e.key === 'Tab') { const f = $$('button:not([disabled]):not([hidden]), a[href], input, [tabindex="0"]', ov).filter(x => x.offsetParent !== null); if (!f.length) return; const a = f[0], z = f[f.length-1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
 
   // initial state
   const hashId = location.hash.slice(1);
