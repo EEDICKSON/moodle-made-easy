@@ -5,9 +5,26 @@
 | 1 | Refine content, Essentials path, end-of-part quizzes, UL confirmation checklist | ✅ Built. UL answers pending (see `UL-confirmation-checklist.md`) |
 | 2 | Practice Lab: 5 simulations (Learn, Guided, On your own, Mastered) | ✅ Built. Real UL screenshots and live-class tool pending UL confirmation |
 | — | Shorter main page (lesson menus, folding sections) | ✅ Built after student feedback |
-| 3 | Pilot with 30–50 students from different colleges | 🟡 In progress: Pilot mode (`#pilot`) and test kit ready |
+| 3 | Formal student pilot under the UL Teaching and Learning Center (TLC) mandate: 40 students (30 phone, 10 computer), 5 rehearsals, 80% unaided target per task, 4 weeks | 🟡 Ready to start: pilot mode v2 built and tested; Pilot Test Kit updated; student data requirements to confirm |
 | 4 | Institutional adoption: approval, content owner, support process, UL address | ⏳ |
 | 5 | Lecturer and staff learning path, same simple design | ⏳ |
+
+## Phase 3: pilot mode v2 (built)
+
+- Facilitator letters (A–H) make every participant code unique across facilitators (A-01, B-01 …); duplicates on a device are refused
+- Results save after every task; interrupted sessions resume, and the interrupted task restarts and is logged
+- Final questions required, each with "Prefer not to say"; participation and privacy notice must be agreed before start
+- Student progress, XP, badges and history on the device are frozen during a session and restored unchanged
+- Timing stops at task completion; hints counted once per step; wrong taps and wrong lessons counted as mistakes
+- CSV export: Excel/Google Sheets ready (UTF-8 with BOM, CRLF), formula-injection protection, Copy or Download
+- Rehearsal sessions (codes R…) kept apart and never counted; can be deleted separately
+
+## Open items
+
+- Confirm student data requirements (ethics approval, consent form, storage and retention, Registrar notice)
+- Switch on GitHub Pages (or the approved UL address) so facilitators can open `#pilot` from any device
+- Decide the site's wording about its status: it still says "independent… not endorsed by UL" (change once approved for Phase 4)
+- Real UL screenshots and the live-class tool once confirmed
 
 ## Future improvements (parked)
 

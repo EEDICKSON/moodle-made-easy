@@ -682,6 +682,42 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
 #pilotGoal{flex:1;min-width:0}
 .pb-time{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);border-radius:8px;padding:2px 8px}
 #pilotGiveUp{background:#fff;color:var(--ink);border:0;border-radius:99px;padding:8px 12px;font:inherit;font-weight:900;cursor:pointer;min-height:40px}
+.pnotice{background:#eef2ff;border-radius:14px;padding:12px 14px;margin:14px 0}
+.pnotice p{margin:6px 0;font-size:.92rem}
+.pcode{display:grid;place-items:center;min-width:64px;height:46px;border-radius:8px;background:var(--bg);font-weight:900;font-size:1.05rem;margin-top:4px}
+.pscale.missing legend{color:#be123c}
+.pscale .req{font-weight:600;color:var(--muted);font-size:.8rem}
+.pscale label span{min-height:48px}
+#pilotBody h4{margin:18px 0 6px;font-size:1rem}
+.ptarget .track{position:relative}
+.tline{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink);border-radius:2px}
+#pilotBody .scroll{overflow-x:auto}
+/* readability floor on small phones */
+.filerow{flex-wrap:wrap}
+.petal .plabel{font-size:max(11.5px,calc(var(--size) * .03))}
+.petal .pdone{font-size:max(10.5px,calc(var(--size) * .026))}
+.lc-stages li{font-size:.75rem}
+.week-dots span{font-size:.75rem}
+.filerow{overflow-wrap:anywhere;min-width:0}
+.filerow>*{min-width:0}
+@media (max-width:600px){
+  .wheel{--size:min(420px,80vw)}
+  .petal .plabel{white-space:normal;width:calc(var(--pet) * 1.5);text-align:center;line-height:1.15;padding:2px 6px}
+}
+.hub small{font-size:max(11.5px,calc(var(--size) * .03))}
+.petal .pdone{font-size:max(11px,calc(var(--size) * .026))}
+@media (max-width:600px){
+  .wheel{--size:min(420px,88vw);--r:calc(var(--size) * .4);--pet:calc(var(--size) * .17)}
+  .hub{width:calc(var(--size) * .34);height:calc(var(--size) * .34)}
+  .hub b{font-size:calc(var(--size) * .075)}
+  .petal .plabel{font-size:11px;width:calc(var(--pet) * 1.7);margin-top:3px}
+}
+
+.petal.up .plabel{top:auto;bottom:100%;margin:0 0 5px}
+.petal.up .pdone{top:auto;bottom:-4px}
+.wheel{margin-top:34px}
+.qq,.pscale{min-width:0}
+.qopt>span{min-width:0;overflow-wrap:anywhere}
 
 /* ===== drawn Moodle screens ===== */
 
@@ -2772,7 +2808,7 @@ John Doe</div>
 
   /* ==================== */
 
-  let pilotOnLesson = null, pilotOnSim = null;
+  let pilotOnLesson = null, pilotOnSim = null, pilotLock = false;
   const $  = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2785,7 +2821,7 @@ John Doe</div>
 
   const store = {
     get(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; } },
-    set(v){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(v)); }catch(e){} }
+    set(v){ if (pilotLock) return; try{ localStorage.setItem(STORE_KEY, JSON.stringify(v)); }catch(e){} }
   };
   let state = store.get();
   if (!state || typeof state !== 'object' || Array.isArray(state)) state = {};
@@ -2884,7 +2920,7 @@ John Doe</div>
   const wheel = $('#wheel');
   parts.forEach((p, i) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'petal';
+    b.type = 'button'; b.className = 'petal' + ([0,1,6].includes(i) ? ' up' : '');
     b.style.cssText = p.getAttribute('style') + ';--i:' + i;
     b.innerHTML = iconOf(p.dataset.icon) + '<span class="pdone"></span><span class="plabel">' + (i+1) + '. ' + p.dataset.part.replace('Attending online classes','Online classes').replace('Essential digital skills','Digital skills').replace('Solving common problems','Problems') + '</span>';
     b.setAttribute('aria-label', 'Part ' + (i+1) + ': ' + p.dataset.part);
@@ -3346,7 +3382,7 @@ John Doe</div>
   function openSim(id, pilot){
     lastFocus = document.activeElement;
     const S = SIMS[id], rec = pilot ? {g:true} : simRec(id);
-    cur = {id, S, mode:null, step:0, st:{}, hints:0, mistakes:0, pilot:!!pilot, finished:false};
+    cur = {id, S, mode:null, step:0, st:{}, hints:0, hintSteps:new Set(), mistakes:0, pilot:!!pilot, finished:false};
     ov.style.cssText = '--c:' + S.c + ';--d:' + S.d;
     $('#simTitle').textContent = S.title;
     $('#simIntro').hidden = false; $('#simRun').hidden = true; $('#simDone').hidden = true;
@@ -3361,7 +3397,7 @@ John Doe</div>
   function closeSim(){
     const was = cur;
     ov.hidden = true; document.body.style.overflow = ''; clearInterval(clockT); clearTimeout(demoT); cur = null;
-    if (was && was.pilot && pilotOnSim) { pilotOnSim({finished:was.finished, hints:was.hints, mistakes:was.mistakes}); return; }
+    if (was && was.pilot && pilotOnSim) { pilotOnSim({finished:was.finished, hints:was.hintSteps.size, mistakes:was.mistakes, endAt:was.endAt || Date.now()}); return; }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   let demoT;
@@ -3375,7 +3411,7 @@ John Doe</div>
   }
   function startMode(mode){
     clearTimeout(demoT);
-    cur.mode = mode; cur.step = 0; cur.st = {step:0}; cur.hints = 0; cur.mistakes = 0;
+    cur.mode = mode; cur.step = 0; cur.st = {step:0}; cur.hints = 0; cur.hintSteps = new Set(); cur.mistakes = 0;
     clockStart = Date.now(); clearInterval(clockT);
     clockT = setInterval(() => { const t = $('#simTimer'); if (t) t.textContent = simClock(); }, 1000);
     $('#simIntro').hidden = true; $('#simDone').hidden = true; $('#simRun').hidden = false;
@@ -3433,12 +3469,12 @@ John Doe</div>
   });
   $('#simHint').addEventListener('click', () => {
     if (!cur) return; const step = cur.S.steps[cur.step]; if (!step.want) return;
-    cur.hints++; highlight(step.want);
+    cur.hintSteps.add(cur.step); cur.hints = cur.hintSteps.size; highlight(step.want);
     const m = $('#simMsg'); m.hidden = false; m.className = 'sim-msg hint'; m.innerHTML = '💡 ' + step.say;
   });
   function finish(){
     clearInterval(clockT);
-    if (cur.pilot) { cur.finished = true; setTimeout(() => { $('#simRun').hidden = true; $('#simDone').hidden = false; $('#simDoneTitle').textContent = 'Task finished ✓'; $('#simDoneText').innerHTML = 'Hand the device back to the facilitator.'; $('#simAgainG').hidden = true; $('#simAgainInd').hidden = true; $('#simDoneTitle').focus(); }, 600); return; }
+    if (cur.pilot) { cur.finished = true; cur.endAt = Date.now(); setTimeout(() => { $('#simRun').hidden = true; $('#simDone').hidden = false; $('#simDoneTitle').textContent = 'Task finished ✓'; $('#simDoneText').innerHTML = 'Hand the device back to the facilitator.'; $('#simAgainG').hidden = true; $('#simAgainInd').hidden = true; $('#simDoneTitle').focus(); }, 600); return; }
     $('#simAgainG').hidden = false;
     const rec = simRec(cur.id), S = cur.S, before = levelOf(xpNow()).cur[1];
     let title, text, mastered = false;
@@ -3531,7 +3567,9 @@ John Doe</div>
   }, true);
   window.addEventListener('hashchange', () => openFor(document.getElementById(location.hash.slice(1))));
 
-  /* ================= PILOT MODE (open with #pilot) ================= */
+  /* ================= PILOT MODE v2 (open with #pilot) =================
+     Facilitator tool for the UL Teaching and Learning Center pilot.
+     No server: each device keeps its own results until exported. */
   const PKEY = 'ulMoodlePilot.v1';
   const PTASKS = [
     {id:'find-reset', type:'find', lesson:'forgot-password', text:'Find the lesson that tells you what to do if you forget your password.'},
@@ -3542,109 +3580,199 @@ John Doe</div>
     {id:'live', type:'sim', sim:'live', text:'Join the live class, take part, and leave.'},
     {id:'find-quiz', type:'find', lesson:'quiz-disconnect', text:'Find what to do if your internet cuts off during a quiz.'}
   ];
-  const pstore = { get(){ try { return JSON.parse(localStorage.getItem(PKEY)) || {sessions:[]}; } catch(e){ return {sessions:[]}; } }, set(v){ try { localStorage.setItem(PKEY, JSON.stringify(v)); } catch(e){} } };
-  let pdata = pstore.get(); if (!Array.isArray(pdata.sessions)) pdata.sessions = [];
-  let ps = null, ptask = null, pT0 = 0, pTick;
+  const TARGET = 80; // % of students who must finish each task unaided
+  const FACS = ['A','B','C','D','E','F','G','H'];
+  const NOTICE = 'Taking part is voluntary. You can stop at any time without giving a reason, and it will not affect your grades or your standing at the university. We are testing the website, not you. We record only a code (never your name), your college, your device, how each task went, and your answers to three short questions. The results are used only by the University of Liberia Teaching and Learning Center to improve this guide, and are reported only as group totals.';
+  const pstore = { get(){ try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch(e){ return {}; } }, set(v){ try { localStorage.setItem(PKEY, JSON.stringify(v)); return true; } catch(e){ return false; } } };
+  let pdata = pstore.get();
+  if (!Array.isArray(pdata.sessions)) pdata.sessions = [];
+  pdata.sessions.forEach(s => { if (!s.type) s.type = 'student'; if (s.fac == null) s.fac = ''; if (s.complete == null) s.complete = true; });
+  if (pdata.active && typeof pdata.active !== 'object') pdata.active = null;
+  const psave = () => { if (!pstore.set(pdata)) toast('⚠ Could not save on this device. Export results now.'); };
+  let ptask = null, pTick;
   const pov = $('#pilotOv'), pbody = $('#pilotBody'), pbar = $('#pilotBar');
-  const secs = () => Math.round((Date.now() - pT0) / 1000);
   const fmt = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
-  const STATUS = {done:'✅ On their own', hints:'🟡 With hints', gaveup:'❌ Gave up'};
+  const nowStamp = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+  const STATUS = {done:'✅ On their own', hints:'🟡 With hints', gaveup:'❌ Gave up', not_attempted:'– Not attempted'};
+  const allCodes = () => pdata.sessions.map(s => s.code).concat(pdata.active ? [pdata.active.code] : []);
+  const ps = () => pdata.active;
+
+  // While a pilot session runs, the student's own progress on this device is frozen.
+  function lockStudent(on){
+    pilotLock = on;
+    if (!on){
+      state = store.get(); if (!state || typeof state !== 'object' || Array.isArray(state)) state = {};
+      ['done','days'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
+      ['quiz','sim'].forEach(k => { if (!state[k] || typeof state[k] !== 'object' || Array.isArray(state[k])) state[k] = {}; });
+      steps.forEach(s => { $('.done-btn input', s).checked = state.done.includes(s.id); });
+      update(); $$('.pquiz').forEach(renderQuiz); renderLab();
+    }
+  }
 
   function pOpen(){ pov.hidden = false; document.body.style.overflow = 'hidden'; }
   function pHide(){ pov.hidden = true; document.body.style.overflow = ''; }
-  function pScreen(html){ pbody.innerHTML = html; pOpen(); const h = $('h3', pbody); if (h) { h.tabIndex = -1; h.focus(); } }
+  function pScreen(html){ pbody.innerHTML = html; pOpen(); const h = $('h3', pbody); if (h) { h.tabIndex = -1; h.focus(); } pbody.scrollTop = 0; $('.sim-box', pov).scrollTop = 0; }
+  const opt = (v, cur) => '<option' + (v === cur ? ' selected' : '') + '>' + v + '</option>';
 
+  function pEntry(){
+    if (ps()) return pResumeScreen();
+    pSetup();
+  }
+  function nextNum(fac, type){
+    const pre = type === 'rehearsal' ? 'R' + fac + '-' : fac + '-'; let n = 1;
+    while (allCodes().includes(pre + String(n).padStart(2,'0'))) n++;
+    return n;
+  }
   function pSetup(){
-    ps = null;
-    pScreen('<h3>New pilot session</h3><p class="small muted">For the facilitator. Use a participant code, never a name. Results stay on this device until you copy them.</p>' +
-      '<label class="slab">Participant code<input class="sin" id="pCode" placeholder="e.g. P07" autocomplete="off" value="P' + String(pdata.sessions.length + 1).padStart(2,'0') + '"></label>' +
-      '<label class="slab">College<input class="sin" id="pCollege" placeholder="e.g. Science, Business, Agriculture" autocomplete="off"></label>' +
-      '<label class="slab">Device<select class="sin" id="pDevice"><option>Phone</option><option>Computer</option><option>Tablet</option></select></label>' +
-      '<label class="slab">Computer experience<select class="sin" id="pExp"><option>None</option><option>A little</option><option>Comfortable</option></select></label>' +
-      '<label class="slab">Used Moodle before?<select class="sin" id="pPrior"><option>No</option><option>Yes</option></select></label>' +
+    const fac = pdata.fac || 'A';
+    pScreen('<h3>New pilot session</h3><p class="small muted">For facilitators of the UL Teaching and Learning Center pilot. Never type a student\'s name.</p>' +
+      '<label class="slab">Facilitator letter (one per facilitator, keep it the same every day)<select class="sin" id="pFac">' + FACS.map(f => opt(f, fac)).join('') + '</select></label>' +
+      '<fieldset class="pscale"><legend>Session type</legend><label><input type="radio" name="pType" value="student" checked><span>Student pilot</span></label><label><input type="radio" name="pType" value="rehearsal"><span>Rehearsal (staff practice)</span></label><small><span>Rehearsals are kept apart and never counted in the results.</span></small></fieldset>' +
+      '<label class="slab">Participant code<span class="pwrow"><span class="pcode" id="pCodePre"></span><input class="sin" id="pNum" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Participant number"></span></label><p class="small muted" id="pCodeHelp"></p>' +
+      '<label class="slab">College<input class="sin" id="pCollege" placeholder="e.g. Science, Business, Agriculture" autocomplete="off" maxlength="40"></label>' +
+      '<label class="slab">Device<select class="sin" id="pDevice">' + ['Phone','Computer','Tablet'].map(v => opt(v, 'Phone')).join('') + '</select></label>' +
+      '<label class="slab">Computer experience<select class="sin" id="pExp">' + ['None','A little','Comfortable'].map(v => opt(v, 'None')).join('') + '</select></label>' +
+      '<label class="slab">Used Moodle before?<select class="sin" id="pPrior">' + ['No','Yes'].map(v => opt(v, 'No')).join('') + '</select></label>' +
+      '<div class="pnotice"><b>Read this to the participant</b><p>' + NOTICE + '</p><label class="scheck"><input type="checkbox" id="pConsent"> The participant heard this notice and agreed to take part.</label></div>' +
+      '<div class="err" id="pErr" hidden></div>' +
       '<div class="pact"><button class="btn btn-blue" id="pStart" type="button">Start session</button><button class="btn btn-plain" id="pAll" type="button">All results (' + pdata.sessions.length + ')</button><button class="btn btn-plain" id="pExit" type="button">Exit pilot mode</button></div>');
+    const refresh = () => {
+      const f = $('#pFac').value, t = $('input[name=pType]:checked', pbody).value, pre = (t === 'rehearsal' ? 'R' + f : f) + '-';
+      $('#pCodePre').textContent = pre; $('#pNum').value = String(nextNum(f, t)).padStart(2,'0');
+      $('#pCodeHelp').textContent = 'Codes from this facilitator start with "' + pre + '", so two facilitators can never give out the same code.';
+    };
+    $('#pFac').onchange = refresh; $$('input[name=pType]', pbody).forEach(r => r.onchange = refresh); refresh();
     $('#pStart').onclick = () => {
-      const code = $('#pCode').value.trim().toUpperCase();
-      if (!/^[A-Z0-9-]{1,10}$/.test(code)) { $('#pCode').focus(); toast('Use a short code like P07 (no names)'); return; }
-      ps = {code, college:$('#pCollege').value.trim().slice(0,40), device:$('#pDevice').value, exp:$('#pExp').value, prior:$('#pPrior').value, date:(d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'))(new Date()), tasks:{}};
-      pList();
+      const err = m => { const e = $('#pErr'); e.hidden = false; e.textContent = m; };
+      const f = $('#pFac').value, t = $('input[name=pType]:checked', pbody).value, num = $('#pNum').value.trim();
+      if (!/^\d{1,2}$/.test(num) || +num < 1) return err('Participant number must be 1 to 99.');
+      const code = (t === 'rehearsal' ? 'R' + f : f) + '-' + String(+num).padStart(2,'0');
+      if (allCodes().includes(code)) return err('Code ' + code + ' is already used on this device. Use the next free number.');
+      if (!$('#pConsent').checked) return err('Read the notice. Start only if the participant agrees.');
+      pdata.fac = f;
+      pdata.active = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type:t, fac:f, code, college:$('#pCollege').value.trim().slice(0,40), device:$('#pDevice').value, exp:$('#pExp').value, prior:$('#pPrior').value, consent:'yes', started:nowStamp(), ended:'', interrupted:0, tasks:{}, inProgress:null, complete:false};
+      psave(); lockStudent(true); pList();
     };
     $('#pAll').onclick = pAll; $('#pExit').onclick = pExit;
   }
+  function pResumeScreen(){
+    const s = ps(), n = Object.keys(s.tasks).length, inter = s.inProgress ? PTASKS.find(t => t.id === s.inProgress) : null;
+    pScreen('<h3>Unfinished session: ' + esc(s.code) + '</h3><p>' + (s.type === 'rehearsal' ? 'Rehearsal' : 'Student pilot') + ' · started ' + esc(s.started) + ' · ' + n + ' of ' + PTASKS.length + ' tasks recorded.</p>' +
+      (inter ? '<div class="note"><span>Task ' + (PTASKS.indexOf(inter) + 1) + ' was interrupted. It will start again from the beginning, and the interruption is recorded.</span></div>' : '') +
+      '<div class="pact"><button class="btn btn-blue" id="pResume" type="button">Resume session</button><button class="btn btn-plain" id="pEnd" type="button">End session here</button></div><p class="small muted">"End session here" saves it as incomplete. Tasks not done are marked "not attempted".</p>');
+    $('#pResume').onclick = () => { if (s.inProgress) { s.interrupted++; const r = s.tasks['_r_' + s.inProgress] = (s.tasks['_r_' + s.inProgress] || 0) + 1; s.inProgress = null; psave(); } lockStudent(true); pList(); };
+    $('#pEnd').onclick = () => pEndEarly();
+  }
   function pList(){
-    const next = PTASKS.find(t => !ps.tasks[t.id]);
-    pScreen('<h3>Participant ' + esc(ps.code) + '</h3><p class="small muted">Read each task aloud. Don\'t help or point. If they are stuck for 3 minutes, they may give up.</p><ol class="ptasks">' +
-      PTASKS.map((t, i) => { const r = ps.tasks[t.id]; return '<li class="' + (r ? 'done' : (t === next ? 'next' : '')) + '"><b>Task ' + (i+1) + '</b> ' + esc(t.text) + (r ? '<span class="pres">' + STATUS[r.status] + ' · ' + fmt(r.secs) + (r.hints ? ' · ' + r.hints + ' hint(s)' : '') + (r.mistakes ? ' · ' + r.mistakes + ' mistake(s)' : '') + '</span>' : '') + '</li>'; }).join('') + '</ol>' +
-      '<div class="pact">' + (next ? '<button class="btn btn-blue" id="pGo" type="button">Start task ' + (PTASKS.indexOf(next) + 1) + '</button>' : '<button class="btn btn-blue" id="pSurvey" type="button">Final questions →</button>') + '<button class="btn btn-plain" id="pQuit" type="button">Cancel session</button></div>');
+    const s = ps(), next = PTASKS.find(t => !s.tasks[t.id]);
+    pScreen('<h3>' + (s.type === 'rehearsal' ? 'Rehearsal ' : 'Participant ') + esc(s.code) + '</h3><p class="small muted">Read each task aloud. Do not help or point. If they are stuck for 3 minutes, they may give up. Results save after every task.</p><ol class="ptasks">' +
+      PTASKS.map((t, i) => { const r = s.tasks[t.id], rs = s.tasks['_r_' + t.id]; return '<li class="' + (r ? 'done' : (t === next ? 'next' : '')) + '"><b>Task ' + (i+1) + '</b> ' + esc(t.text) + (r ? '<span class="pres">' + STATUS[r.status] + ' · ' + fmt(r.secs) + (r.hints ? ' · ' + r.hints + ' hint(s)' : '') + (r.mistakes ? ' · ' + r.mistakes + ' mistake(s)' : '') + (rs ? ' · restarted ' + rs + '×' : '') + '</span>' : '') + '</li>'; }).join('') + '</ol>' +
+      '<div class="pact">' + (next ? '<button class="btn btn-blue" id="pGo" type="button">Start task ' + (PTASKS.indexOf(next) + 1) + '</button>' : '<button class="btn btn-blue" id="pSurvey" type="button">Final questions →</button>') + '<button class="btn btn-plain" id="pPause" type="button">Pause</button><button class="btn btn-plain" id="pQuit" type="button">End session early</button></div>');
     if (next) $('#pGo').onclick = () => pStartTask(next); else $('#pSurvey').onclick = pSurvey;
-    $('#pQuit').onclick = pSetup;
+    $('#pPause').onclick = () => { pExit(); toast('Session paused. Open #pilot to resume.'); };
+    let armed = false; $('#pQuit').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Tap again to end early'; return; } pEndEarly(); };
   }
   function pStartTask(t){
-    ptask = {t, wrong:0}; pT0 = Date.now();
+    const s = ps(); s.inProgress = t.id; psave();
+    ptask = {t, wrong:0, t0:Date.now(), ended:false};
     pHide();
     if (t.type === 'find'){
       $('#pilotGoal').textContent = 'Task ' + (PTASKS.indexOf(t) + 1) + ': ' + t.text;
-      pbar.hidden = false; clearInterval(pTick); pTick = setInterval(() => $('#pilotTime').textContent = fmt(secs()), 1000);
-      $('#pilotTime').textContent = '0:00';
-      scrollTo({top:0, behavior:'instant'});
+      pbar.hidden = false; clearInterval(pTick); $('#pilotTime').textContent = '0:00';
+      pTick = setInterval(() => { if (ptask) $('#pilotTime').textContent = fmt(Math.round((Date.now() - ptask.t0) / 1000)); }, 1000);
+      showPart('p1'); $('#guide').scrollIntoView({behavior:'instant'}); scrollTo({top:0, behavior:'instant'});
     } else {
       openSim(t.sim, true);
     }
   }
-  function pRecord(status, extra){
+  function pRecord(status, endAt, extra){
+    if (!ptask || ptask.ended) return; ptask.ended = true;
     clearInterval(pTick); pbar.hidden = true;
-    ps.tasks[ptask.t.id] = Object.assign({status, secs:secs(), hints:0, mistakes:ptask.wrong}, extra || {});
+    const s = ps(); if (!s) return;
+    s.tasks[ptask.t.id] = Object.assign({status, secs:Math.max(0, Math.round((endAt - ptask.t0) / 1000)), hints:0, mistakes:ptask.wrong}, extra || {});
+    s.inProgress = null; psave();
     ptask = null; pList();
   }
-  // hooks used by lessons and simulations
-  pilotOnLesson = id => { if (!ptask || ptask.t.type !== 'find') return; if (id === ptask.t.lesson) { setTimeout(() => pRecord('done'), 1200); } else ptask.wrong++; };
-  pilotOnSim = (result) => { if (!ptask || ptask.t.type !== 'sim') return; pRecord(result.finished ? (result.hints ? 'hints' : 'done') : 'gaveup', {hints:result.hints, mistakes:result.mistakes}); };
-  $('#pilotGiveUp').onclick = () => { if (ptask) pRecord('gaveup'); };
+  pilotOnLesson = id => {
+    if (!ptask || ptask.t.type !== 'find' || ptask.ended) return;
+    if (id === ptask.t.lesson) { const at = Date.now(); setTimeout(() => pRecord('done', at), 1500); }
+    else ptask.wrong++;
+  };
+  pilotOnSim = r => { if (!ptask || ptask.t.type !== 'sim') return; pRecord(r.finished ? (r.hints ? 'hints' : 'done') : 'gaveup', r.endAt || Date.now(), {hints:r.hints, mistakes:r.mistakes}); };
+  $('#pilotGiveUp').onclick = () => { if (ptask) pRecord('gaveup', Date.now()); };
 
   function pSurvey(){
-    const scale = (id, q) => '<fieldset class="pscale"><legend>' + q + '</legend>' + [1,2,3,4,5].map(n => '<label><input type="radio" name="' + id + '" value="' + n + '"><span>' + n + '</span></label>').join('') + '<small><span>1 = not at all</span><span>5 = very</span></small></fieldset>';
-    pScreen('<h3>Final questions</h3><p class="small muted">Ask the participant and tap their answers.</p>' + scale('pEase', 'How easy was the guide to use?') + scale('pConf', 'How confident do you now feel about using Moodle?') +
-      '<fieldset class="pscale"><legend>Would you recommend it to a classmate?</legend><label><input type="radio" name="pRec" value="Yes"><span>Yes</span></label><label><input type="radio" name="pRec" value="No"><span>No</span></label></fieldset>' +
-      '<label class="slab">Their comment (optional, no names)<textarea class="sin" id="pNote" rows="3" maxlength="300"></textarea></label><div class="pact"><button class="btn btn-blue" id="pSave" type="button">Save and see results</button></div>');
+    const scale = (id, q, lo, hi) => '<fieldset class="pscale" data-q="' + id + '"><legend>' + q + ' <span class="req">(required)</span></legend>' + [1,2,3,4,5].map(n => '<label><input type="radio" name="' + id + '" value="' + n + '"><span>' + n + '</span></label>').join('') + '<label><input type="radio" name="' + id + '" value="declined"><span>Prefer not to say</span></label><small><span>1 = ' + lo + '</span><span>5 = ' + hi + '</span></small></fieldset>';
+    pScreen('<h3>Final questions</h3><p class="small muted">Ask the participant and tap their answer. Every question needs an answer or "Prefer not to say".</p>' + scale('pEase', 'How easy was the guide to use?', 'very hard', 'very easy') + scale('pConf', 'How confident do you now feel about using Moodle?', 'not at all', 'very confident') +
+      '<fieldset class="pscale" data-q="pRec"><legend>Would you recommend it to a classmate? <span class="req">(required)</span></legend><label><input type="radio" name="pRec" value="Yes"><span>Yes</span></label><label><input type="radio" name="pRec" value="No"><span>No</span></label><label><input type="radio" name="pRec" value="declined"><span>Prefer not to say</span></label></fieldset>' +
+      '<label class="slab">Their comment (optional, never names)<textarea class="sin" id="pNote" rows="3" maxlength="300"></textarea></label><div class="err" id="pErr" hidden></div><div class="pact"><button class="btn btn-blue" id="pSave" type="button">Save and see results</button></div>');
     $('#pSave').onclick = () => {
       const v = n => { const r = $('input[name="' + n + '"]:checked', pbody); return r ? r.value : ''; };
-      ps.ease = v('pEase'); ps.conf = v('pConf'); ps.rec = v('pRec'); ps.note = $('#pNote').value.trim().replace(/\s+/g, ' ');
-      pdata.sessions.push(ps); pstore.set(pdata); pResults(ps);
+      const missing = ['pEase','pConf','pRec'].filter(n => !v(n));
+      $$('.pscale', pbody).forEach(f => f.classList.toggle('missing', missing.includes(f.dataset.q)));
+      if (missing.length) { const e = $('#pErr'); e.hidden = false; e.textContent = 'Please answer every question, or choose "Prefer not to say".'; $('.pscale.missing input', pbody).focus(); return; }
+      const s = ps(); s.ease = v('pEase'); s.conf = v('pConf'); s.rec = v('pRec'); s.note = $('#pNote').value.trim().replace(/\s+/g, ' ').slice(0, 300);
+      pFinalize(true);
     };
   }
-  const CSV_HEAD = ['code','date','college','device','experience','used_moodle'].concat(...PTASKS.map((t, i) => ['t' + (i+1) + '_' + t.id + '_status','t' + (i+1) + '_secs','t' + (i+1) + '_hints','t' + (i+1) + '_mistakes']), ['independent_tasks','ease_1to5','confidence_1to5','recommend','comment']);
-  const csvCell = v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  function csvRow(s){
-    const indep = PTASKS.filter(t => s.tasks[t.id] && s.tasks[t.id].status === 'done').length;
-    return [s.code, s.date, s.college, s.device, s.exp, s.prior].concat(...PTASKS.map(t => { const r = s.tasks[t.id] || {}; return [r.status || '', r.secs != null ? r.secs : '', r.hints || 0, r.mistakes || 0]; }), [indep + '/' + PTASKS.length, s.ease, s.conf, s.rec, s.note]).map(csvCell).join(',');
+  function pEndEarly(){
+    const s = ps(); if (!s) return pSetup();
+    PTASKS.forEach(t => { if (!s.tasks[t.id]) s.tasks[t.id] = {status:'not_attempted', secs:null, hints:0, mistakes:0}; });
+    if (!s.ease) { s.ease = 'not_asked'; s.conf = 'not_asked'; s.rec = 'not_asked'; s.note = s.note || ''; }
+    pFinalize(false);
   }
-  function copyBox(text){ return '<textarea class="sin pcsv" readonly rows="4">' + esc(text) + '</textarea><button class="btn btn-plain pcopy" type="button">Copy</button>'; }
-  function wireCopy(){ $$('.pcopy', pbody).forEach(b => b.onclick = () => { const ta = b.previousElementSibling; ta.select(); (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(() => toast('Copied'), () => { try { document.execCommand('copy'); toast('Copied'); } catch(e){ toast('Select the text and copy it'); } }); }); }
+  function pFinalize(complete){
+    const s = ps(); s.complete = complete; s.ended = nowStamp(); s.inProgress = null;
+    pdata.sessions.push(s); pdata.active = null; psave(); lockStudent(false); pResults(s);
+  }
+
+  // ---------- results + export ----------
+  const indepOf = s => PTASKS.filter(t => s.tasks[t.id] && s.tasks[t.id].status === 'done').length;
+  const CSV_HEAD = ['session_type','facilitator','code','started','ended','complete','consent','college','device','experience','used_moodle_before','interruptions'].concat(...PTASKS.map((t, i) => ['t' + (i+1) + '_' + t.id + '_status','t' + (i+1) + '_seconds','t' + (i+1) + '_hints','t' + (i+1) + '_mistakes','t' + (i+1) + '_restarts']), ['tasks_unaided','ease_1to5','confidence_1to5','recommend','comment']);
+  // Spreadsheet-safe cell: neutralise formulas (=,+,-,@, tab, CR) and quote when needed.
+  const csvCell = v => { let s = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) || /^\s|\s$/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csvRow = s => [s.type, s.fac, s.code, s.started || s.date || '', s.ended || '', s.complete ? 'yes' : 'no', s.consent || '', s.college, s.device, s.exp, s.prior, s.interrupted || 0]
+    .concat(...PTASKS.map(t => { const r = s.tasks[t.id] || {}; return [r.status || '', r.secs != null ? r.secs : '', r.hints || 0, r.mistakes || 0, s.tasks['_r_' + t.id] || 0]; }), [indepOf(s), s.ease, s.conf, s.rec, s.note]).map(csvCell).join(',');
+  const csvAll = list => [CSV_HEAD.join(',')].concat(list.map(csvRow)).join('\r\n') + '\r\n';
+  const exportTexts = [];
+  function exportBox(text, name){
+    const k = exportTexts.push(text) - 1;
+    return '<textarea data-k="' + k + '" class="sin pcsv" readonly rows="4" aria-label="Results as CSV text">' + esc(text) + '</textarea><div class="pact" style="margin-top:6px"><button class="btn btn-plain pcopy" type="button" data-k="' + k + '">Copy</button><button class="btn btn-plain pdl" type="button" data-k="' + k + '" data-name="' + name + '">Download .csv</button></div>';
+  }
+  function wireExport(){
+    $$('.pcopy', pbody).forEach(b => b.onclick = () => { const ta = b.closest('.pact').previousElementSibling; ta.select(); (navigator.clipboard ? navigator.clipboard.writeText(exportTexts[+b.dataset.k]) : Promise.reject()).then(() => toast('Copied'), () => { try { document.execCommand('copy'); toast('Copied'); } catch(e){ toast('Select the text and copy it'); } }); });
+    $$('.pdl', pbody).forEach(b => b.onclick = () => { try { const url = URL.createObjectURL(new Blob(['\ufeff' + exportTexts[+b.dataset.k]], {type:'text/csv;charset=utf-8'})); const a = document.createElement('a'); a.href = url; a.download = b.dataset.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); } catch(e){ toast('Download blocked here. Use Copy instead.'); } });
+  }
   function pResults(s){
-    const indep = PTASKS.filter(t => s.tasks[t.id] && s.tasks[t.id].status === 'done').length;
-    pScreen('<h3>Results: ' + esc(s.code) + '</h3><div class="pscore"><b>' + indep + '/' + PTASKS.length + '</b><span>tasks done on their own</span></div><table class="tbl"><tr><th>Task</th><th>Result</th><th>Time</th></tr>' +
-      PTASKS.map((t, i) => { const r = s.tasks[t.id] || {}; return '<tr><td>' + (i+1) + '. ' + esc(t.text) + '</td><td>' + (STATUS[r.status] || '–') + (r.hints ? '<br><small>' + r.hints + ' hint(s)</small>' : '') + (r.mistakes ? '<br><small>' + r.mistakes + ' mistake(s)</small>' : '') + '</td><td>' + (r.secs != null ? fmt(r.secs) : '–') + '</td></tr>'; }).join('') + '</table>' +
-      '<p class="small">Ease: <b>' + (s.ease || '–') + '/5</b> · Confidence: <b>' + (s.conf || '–') + '/5</b> · Recommend: <b>' + (s.rec || '–') + '</b></p>' +
-      '<p class="small muted">Spreadsheet row (paste under the header from "All results"):</p>' + copyBox(csvRow(s)) +
+    pScreen('<h3>' + (s.complete ? 'Results: ' : 'Saved (incomplete): ') + esc(s.code) + '</h3>' + (s.type === 'rehearsal' ? '<p class="note"><span>Rehearsal session: kept apart from student results.</span></p>' : '') + '<div class="pscore"><b>' + indepOf(s) + '/' + PTASKS.length + '</b><span>tasks done on their own</span></div><div class="scroll"><table class="tbl"><tr><th>Task</th><th>Result</th><th>Time</th></tr>' +
+      PTASKS.map((t, i) => { const r = s.tasks[t.id] || {}; return '<tr><td>' + (i+1) + '. ' + esc(t.text) + '</td><td>' + (STATUS[r.status] || '–') + (r.hints ? '<br><small>' + r.hints + ' hint(s)</small>' : '') + (r.mistakes ? '<br><small>' + r.mistakes + ' mistake(s)</small>' : '') + '</td><td>' + (r.secs != null ? fmt(r.secs) : '–') + '</td></tr>'; }).join('') + '</table></div>' +
+      '<p class="small">Ease: <b>' + esc(s.ease || '–') + '</b> · Confidence: <b>' + esc(s.conf || '–') + '</b> · Recommend: <b>' + esc(s.rec || '–') + '</b></p>' +
+      '<p class="small muted">Saved on this device. Export all results at the end of the day from "All results".</p>' +
       '<div class="pact"><button class="btn btn-blue" id="pNext" type="button">Next participant</button><button class="btn btn-plain" id="pAll2" type="button">All results</button></div>');
-    wireCopy(); $('#pNext').onclick = pSetup; $('#pAll2').onclick = pAll;
+    $('#pNext').onclick = pSetup; $('#pAll2').onclick = pAll;
   }
   function pAll(){
-    const n = pdata.sessions.length, done = pdata.sessions.map(s => PTASKS.filter(t => s.tasks[t.id] && s.tasks[t.id].status === 'done').length);
-    const avg = n ? (done.reduce((a, b) => a + b, 0) / n).toFixed(1) : '–';
-    const perTask = PTASKS.map(t => n ? Math.round(pdata.sessions.filter(s => s.tasks[t.id] && s.tasks[t.id].status === 'done').length / n * 100) : 0);
-    pScreen('<h3>All pilot results</h3><p class="small muted">' + n + ' session(s) saved on this device. Copy everything into a spreadsheet (Excel or Google Sheets): paste, then choose "Split text to columns" if needed.</p>' +
-      (n ? '<div class="pscore"><b>' + avg + '</b><span>average tasks done on their own (out of ' + PTASKS.length + ')</span></div><div class="bars">' + PTASKS.map((t, i) => '<div class="brow" style="--c:' + (perTask[i] >= 80 ? '#16a34a' : perTask[i] >= 50 ? '#f59e0b' : '#e11d48') + '"><span class="lab">Task ' + (i+1) + '</span><span class="track"><i style="width:' + Math.max(perTask[i], 8) + '%">' + perTask[i] + '%</i></span></div>').join('') + '</div><p class="small muted">Green 80%+ · amber 50–79% · red below 50%: red tasks need the most improvement.</p>' : '') +
-      copyBox([CSV_HEAD.join(',')].concat(pdata.sessions.map(csvRow)).join('\n')) +
-      '<div class="pact"><button class="btn btn-blue" id="pBack" type="button">New session</button><button class="btn btn-plain" id="pClear" type="button">Delete all pilot data</button></div>');
-    wireCopy(); $('#pBack').onclick = pSetup;
-    let armed = false; $('#pClear').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Tap again to delete ' + n + ' session(s)'; return; } pdata = {sessions:[]}; pstore.set(pdata); pAll(); toast('Pilot data deleted'); };
+    const stu = pdata.sessions.filter(s => s.type !== 'rehearsal'), reh = pdata.sessions.filter(s => s.type === 'rehearsal');
+    const done = stu.filter(s => s.complete), n = done.length;
+    const pct = (list, t) => list.length ? Math.round(list.filter(s => s.tasks[t.id] && s.tasks[t.id].status === 'done').length / list.length * 100) : 0;
+    const devs = d => done.filter(s => s.device === d).length;
+    const lowExp = done.filter(s => s.exp === 'None' || s.exp === 'A little').length;
+    pScreen('<h3>All pilot results</h3><p class="small muted">On this device: <b>' + stu.length + '</b> student session(s) (' + n + ' complete) and <b>' + reh.length + '</b> rehearsal(s). Summary below uses complete student sessions only.</p>' +
+      (n ? '<div class="pscore"><b>' + (done.reduce((a, s) => a + indepOf(s), 0) / n).toFixed(1) + '</b><span>average tasks done on their own (out of ' + PTASKS.length + ')<br>Phones ' + devs('Phone') + ' · Computers ' + devs('Computer') + ' · Tablets ' + devs('Tablet') + ' · Limited experience ' + lowExp + '</span></div>' +
+      '<div class="bars ptarget">' + PTASKS.map((t, i) => { const p = pct(done, t); return '<div class="brow" style="--c:' + (p >= TARGET ? '#16a34a' : p >= 50 ? '#d97706' : '#e11d48') + '"><span class="lab">Task ' + (i+1) + '</span><span class="track"><i style="width:' + Math.max(p, 10) + '%">' + p + '%</i><b class="tline" style="left:' + TARGET + '%"></b></span></div>'; }).join('') + '</div><p class="small muted">Line = ' + TARGET + '% target. Green meets it; amber 50–79%; red below 50%.</p>' : '<p>No complete student sessions yet.</p>') +
+      '<h4>Student results (CSV)</h4>' + exportBox(csvAll(stu), 'tlc-pilot-students-' + (pdata.fac || 'X') + '.csv') +
+      (reh.length ? '<h4>Rehearsals (CSV)</h4>' + exportBox(csvAll(reh), 'tlc-pilot-rehearsals-' + (pdata.fac || 'X') + '.csv') : '') +
+      '<div class="pact"><button class="btn btn-blue" id="pBack" type="button">New session</button>' + (reh.length ? '<button class="btn btn-plain" id="pClearR" type="button">Delete rehearsals</button>' : '') + '<button class="btn btn-plain" id="pClear" type="button">Delete all pilot data</button></div>');
+    wireExport(); $('#pBack').onclick = pEntry;
+    const two = (id, msg, fn) => { const b = $(id); if (!b) return; let armed = false; b.onclick = () => { if (!armed) { armed = true; b.textContent = msg; return; } fn(); }; };
+    two('#pClearR', 'Tap again to delete ' + reh.length + ' rehearsal(s)', () => { pdata.sessions = stu; psave(); pAll(); toast('Rehearsals deleted'); });
+    two('#pClear', 'Tap again: export first! Delete ' + pdata.sessions.length + ' session(s)', () => { pdata.sessions = []; psave(); pAll(); toast('Pilot data deleted'); });
   }
-  function pExit(){ pHide(); pbar.hidden = true; clearInterval(pTick); ptask = null; ps = null; if (location.hash === '#pilot') history.replaceState(null, '', location.pathname + location.search); }
-  $('#pilotClose').onclick = () => { if (ps && !confirmClose()) return; pExit(); };
-  function confirmClose(){ const b = $('#pilotClose'); if (b.dataset.armed) { delete b.dataset.armed; return true; } b.dataset.armed = '1'; toast('Tap ✕ again to end this session'); setTimeout(() => delete b.dataset.armed, 3000); return false; }
-  function pilotCheckHash(){ if (location.hash === '#pilot') pSetup(); }
+  function pExit(){ pHide(); pbar.hidden = true; clearInterval(pTick); if (ptask && ps()) { /* task left open: it restarts on resume */ } ptask = null; if (!ps()) lockStudent(false); if (location.hash === '#pilot') history.replaceState(null, '', location.pathname + location.search); }
+  $('#pilotClose').onclick = () => pExit();
+  function pilotCheckHash(){ if (location.hash === '#pilot') pEntry(); }
   window.addEventListener('hashchange', pilotCheckHash);
+  if (pdata.active) pilotLock = true; // a paused session keeps the student's progress frozen until it ends
 
   // initial state
   const hashId = location.hash.slice(1);
