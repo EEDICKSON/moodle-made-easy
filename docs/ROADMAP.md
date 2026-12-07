@@ -19,11 +19,17 @@
 - CSV export: Excel/Google Sheets ready (UTF-8 with BOM, CRLF), formula-injection protection, Copy or Download
 - Rehearsal sessions (codes R…) kept apart and never counted; can be deleted separately
 
+## TLC wording and placeholders (done)
+
+- Site reworded in the TLC's institutional voice: TLC resource prepared under the University's instruction, "UL e-Learning", OIT named in full, TLC and OIT contact cards
+- Unconfirmed UL facts are now yellow [placeholders] filled from one settings block (`window.UL_INFO`); the pilot notice reads the TLC pilot contact from the same block
+- Pilot Test Kit: document-control table (mandate, lead, dates, venue), named roles, storage and report-submission placeholders
+
 ## Open items
 
 - Confirm student data requirements (ethics approval, consent form, storage and retention, Registrar notice)
 - Switch on GitHub Pages (or the approved UL address) so facilitators can open `#pilot` from any device
-- Decide the site's wording about its status: it still says "independent… not endorsed by UL" (change once approved for Phase 4)
+- Complete the UL details in `window.UL_INFO` at the top of `index.html` (see [PLACEHOLDERS.md](PLACEHOLDERS.md)); 14 values, shown on the site as yellow [placeholders] until filled
 - Real UL screenshots and the live-class tool once confirmed
 
 ## Future improvements (parked)

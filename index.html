@@ -3,9 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free, visual, step-by-step lessons on using Moodle for University of Liberia students. Phone-friendly and low-data.">
+<meta name="description" content="Student orientation to UL e-Learning (Moodle) from the Teaching and Learning Center, University of Liberia. Free, self-paced, phone-friendly and low-data.">
 <meta name="theme-color" content="#1e1b4b">
-<title>Moodle Made Easy – A Step-by-Step Guide for University of Liberia Students</title>
+<title>Moodle Made Easy – Student Orientation to UL e-Learning | Teaching and Learning Center, University of Liberia</title>
+<script>
+/* =====================================================================
+   UL DETAILS FOR THE TLC TO COMPLETE
+   Type each value between the quotes, then save the file.
+   A value left empty keeps its yellow [placeholder] on the page.
+   ===================================================================== */
+window.UL_INFO = {
+  approvedBy:      "",  // Office that approved this resource, e.g. Office of the Vice President for Academic Affairs
+  approvalRef:     "",  // Approval memo reference and date
+  tlcLocation:     "",  // TLC office: building, room and campus
+  tlcHours:        "",  // TLC office hours, e.g. Monday to Friday, 9:00 a.m. to 4:00 p.m.
+  tlcEmail:        "",  // TLC email address
+  tlcPhone:        "",  // TLC phone or WhatsApp number
+  oitLocation:     "",  // OIT help desk: building and campus
+  oitContact:      "",  // OIT email or phone
+  activationSteps: "",  // Official steps for activating a student email account (from OIT)
+  studentSignIn:   "",  // How students sign in, e.g. "Students also sign in with the UL Email button."
+  resetProcess:    "",  // Official student password-reset process (from OIT)
+  liveTool:        "",  // Live-class tool approved at UL
+  pilotContact:    "",  // Pilot contact read to participants: name and phone or email
+  lastReviewed:    ""   // Date the TLC last reviewed this guide
+};
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -719,6 +742,12 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
 .qq,.pscale{min-width:0}
 .qopt>span{min-width:0;overflow-wrap:anywhere}
 
+/* ===== TLC placeholders and brand line ===== */
+.ph{background:#fff3c4;color:#6b4a00;border:1px dashed #d99a00;border-radius:5px;padding:0 4px;font-weight:700;font-style:normal;overflow-wrap:anywhere}
+footer .ph{background:#fff3c4;color:#6b4a00}
+.brand .t small{display:block;font-size:.66rem;font-weight:700;opacity:.75;letter-spacing:.02em;line-height:1.1}
+@media (max-width:360px){.brand .t small{font-size:.6rem}}
+
 /* ===== drawn Moodle screens ===== */
 
   figure{margin:0}
@@ -861,7 +890,7 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
 
 <header class="topbar">
  <div class="wrap">
-  <a class="brand" href="#top"><span class="logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><span class="t">Moodle Made Easy</span></a>
+  <a class="brand" href="#top"><span class="logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><span class="t">Moodle Made Easy<small>UL Teaching &amp; Learning Center</small></span></a>
   <nav class="toplinks" aria-label="Page sections">
    <a href="#essentials">Essentials</a><a href="#topics">Lessons</a><a href="#lab">Practice Lab</a><a href="#progress">Progress</a><a href="#learnwell">Study smart</a><a href="#help">Help</a>
   </nav>
@@ -877,9 +906,9 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
 <section class="hero" aria-labelledby="heroTitle">
  <div class="wrap">
   <div>
-   <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg> Free for University of Liberia students</span>
+   <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg> Teaching and Learning Center · University of Liberia</span>
    <h1 id="heroTitle">Learn Moodle in <em>small, easy steps</em></h1>
-   <p class="sub">Short lessons with pictures. See exactly where to tap, from your first login to exam day.</p>
+   <p class="sub">Your free, self-paced orientation to UL e-Learning. Short lessons with pictures show exactly where to tap, from your first login to exam day.</p>
    <ul class="hero-facts">
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span id="factLessons">50 lessons</span></li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Works on phones</li>
@@ -949,12 +978,12 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
   </div>
 
   <div class="legend">
-   <div><span class="srcb ul">✔ Seen on UL site</span><br>Checked on the real UL site: the address and the UL Email button (seen for staff).</div>
+   <div><span class="srcb ul">✔ Checked by the TLC</span><br>Verified by the TLC on UL e-Learning: the address and the UL Email button (staff accounts).</div>
    <div><span class="srcb general">📘 General Moodle</span><br>How standard Moodle works. Colors and layout may differ.</div>
-   <div><span class="srcb varies">⚙ Depends on UL setup</span><br>Depends on UL or your lecturer. Follow official UL instructions first.</div>
+   <div><span class="srcb varies">⚙ Depends on UL setup</span><br>Set by the University or your lecturer. Official UL instructions come first.</div>
    <div><span class="srcb skill">🛠 Digital skill</span><br>Phone and computer skills. Menus can change with updates.</div>
   </div>
-  <p class="notice"><b>About the pictures:</b> they are simple example drawings, not real UL screenshots. Names and marks are made up. Orange rings show where to tap. This guide is still being improved, and some UL student steps are not confirmed yet.</p>
+  <p class="notice"><b>About the pictures:</b> they are simple example drawings, not real UL screenshots. Names and marks are made up. Orange rings show where to tap. Student procedures marked ⚙ are being confirmed with OIT.</p>
  </div>
 </section>
 
@@ -1028,7 +1057,7 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
 <article class="step" id="open-site" data-src="ul" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="num">1</span></div>
-<div><h3>Open the UL Moodle website</h3><p class="why">Find the real UL eLearning site and save it so you can always get back safely.</p><span class="srcb ul">✔ Seen on UL site</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Open the UL Moodle website</h3><p class="why">Find the real UL eLearning site and save it so you can always get back safely.</p><span class="srcb ul">✔ Checked by the TLC</span> <span class="ess">⭐ Essential</span></div></div>
 <ol>
 <li>Open a web browser such as <b>Chrome</b> (Android) or <b>Safari</b> (iPhone).</li>
 <li>Tap the address bar at the top and type <span class="kbd">elearning.ul.edu.lr</span>.</li>
@@ -1059,12 +1088,12 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="num">2</span></div>
 <div><h3>Activate your university email</h3><p class="why">If UL gives you a student email for Moodle, set it up first, using UL's instructions.</p><span class="srcb varies">⚙ Depends on UL setup</span></div></div>
 <ol>
-<li>Ask your college or the university's IT office (OIT) how to get your student account. They may give you a first (temporary) password. Steps can be different for different students.</li>
+<li>Get your student account details from the Office of Information Technology (OIT): <span class="ph" data-ul="oitLocation">[OIT help desk location]</span>. You may receive a first (temporary) password.</li>
 <li>If UL tells you your student email is a Microsoft account, open <b>outlook.office.com</b> or use the link UL gives you.</li>
 <li>If asked, <b>create your own new password</b> and add <b>security information</b> (your phone number or an app). See the next two lessons.</li>
 <li>Write your email address in your notebook. Learn your password by heart, or keep it in a password app you trust. Never share it.</li>
 </ol>
-<div class="warn"><span><b>Never</b> pay anyone, or give your password to anyone, to "activate" your account for you.</span></div><details class="more"><summary>More tips (1)</summary><div><div class="note"><span><b>Not confirmed:</b> We don't know UL's exact activation steps for students. Always follow official UL instructions first.</span></div></div></details>
+<div class="warn"><span><b>Never</b> pay anyone, or give your password to anyone, to "activate" your account for you.</span></div><details class="more"><summary>More tips (1)</summary><div><div class="note"><span><b>Official UL steps:</b> <span class="ph" data-ul="activationSteps">[Official steps for activating a UL student email account, as issued by OIT]</span> If these differ from the steps above, follow the official steps.</span></div></div></details>
 
 <div class="lfoot"><label class="done-btn"><input type="checkbox"><span class="box">✓</span><span class="dl">Mark as done</span><span class="xp">+10 XP</span></label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#open-site">← Previous lesson</a><a href="#login-ul-email">Next lesson →</a></nav></div>
 </div>
@@ -1085,14 +1114,14 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
 <article class="step" id="login-ul-email" data-src="ul" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span class="num">3</span></div>
-<div><h3>Log in with the "UL Email" button</h3><p class="why">The UL login page has a <b>UL Email</b> button that opens a Microsoft sign-in page. (We have seen staff use it. Ask UL if students use it too.)</p><span class="srcb ul">✔ Seen on UL site</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Log in with the "UL Email" button</h3><p class="why">The UL login page has a <b>UL Email</b> button that opens a Microsoft sign-in page. (Verified for staff accounts. Students: <span class="ph" data-ul="studentSignIn">[confirm with OIT whether students sign in with the UL Email button]</span>)</p><span class="srcb ul">✔ Checked by the TLC</span> <span class="ess">⭐ Essential</span></div></div>
 <ol>
 <li>On UL eLearning, tap <span class="kbd">Log in</span> (top-right).</li>
 <li>Tap <span class="kbd">UL Email</span>, if UL has told you to sign in this way.</li>
 <li>You'll be sent to a <b>Microsoft sign-in page</b>. That's normal (next lesson).</li>
 <li>After you sign in, you come back to Moodle. Check that <b>your own name</b> shows at the top. If not, ask OIT for help.</li>
 </ol>
-<div class="tip"><span><b>Don't type your password into this guide.</b> It is only for learning. Sign in on the real UL site.</span></div><details class="more"><summary>More tips (1)</summary><div><div class="note"><span><b>Good to know:</b> The UL Email button was seen on the UL login page. If yours looks different, follow the on-screen instructions.</span></div></div></details>
+<div class="tip"><span><b>Don't type your password into this guide.</b> It is only for learning. Sign in on the real UL site.</span></div><details class="more"><summary>More tips (1)</summary><div><div class="note"><span><b>Good to know:</b> The TLC has verified the UL Email button on the UL e-Learning login page. If yours looks different, follow the on-screen instructions.</span></div></div></details>
 <details class="selfcheck"><summary>Quick check</summary><p><b>Where should you enter your university password?</b></p><details><summary>Reveal answer</summary><p>Only on the real sign-in page that you open from the UL eLearning site. Never in this guide, and never from a link a stranger sends you.</p></details></details>
 <div class="lfoot"><label class="done-btn"><input type="checkbox"><span class="box">✓</span><span class="dl">Mark as done</span><span class="xp">+10 XP</span></label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#activate-email">← Previous lesson</a><a href="#microsoft-signin">Next lesson →</a></nav></div>
 </div>
@@ -1149,10 +1178,10 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
 <ol>
 <li>On the Microsoft "Enter password" page, tap <span class="kbd">Forgot my password</span>.</li>
 <li>If self-service reset is turned on for your account, Microsoft will check it's you (a code to your phone or backup email) and let you choose a new password.</li>
-<li>If you see a message saying you can't reset it yourself, or you never added security information, <b>contact OIT</b> in person or through your college. Bring your student ID.</li>
+<li>If you see a message saying you can't reset it yourself, or you never added security information, <b>contact OIT</b> (<span class="ph" data-ul="oitContact">[OIT email or phone]</span>). Bring your student ID.</li>
 <li>Sign in again with the new password.</li>
 </ol>
-<div class="warn"><span><b>Moodle's "Lost password?" link</b> usually won't reset a UL Email (Microsoft) password.</span></div><details class="more"><summary>More tips (1)</summary><div><div class="tip"><span><b>Avoid lock-outs:</b> After a few wrong tries your account may be blocked for a while. Wait, then type slowly with Caps Lock off.</span></div></div></details>
+<div class="warn"><span><b>Moodle's "Lost password?" link</b> usually won't reset a UL Email (Microsoft) password.</span></div><details class="more"><summary>More tips (2)</summary><div><div class="tip"><span><b>Avoid lock-outs:</b> After a few wrong tries your account may be blocked for a while. Wait, then type slowly with Caps Lock off.</span></div><div class="note"><span><b>Official UL process:</b> <span class="ph" data-ul="resetProcess">[Official student password-reset process, as issued by OIT]</span></span></div></div></details>
 
 <div class="lfoot"><label class="done-btn"><input type="checkbox"><span class="box">✓</span><span class="dl">Mark as done</span><span class="xp">+10 XP</span></label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#microsoft-signin">← Previous lesson</a><a href="#change-password">Next lesson →</a></nav></div>
 </div>
@@ -1931,7 +1960,7 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
 <li>Open it and type <span class="kbd">elearning.ul.edu.lr</span> as "Your site", then tap <span class="kbd">Connect to your site</span>.</li>
 <li>Choose <b>UL Email</b> and sign in as usual. The app may open a browser window for the Microsoft sign-in.</li>
 </ol>
-<details class="more"><summary>More tips (2)</summary><div><div class="note"><span><b>Depends on UL:</b> the university must allow the app. If it says the site isn't available for the app, use Chrome or Safari instead. It works the same.</span></div><div class="note"><span><b>Not fully checked:</b> we have seen staff use the app on Android. We have not yet checked student sign-in, iPhones, or offline use at UL.</span></div></div></details>
+<details class="more"><summary>More tips (2)</summary><div><div class="note"><span><b>Depends on UL:</b> the university must allow the app. If it says the site isn't available for the app, use Chrome or Safari instead. It works the same.</span></div><div class="note"><span><b>Being confirmed:</b> the TLC has verified the app for staff on Android. Student sign-in, iPhones and offline use at UL are being confirmed with OIT.</span></div></div></details>
 
 <div class="lfoot"><label class="done-btn"><input type="checkbox"><span class="box">✓</span><span class="dl">Mark as done</span><span class="xp">+10 XP</span></label><nav aria-label="Lesson navigation" class="lesson-nav"><a href="#private-files">← Previous lesson</a><a href="#offline-study">Next lesson →</a></nav></div>
 </div>
@@ -2007,7 +2036,7 @@ section.fold.dark.open .fold-t small{color:#c7d2fe}
 <div class="next-part"><button class="btn btn-plain" data-next="p3" type="button">← Doing your work</button><button class="btn btn-blue" data-next="p5" type="button">Next: Online classes →</button></div>
 </div>
 <div class="part" id="p5" role="tabpanel" data-part="Attending online classes" data-desc="Find, join and take part in live lectures, and watch recordings." data-icon="video" style="--c:#7b4fb8;--d:#5a3591">
-<div class="part-banner"><div class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div><div><small>Part 5 of 7</small><h3>Attending online classes</h3><p><b>Depends on your lecturer:</b> UL lecturers may run live classes through a tool inside Moodle (a "virtual classroom" activity) or by sharing a link to an outside meeting app (such as Zoom, Microsoft Teams or Google Meet). Some courses have no live classes. The buttons below are typical. Look for the same ideas in whichever tool your lecturer uses.</p></div></div>
+<div class="part-banner"><div class="bi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div><div><small>Part 5 of 7</small><h3>Attending online classes</h3><p><b>At UL:</b> live classes are held through <span class="ph" data-ul="liveTool">[Live-class tool approved at UL, e.g. a Moodle virtual classroom, Zoom, Microsoft Teams or Google Meet]</span>. Some courses have no live classes. The buttons below are typical. Look for the same ideas in whichever tool your lecturer uses.</p></div></div>
 <div class="lessons">
 <article class="step" id="find-live" data-src="varies" tabindex="-1">
 <div class="ltext">
@@ -2619,7 +2648,7 @@ John Doe</div>
   <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg> Questions</span>
   <h2>Quick answers</h2>
   <p class="lead">Short answers, with links to the full lessons.</p>
-  <div class="faq-cols"><div class="faq-group" style="--c:#f7931e;--d:#a64b00"><h3><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span>Signing in</h3><details><summary>I don't have a UL student email yet</summary><p>Ask your college, department or the Office of Information Technology (OIT) how to get your student email. We don't know UL's exact steps yet. See <a href="#activate-email">Activate your university email</a>.</p></details><details><summary>Should I use the username/password boxes or the UL Email button?</summary><p>The UL login page has a <b>UL Email</b> button, and staff use it. Ask UL which one students should use. See <a href="#login-ul-email">Log in with UL Email</a>.</p></details><details><summary>Why does a Microsoft page appear when I log in to Moodle?</summary><p>The UL Email button sends you to Microsoft to check your password. Make sure the address bar shows exactly <b>login.microsoftonline.com</b>. See <a href="#microsoft-signin">Understand Microsoft sign-in</a>.</p></details><details><summary>"Your account or password is incorrect"</summary><p>Type your <b>full</b> UL email address, check Caps Lock, and retype the password slowly. After several failed attempts you may be locked out for a while. See <a href="#forgot-password">Forgot your password?</a></p></details><details><summary>It keeps asking me to approve sign-in or enter a code</summary><p>That's extra security. Use the phone or app you set up. If you changed phones or numbers, OIT may need to reset your security info. Never approve a request you didn't start.</p></details></div><div class="faq-group" style="--c:#e0314b;--d:#a8182e"><h3><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg></span>Courses and work</h3><details><summary>My course isn't showing</summary><p>Set the filter on My courses to <b>All</b> and check your registration. If it is still missing, tell your lecturer or department. See <a href="#missing-course">Missing courses</a>.</p></details><details><summary>How do I know my assignment was really submitted?</summary><p>The status must say <b>Submitted for grading</b>. Take a screenshot. See <a href="#submission-status">Check your submission status</a>.</p></details><details><summary>I uploaded the wrong file</summary><p>Use <b>Edit submission</b> before the deadline, or ask your lecturer to revert it to draft. See <a href="#edit-resubmit">Edit or resubmit</a>.</p></details><details><summary>My file won't upload</summary><p>Usually it's too big or the wrong type. See <a href="#upload-errors">Fix upload errors</a> and <a href="#compress">Make large files smaller</a>.</p></details><details><summary>My internet went off during a quiz</summary><p>Reconnect quickly and continue your attempt. The timer keeps running. See <a href="#quiz-disconnect">Internet cut off during a quiz</a>.</p></details><details><summary>Why can't I see my quiz answers?</summary><p>Lecturers decide when results and correct answers are shown, often after the quiz closes. See <a href="#quiz-review">Review quiz results</a>.</p></details><details><summary>Can I do everything on my phone?</summary><p>Most things work on a phone. Some tests, files or live classes may need a computer or a special app, so check what your lecturer asks for. See <a href="#phone-docs">Phone assignments</a>.</p></details></div><div class="faq-group" style="--c:#1f8fd1;--d:#0e5f96"><h3><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span>About this guide</h3><details><summary>Is this the official University of Liberia guide?</summary><p>No. It's an <b>independent educational resource</b>. Always follow official UL announcements and your lecturers' instructions if anything differs.</p></details><details><summary>The pictures look different from my screen</summary><p>That's normal. Pictures are simplified example drawings, not real UL screenshots. Look for the same <b>words</b> (e.g. "Add submission", "Attempt quiz").</p></details><details><summary>Where is my progress saved? Is it private?</summary><p>Your checkmarks are saved only in your own browser on this device (using "local storage"). This guide does not send your progress anywhere, and you don't need an account. Clearing browser data, private browsing, or using another device starts fresh.</p></details><details><summary>Why are some lessons marked "Depends on UL setup"?</summary><p>Some things, like account activation, password reset, live classes and the app, depend on choices the university makes. We are still waiting for UL to confirm these steps. We show the typical steps and tell you to check official instructions.</p></details></div></div>
+  <div class="faq-cols"><div class="faq-group" style="--c:#f7931e;--d:#a64b00"><h3><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span>Signing in</h3><details><summary>I don't have a UL student email yet</summary><p>Ask your college, department or the Office of Information Technology (OIT) how to get your student email. OIT: <span class="ph" data-ul="oitLocation">[OIT help desk location]</span>. See <a href="#activate-email">Activate your university email</a>.</p></details><details><summary>Should I use the username/password boxes or the UL Email button?</summary><p>The UL login page has a <b>UL Email</b> button, verified for staff accounts. Students: <span class="ph" data-ul="studentSignIn">[confirm with OIT whether students sign in with the UL Email button]</span>. See <a href="#login-ul-email">Log in with UL Email</a>.</p></details><details><summary>Why does a Microsoft page appear when I log in to Moodle?</summary><p>The UL Email button sends you to Microsoft to check your password. Make sure the address bar shows exactly <b>login.microsoftonline.com</b>. See <a href="#microsoft-signin">Understand Microsoft sign-in</a>.</p></details><details><summary>"Your account or password is incorrect"</summary><p>Type your <b>full</b> UL email address, check Caps Lock, and retype the password slowly. After several failed attempts you may be locked out for a while. See <a href="#forgot-password">Forgot your password?</a></p></details><details><summary>It keeps asking me to approve sign-in or enter a code</summary><p>That's extra security. Use the phone or app you set up. If you changed phones or numbers, OIT may need to reset your security info. Never approve a request you didn't start.</p></details></div><div class="faq-group" style="--c:#e0314b;--d:#a8182e"><h3><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg></span>Courses and work</h3><details><summary>My course isn't showing</summary><p>Set the filter on My courses to <b>All</b> and check your registration. If it is still missing, tell your lecturer or department. See <a href="#missing-course">Missing courses</a>.</p></details><details><summary>How do I know my assignment was really submitted?</summary><p>The status must say <b>Submitted for grading</b>. Take a screenshot. See <a href="#submission-status">Check your submission status</a>.</p></details><details><summary>I uploaded the wrong file</summary><p>Use <b>Edit submission</b> before the deadline, or ask your lecturer to revert it to draft. See <a href="#edit-resubmit">Edit or resubmit</a>.</p></details><details><summary>My file won't upload</summary><p>Usually it's too big or the wrong type. See <a href="#upload-errors">Fix upload errors</a> and <a href="#compress">Make large files smaller</a>.</p></details><details><summary>My internet went off during a quiz</summary><p>Reconnect quickly and continue your attempt. The timer keeps running. See <a href="#quiz-disconnect">Internet cut off during a quiz</a>.</p></details><details><summary>Why can't I see my quiz answers?</summary><p>Lecturers decide when results and correct answers are shown, often after the quiz closes. See <a href="#quiz-review">Review quiz results</a>.</p></details><details><summary>Can I do everything on my phone?</summary><p>Most things work on a phone. Some tests, files or live classes may need a computer or a special app, so check what your lecturer asks for. See <a href="#phone-docs">Phone assignments</a>.</p></details></div><div class="faq-group" style="--c:#1f8fd1;--d:#0e5f96"><h3><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span>About this guide</h3><details><summary>Is this the official University of Liberia guide?</summary><p>No. It's an <b>independent educational resource</b>. Always follow official UL announcements and your lecturers' instructions if anything differs.</p></details><details><summary>The pictures look different from my screen</summary><p>That's normal. Pictures are simplified example drawings, not real UL screenshots. Look for the same <b>words</b> (e.g. "Add submission", "Attempt quiz").</p></details><details><summary>Where is my progress saved? Is it private?</summary><p>Your checkmarks are saved only in your own browser on this device (using "local storage"). This guide does not send your progress anywhere, and you don't need an account. Clearing browser data, private browsing, or using another device starts fresh.</p></details><details><summary>Why are some lessons marked "Depends on UL setup"?</summary><p>Some things, like account activation, password reset, live classes and the app, depend on choices the university makes. We are still waiting for UL to confirm these steps. We show the typical steps and tell you to check official instructions.</p></details></div></div>
  </div>
 </section>
 
@@ -2681,12 +2710,12 @@ John Doe</div>
  <div class="wrap">
   <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg> Get help</span>
   <h2>Who to ask</h2>
-  <p class="lead">Ask early, before a deadline. We don't list phone numbers or emails because they change, so get current contacts from your college, notice boards or official UL announcements.</p>
+  <p class="lead">Ask early, before a deadline. Bring your student ID and your course code.</p>
   <div class="help">
    <div style="--c:#f7931e"><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .5 3.4 2 4 5"/></svg></span><h3>Your lecturer</h3><p>Course work, deadlines, quiz problems, missing items. <a href="#messages">How to message</a></p></div>
    <div style="--c:#e0314b"><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg></span><h3>College or department</h3><p>Registration and missing courses.</p></div>
-   <div style="--c:#7b4fb8"><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h3>OIT (IT office)</h3><p>UL email, sign-in, passwords, errors. Bring your ID. <a href="#report-problem">Report checklist</a></p></div>
-   <div style="--c:#1f8fd1"><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><h3>Teaching &amp; Learning Center</h3><p>Ask about Moodle training for students.</p></div>
+   <div style="--c:#7b4fb8"><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h3>Office of Information Technology (OIT)</h3><p>UL email, sign-in, passwords and system errors.<br><span class="ph" data-ul="oitLocation">[OIT help desk location]</span><br><span class="ph" data-ul="oitContact">[OIT email or phone]</span> <a href="#report-problem">Report checklist</a></p></div>
+   <div style="--c:#1f8fd1"><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><h3>Teaching and Learning Center (TLC)</h3><p>Moodle orientation and e-learning support for students.<br><span class="ph" data-ul="tlcLocation">[TLC office location]</span><br><span class="ph" data-ul="tlcHours">[TLC office hours]</span><br><span class="ph" data-ul="tlcEmail">[TLC email]</span> · <span class="ph" data-ul="tlcPhone">[TLC phone or WhatsApp]</span></p></div>
    <div style="--c:#19a38f"><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Classmates</h3><p>Great for "where is this button?" Never share passwords.</p></div>
   </div>
  </div>
@@ -2695,10 +2724,11 @@ John Doe</div>
 
 <footer>
  <div class="wrap">
-  <p><strong>Moodle Made Easy is an independent learning resource. It is not an official University of Liberia website and is not endorsed by the University of Liberia, Moodle or Microsoft.</strong></p>
+  <p><strong>Moodle Made Easy is a student digital-literacy resource of the Teaching and Learning Center (TLC), University of Liberia, prepared under the instruction of the University to support teaching and learning on UL e-Learning.</strong> Approved by <span class="ph" data-ul="approvedBy">[approving office]</span>, <span class="ph" data-ul="approvalRef">[approval reference and date]</span>. Pilot edition.</p>
+  <p>Moodle is a trademark of Moodle Pty Ltd, and Microsoft is a trademark of Microsoft Corporation. Neither company is involved in this resource.</p>
   <p>All screen pictures are simple example drawings, not real screenshots. Names, emails and marks are made up. Features vary by university and course settings. Always follow official UL announcements and your lecturers' instructions.</p>
   <p>This page never asks for or collects your login details. Your progress stays in your own browser. If this guide is put on a website, that website's host may keep normal visitor logs.</p>
-  <p>Last updated: December 6, 2026. Some student sign-in steps are still waiting for confirmation from UL.</p>
+  <p>Last reviewed by the TLC: <span class="ph" data-ul="lastReviewed">[date]</span>. Student procedures marked ⚙ are being confirmed with OIT. Questions or corrections: <span class="ph" data-ul="tlcEmail">[TLC email]</span>.</p>
  </div>
 </footer>
 
@@ -3582,7 +3612,13 @@ John Doe</div>
   ];
   const TARGET = 80; // % of students who must finish each task unaided
   const FACS = ['A','B','C','D','E','F','G','H'];
-  const NOTICE = 'Taking part is voluntary. You can stop at any time without giving a reason, and it will not affect your grades or your standing at the university. We are testing the website, not you. We record only a code (never your name), your college, your device, how each task went, and your answers to three short questions. The results are used only by the University of Liberia Teaching and Learning Center to improve this guide, and are reported only as group totals.';
+  /* UL details typed by the TLC in window.UL_INFO (top of the page) replace the yellow placeholders. */
+  function ulText(k, fallback){ const v = (window.UL_INFO || {})[k]; return (typeof v === 'string' && v.trim()) ? v.trim() : fallback; }
+  document.querySelectorAll('[data-ul]').forEach(el => {
+    const v = ulText(el.dataset.ul, '');
+    if (v) { el.textContent = v; el.classList.remove('ph'); }
+  });
+  const NOTICE = 'Taking part is voluntary. You can stop at any time without giving a reason, and it will not affect your grades or your standing at the university. We are testing the website, not you. We record only a code (never your name), your college, your device, how each task went, and your answers to three short questions. The results are used only by the Teaching and Learning Center (TLC), University of Liberia, to improve this guide, and are reported only as group totals. Questions about the pilot: ' + ulText('pilotContact', '[TLC pilot contact: name and phone or email]') + '.';
   const pstore = { get(){ try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch(e){ return {}; } }, set(v){ try { localStorage.setItem(PKEY, JSON.stringify(v)); return true; } catch(e){ return false; } } };
   let pdata = pstore.get();
   if (!Array.isArray(pdata.sessions)) pdata.sessions = [];
