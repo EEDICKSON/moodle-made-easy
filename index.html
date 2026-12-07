@@ -594,6 +594,13 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
 .sim-idcard b{display:block}
 .sim-idcard code{font-weight:800;background:var(--bg);padding:0 6px;border-radius:6px;overflow-wrap:anywhere}
 
+.sim-card.d{border-color:#c7d2fe;background:#eef2ff}
+.sim-mode.d{background:#e0e7ff;color:#3730a3}
+#simStop{margin-bottom:8px}
+.pbadges-card{grid-column:1/-1}
+.pbadges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:600px){.pbadges{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}}
+
 /* ===== drawn Moodle screens ===== */
 
   figure{margin:0}
@@ -847,6 +854,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
    <div class="dcard next"><span class="ci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Up next</h3><div class="big" style="font-size:1.25rem;padding-right:56px" id="nextTitle">Open the UL Moodle website</div>
     <p id="nextMeta">Lesson 1</p><a class="btn btn-blue" style="margin-top:12px" href="#guide" id="nextBtn">Continue <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
    <div class="dcard badges" id="badges" aria-label="Part badges"></div>
+   <div class="dcard pbadges-card"><h3>Practice Lab badges</h3><div class="pbadges" id="pbadges" aria-label="Practice Lab badges"></div></div>
   </div>
   <p class="store-note" style="margin-top:14px">🔒 Your progress is saved <b>only in this browser on this device</b>. Nothing is sent anywhere, and you don't need an account. Clearing your browser data or using another device starts fresh. <button class="linkbtn" id="resetBtn" type="button">Reset my progress</button></p>
  </div>
@@ -859,7 +867,7 @@ dialog::backdrop{background:rgba(15,12,40,.75)}
   <h2>Practise safely before the real thing</h2>
   <p class="lead">Don't just read what to tap. Try it here first, on pretend Moodle screens. Nothing is real: no real account, no real uploads, no real class. Practise as many times as you like.</p>
   <div class="lab-how">
-   <div style="--c:#f7931e"><b>1</b><span><strong>Learn</strong>Read the lesson</span></div>
+   <div style="--c:#f7931e"><b>1</b><span><strong>Learn</strong>Read the lesson, watch an example</span></div>
    <div style="--c:#e0314b"><b>2</b><span><strong>Guided</strong>Follow the orange rings</span></div>
    <div style="--c:#7b4fb8"><b>3</b><span><strong>On your own</strong>No rings, no help</span></div>
    <div style="--c:#19a38f"><b>4</b><span><strong>Mastered</strong>+30 XP and a badge</span></div>
@@ -2585,8 +2593,9 @@ John Doe</div>
   <div id="simIntro" class="sim-intro">
    <p class="sim-badge">PRACTICE MODE · pretend screens, nothing is real</p>
    <p><b>You will practise:</b></p><ul id="simIntroList"></ul>
-   <p class="small muted">First time? <a id="simLesson" href="#">Read the lesson</a>, then start with guided practice.</p>
+   <p class="small muted">First time? <a id="simLesson" href="#">Read the lesson</a> or watch the example, then try guided practice.</p>
    <div class="sim-choose">
+    <button class="sim-card d" id="simD" type="button"><b>▶ Watch an example</b><span>See it done for you, step by step.</span></button>
     <button class="sim-card g" id="simG" type="button"><b>Guided practice</b><span>Orange rings show you where to tap.</span></button>
     <button class="sim-card i" id="simInd" type="button"><b>On your own</b><span>No rings. Finish without hints to master it.</span></button>
    </div>
@@ -2597,7 +2606,7 @@ John Doe</div>
    <div class="sim-say" id="simSay" tabindex="-1" aria-live="polite"></div>
    <div class="sim-idcard" id="simIdCard" hidden><span>🪪</span><div><b>Practice account (made up)</b>Email: <code>practice.student@ul.example</code><br>Password: <code>Learn2026</code></div></div>
    <div class="sim-msg" id="simMsg" hidden aria-live="assertive"></div>
-   <button class="linkbtn" id="simHint" type="button">💡 Need a hint?</button>
+   <button class="linkbtn" id="simHint" type="button">💡 Need a hint?</button><button class="linkbtn" id="simStop" type="button" hidden>⏹ Stop the example</button>
    <div class="sim-device"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🎮 <span>practice · not a real website</span></div></div><div class="sim-screen screen" id="simScreen"></div></div>
   </div>
   <div id="simDone" class="sim-done" hidden>
@@ -3225,19 +3234,31 @@ John Doe</div>
     $('#simTitle').focus();
   }
   function closeSim(){
-    ov.hidden = true; document.body.style.overflow = ''; clearInterval(clockT); cur = null;
+    ov.hidden = true; document.body.style.overflow = ''; clearInterval(clockT); clearTimeout(demoT); cur = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  let demoT;
+  const DEMO_VAL = {email:PRACTICE_USER, q1:'1', q2:'1', q3:'submit', chat:'Thank you, Doctor', own:true};
+  function demoTick(){
+    if (!cur || cur.mode !== 'd') return;
+    const step = cur.S.steps[cur.step]; if (!step.want) return;
+    $$('[data-bind]', scr).forEach(inp => { const k = inp.dataset.bind; cur.st[k] = k === 'pw' ? (/wrong/i.test(step.goal) ? 'oops123' : PRACTICE_PW) : DEMO_VAL[k]; });
+    render(); highlight(step.want);
+    demoT = setTimeout(() => { const t = $('[data-act="' + step.want + '"]', scr); if (t && cur && cur.mode === 'd') { t.dispatchEvent(new MouseEvent('click', {bubbles:true})); demoT = setTimeout(demoTick, 1500); } }, 1300);
+  }
   function startMode(mode){
+    clearTimeout(demoT);
     cur.mode = mode; cur.step = 0; cur.st = {step:0}; cur.hints = 0; cur.mistakes = 0;
     clockStart = Date.now(); clearInterval(clockT);
     clockT = setInterval(() => { const t = $('#simTimer'); if (t) t.textContent = simClock(); }, 1000);
     $('#simIntro').hidden = true; $('#simDone').hidden = true; $('#simRun').hidden = false;
-    $('#simMode').textContent = mode === 'g' ? 'Guided practice' : 'On your own';
+    $('#simMode').textContent = mode === 'g' ? 'Guided practice' : mode === 'd' ? 'Example' : 'On your own';
     $('#simMode').className = 'sim-mode ' + mode;
-    $('#simHint').hidden = mode === 'g';
+    $('#simHint').hidden = mode !== 'i';
+    $('#simStop').hidden = mode !== 'd';
     $('#simIdCard').hidden = cur.id !== 'login';
     render(true);
+    if (mode === 'd') demoT = setTimeout(demoTick, 1200);
   }
   function render(first){
     const S = cur.S, step = S.steps[cur.step], total = S.steps.length - 1;
@@ -3246,10 +3267,10 @@ John Doe</div>
     $('#simFill').style.width = (cur.step / total * 100) + '%';
     $('#simCount').textContent = step.want ? 'Step ' + (cur.step + 1) + ' of ' + total : 'Done';
     const say = $('#simSay');
-    if (cur.mode === 'g') say.innerHTML = step.say;
+    if (cur.mode === 'g' || cur.mode === 'd') say.innerHTML = (cur.mode === 'd' ? '<b>Watch:</b> ' : '') + step.say;
     else say.innerHTML = '<b>Your task:</b> ' + esc(S.goal) + '<br><span class="sim-goal">Now: ' + esc(step.goal || '') + '</span>';
     $('#simMsg').hidden = true;
-    if (cur.mode === 'g' && step.want) highlight(step.want);
+    if ((cur.mode === 'g' || cur.mode === 'd') && step.want) highlight(step.want);
     $$('[data-bind]', scr).forEach(inp => {
       const k = inp.dataset.bind;
       const set = () => { cur.st[k] = inp.type === 'checkbox' ? inp.checked : inp.value; };
@@ -3264,6 +3285,7 @@ John Doe</div>
   scr.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b || !cur) return;
     e.preventDefault();
+    if (cur.mode === 'd' && e.isTrusted) return;
     const step = cur.S.steps[cur.step], act = b.dataset.act;
     if (!step.want) return;
     if (act !== step.want){
@@ -3291,7 +3313,10 @@ John Doe</div>
     clearInterval(clockT);
     const rec = simRec(cur.id), S = cur.S, before = levelOf(xpNow()).cur[1];
     let title, text, mastered = false;
-    if (cur.mode === 'g'){
+    if (cur.mode === 'd'){
+      rec.l = true; title = 'That\'s how it\'s done! 👀';
+      text = 'Now it\'s your turn. Try <b>guided practice</b>: the orange rings will show you where to tap.';
+    } else if (cur.mode === 'g'){
       rec.g = true; title = 'Guided practice complete! 🎉';
       text = 'Now try it <b>on your own</b>, without the orange rings. Finish without hints to master it and earn +' + XP_SIM + ' XP.';
     } else if (cur.hints === 0){
@@ -3304,8 +3329,8 @@ John Doe</div>
     setTimeout(() => {
       $('#simRun').hidden = true; $('#simDone').hidden = false;
       $('#simDoneTitle').textContent = title; $('#simDoneText').innerHTML = text + (cur.mistakes ? '<br><span class="muted">Mistakes along the way: ' + cur.mistakes + '. That\'s how you learn!</span>' : '<br><span class="muted">No mistakes. Excellent!</span>');
-      $('#simAgainInd').hidden = false;
-      $('#simAgainG').textContent = cur.mode === 'g' ? 'Repeat guided' : 'Guided again';
+      $('#simAgainInd').hidden = cur.mode === 'd' && !simRec(cur.id).g;
+      $('#simAgainG').textContent = cur.mode === 'd' ? 'Start guided practice' : cur.mode === 'g' ? 'Repeat guided' : 'Guided again';
       $('#simDoneTitle').focus();
       if (mastered && !reduce()) { const r = $('#simDone').getBoundingClientRect(); confetti(r.left + r.width/2, r.top + 40); }
       const after = levelOf(xpNow()).cur[1];
@@ -3315,7 +3340,7 @@ John Doe</div>
   function renderLab(){
     $$('.labcard', lab).forEach(card => {
       const r = state.sim[card.dataset.sim] || {}, les = state.done.includes(SIMS[card.dataset.sim].lesson);
-      $('[data-st="learn"]', card).classList.toggle('on', les || !!r.g);
+      $('[data-st="learn"]', card).classList.toggle('on', les || !!r.l || !!r.g);
       $('[data-st="g"]', card).classList.toggle('on', !!r.g);
       $('[data-st="i"]', card).classList.toggle('on', !!r.i);
       $('[data-st="m"]', card).classList.toggle('on', !!r.i);
@@ -3323,7 +3348,11 @@ John Doe</div>
       $('.lc-go', card).textContent = r.i ? 'Practise again' : (r.g ? 'Try on your own' : 'Practise');
     });
     $('#labCount').textContent = masteredSims().length + ' of ' + SIM_ORDER.length + ' mastered';
+    $$('#pbadges .badge').forEach(bd => { const m = !!(state.sim[bd.dataset.sim] && state.sim[bd.dataset.sim].i); bd.classList.toggle('earned', m); bd.title = m ? 'Mastered!' : 'Master this in the Practice Lab'; });
   }
+  SIM_ORDER.forEach(id => { const S = SIMS[id], d = document.createElement('div'); d.className = 'badge'; d.dataset.sim = id; d.style.cssText = '--c:' + S.c + ';--d:' + S.d; d.innerHTML = '<div class="hex">' + iconOf(S.icon) + '</div>' + S.title.replace('Logging into Moodle','Log in').replace('Submitting an assignment','Submit work').replace('Taking an online quiz','Take a quiz').replace('Checking grades and feedback','Check grades').replace('Joining a live class','Live class'); $('#pbadges').appendChild(d); });
+  $('#simD').addEventListener('click', () => startMode('d'));
+  $('#simStop').addEventListener('click', () => { clearTimeout(demoT); clearInterval(clockT); $('#simRun').hidden = true; $('#simIntro').hidden = false; cur.mode = null; });
   $('#simG').addEventListener('click', () => startMode('g'));
   $('#simInd').addEventListener('click', () => startMode('i'));
   $('#simAgainG').addEventListener('click', () => startMode('g'));
