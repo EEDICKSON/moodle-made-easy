@@ -26,7 +26,10 @@
 - Three certificates: Level 1 Essential Learning (6 modules), Level 2 Additional Learning (Level 1 plus all 50 lessons and 7 part quizzes), Level 3 Moodle Graduate (Level 2 plus all 6 simulations done independently)
 - On completing a level, the student is congratulated and asked for their name and student ID; the certificate downloads as PNG or as a one-page A4 PDF, made in the browser with no library
 - Name and ID stay on the device; certificates are never offered during pilot sessions; each carries a reference number and the note "not an academic transcript or course credit"
-- Limitation: certificates are self-issued and cannot be verified centrally without a server. Optional signatory via `certSignatory`
+- UL logo on certificates and in the site header
+- QR code on every certificate: scanning it opens a "Certificate check" on the guide showing the name, student ID, level, date and reference number, so a checker can compare them with the printed copy. A changed or damaged code is rejected
+- Limitation: the check proves the printed details are unchanged, not the student's identity or that they did the work themselves (anyone can open the guide and type a name). For certificates the University can fully verify, issue them from UL Moodle itself (for example a short orientation course with Moodle's certificate tool), which records who completed it
+- Optional signatory via `certSignatory`; QR address via `siteUrl`
 
 ## SDLOSP alignment (done)
 
