@@ -11,7 +11,7 @@ The site shows UL details that only the University can confirm as **yellow [plac
 
 Do not use the character `"` inside a value. Use `'` instead.
 
-## The values (16)
+## The values (17)
 
 | Setting | What to enter | Where it appears |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ Do not use the character `"` inside a value. Use `'` instead.
 | `whyMoodle` | The University's statement on why UL uses Moodle | Module 1 |
 | `integrity` | Academic integrity statement approved by the University | Module 5 |
 | `pilotContact` | Pilot contact read to participants: name and phone or email | Pilot mode participation notice |
+| `certSignatory` | Optional: name and title printed on certificates (if empty, certificates are issued by "Teaching and Learning Center (TLC)") | Certificates |
 | `lastReviewed` | Date the TLC last reviewed the guide | Footer |
 
 After the answers to [the UL confirmation checklist](UL-confirmation-checklist.md) come in, the "⚙ Depends on UL setup" notes in those lessons can also be shortened.

@@ -6,6 +6,7 @@
 | 2 | Practice Lab: 6 simulations (Learn, Guided, On your own, Mastered) | ✅ Built. Real UL screenshots and live-class tool pending UL confirmation |
 | — | Shorter main page (lesson menus, folding sections) | ✅ Built after student feedback |
 | — | SDLOSP alignment: six essential modules, three learning levels, welcome with skip | ✅ Built |
+| — | Level certificates (PNG and PDF) | ✅ Built |
 | 3 | Formal student pilot under the UL Teaching and Learning Center (TLC) mandate: 40 students (30 phone, 10 computer), 5 rehearsals, 80% unaided target per task, 4 weeks | 🟡 Ready to start: pilot mode v2 built and tested; Pilot Test Kit updated; student data requirements to confirm |
 | 4 | Institutional adoption: approval, content owner, support process, UL address | ⏳ |
 | 5 | Lecturer and staff learning path, same simple design | ⏳ |
@@ -19,6 +20,13 @@
 - Timing stops at task completion; hints counted once per step; wrong taps and wrong lessons counted as mistakes
 - CSV export: Excel/Google Sheets ready (UTF-8 with BOM, CRLF), formula-injection protection, Copy or Download
 - Rehearsal sessions (codes R…) kept apart and never counted; can be deleted separately
+
+## Certificates (done)
+
+- Three certificates: Level 1 Essential Learning (6 modules), Level 2 Additional Learning (Level 1 plus all 50 lessons and 7 part quizzes), Level 3 Moodle Graduate (Level 2 plus all 6 simulations done independently)
+- On completing a level, the student is congratulated and asked for their name and student ID; the certificate downloads as PNG or as a one-page A4 PDF, made in the browser with no library
+- Name and ID stay on the device; certificates are never offered during pilot sessions; each carries a reference number and the note "not an academic transcript or course credit"
+- Limitation: certificates are self-issued and cannot be verified centrally without a server. Optional signatory via `certSignatory`
 
 ## SDLOSP alignment (done)
 

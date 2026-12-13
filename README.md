@@ -9,6 +9,7 @@ The Teaching and Learning Center's student orientation to UL e-Learning (Moodle)
 - **Additional learning:** all 50 short, visual lessons in 7 parts, with end-of-part quizzes, points, levels, badges and a daily streak
 - **On-demand support:** FAQ, troubleshooting lessons, glossary and help contacts
 - A Practice Lab with 6 safe simulations (log in, find your way around, submit an assignment, check grades, take a quiz, join a live class), each with watch, guided and on-your-own modes
+- **Certificates** for each level (Essential, Additional, Moodle Graduate), downloadable as PNG or PDF. The student types their name and ID, which stay on their device
 - **Pilot mode** for facilitators: open the site with `#pilot` at the end of the address
 - [Roadmap](docs/ROADMAP.md)
 - [Questions to confirm with UL](docs/UL-confirmation-checklist.md)
