@@ -25,6 +25,8 @@ window.UL_INFO = {
   studentSignIn:   "",  // How students sign in, e.g. "Students also sign in with the UL Email button."
   resetProcess:    "",  // Official student password-reset process (from OIT)
   liveTool:        "",  // Live-class tool approved at UL
+  whyMoodle:       "",  // Module 1: the University's statement on why UL uses Moodle
+  integrity:       "",  // Module 5: academic integrity statement approved by the University
   pilotContact:    "",  // Pilot contact read to participants: name and phone or email
   lastReviewed:    ""   // Date the TLC last reviewed this guide
 };
@@ -748,6 +750,50 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 .brand .t small{display:block;font-size:.66rem;font-weight:700;opacity:.75;letter-spacing:.02em;line-height:1.1}
 @media (max-width:360px){.brand .t small{font-size:.6rem}}
 
+/* ===== Six essential modules (SDLOSP) ===== */
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;background:linear-gradient(135deg,#fff7ec,#fdecf3);border:1px solid #f6d6c0;border-radius:18px;padding:14px 18px;margin:0 0 26px}
+.welcome p{margin:0;font-size:1rem}
+.welcome div{display:flex;gap:8px;flex-wrap:wrap}
+.welcome[hidden]{display:none}
+.mods{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 20px -18px rgba(30,27,75,.5);overflow:hidden;border-left:6px solid var(--c)}
+.mod-head{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;padding:12px 16px;font:inherit;color:var(--ink);cursor:pointer;min-height:68px}
+.mod-n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.2rem}
+.mod.done .mod-n{background:var(--ok)}
+.mod-t{flex:1;min-width:0}
+.mod-t b{display:block;font-size:1.06rem;font-weight:900;line-height:1.25}
+.mod-t small{display:block;color:var(--muted);font-size:.88rem}
+.mod-st{flex:none;font-weight:900;color:var(--d);font-size:.9rem}
+.mod.done .mod-st{color:var(--ok)}
+.mod.open .fold-chev{transform:rotate(180deg)}
+.mod-body{padding:4px 18px 18px;border-top:1px solid var(--line)}
+.mod-body h4{margin:16px 0 8px;font-size:.95rem;color:var(--d);text-transform:uppercase;letter-spacing:.04em}
+.mod-out{margin:14px 0 0;font-size:.98rem}
+.mod-intro{background:var(--bg);border-radius:14px;padding:10px 14px;margin-top:12px;font-size:.95rem}
+.mod-intro p{margin:6px 0}
+.mod-ls{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mod-ls a{display:flex;align-items:center;gap:10px;flex-wrap:wrap;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:12px;padding:9px 12px;min-height:44px;font-weight:700}
+.mod-ls a>span:nth-child(2){flex:1;min-width:0}
+.mod-ls small{color:var(--muted);font-weight:600}
+.mod-ls .tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #c9c6dd;background:#fff}
+.mod-ls li.done .tick{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px #fff}
+.mod-sims{display:flex;gap:8px;flex-wrap:wrap}
+.mod-sim .ico{width:18px;height:18px}
+.mod-sim.done{border-color:var(--ok);color:var(--ok)}
+.mod-sim.done::after{content:" ✓"}
+.mc-q{margin:0 0 8px;font-weight:700}
+.mc-opts{display:grid;gap:6px}
+.mc-opt{text-align:left;font:inherit;font-size:.95rem;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer;color:var(--ink)}
+.mc-opt:hover{border-color:#c7c4e6}
+.mc-opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.mc-opt.wrong{border-color:#e0314b;background:#fdecef}
+.mc-fb{margin:8px 0 0;font-weight:700;font-size:.95rem}
+.mc-fb.good{color:var(--ok)}
+.mc-fb.bad{color:#a8182e}
+.levels-note{margin:18px 0 0;color:var(--muted);font-size:.95rem}
+@media (max-width:420px){.mod-head{padding:10px 12px;gap:10px}.mod-n{width:38px;height:38px;font-size:1.05rem}.mod-body{padding:2px 12px 14px}}
+@media (max-width:600px){.mod-t .mo{display:none}.mod-head{min-height:60px}.mods{gap:10px}.welcome{padding:12px 14px;margin-bottom:20px}}
+
 /* ===== drawn Moodle screens ===== */
 
   figure{margin:0}
@@ -892,7 +938,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
  <div class="wrap">
   <a class="brand" href="#top"><span class="logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><span class="t">Moodle Made Easy<small>UL Teaching &amp; Learning Center</small></span></a>
   <nav class="toplinks" aria-label="Page sections">
-   <a href="#essentials">Essentials</a><a href="#topics">Lessons</a><a href="#lab">Practice Lab</a><a href="#progress">Progress</a><a href="#learnwell">Study smart</a><a href="#help">Help</a>
+   <a href="#essentials">Start here</a><a href="#topics">Lessons</a><a href="#lab">Practice Lab</a><a href="#progress">Progress</a><a href="#learnwell">Study smart</a><a href="#help">Help</a>
   </nav>
   <div class="stats">
    <a class="pill xp" href="#progress" title="Your points"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><b id="xpTop">0</b><span class="lbl">XP</span></a>
@@ -932,14 +978,70 @@ footer .ph{background:#fff3c4;color:#6b4a00}
  </div>
 </section>
 
-<!-- ESSENTIALS PATH -->
+<!-- ESSENTIAL LEARNING: 6 MODULES -->
 <section id="essentials">
  <div class="wrap">
-  <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg> New here? Start with these</span>
-  <h2>The 10 essentials</h2>
-  <p class="lead">These 10 lessons are enough to use Moodle on your own. Do them in order, then explore the rest when you need it.</p>
-  <div class="ess-top"><div class="ess-meter"><i id="essFill"></i></div><b id="essCount">0 of 10 done</b></div>
-  <ol class="epath" id="epath"></ol>
+  <div class="welcome" id="welcome"><p><b>New to UL e-Learning?</b> Start with the 6 essential modules (about 1 hour).</p><div><button class="btn btn-blue" type="button" id="welcomeGo">Start module 1</button><button class="btn btn-plain" type="button" id="welcomeSkip">Skip, I know Moodle</button></div></div>
+  <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg> Start here · Essential learning</span>
+  <h2>6 essential modules</h2>
+  <p class="lead">All you need to use Moodle on your own, in about one hour: learn, practise, then check.</p>
+  <div class="ess-top"><div class="ess-meter"><i id="essFill"></i></div><b id="essCount">0 of 6 modules done</b></div>
+  <ol class="mods"><li class="mod" data-mod="1" style="--c:#f7931e;--d:#a64b00">
+<button class="mod-head" type="button" aria-expanded="false" aria-controls="mod1-body"><span class="mod-n">1</span><span class="mod-t"><b>Introduction to online learning</b><small>5 min<span class="mo"> · Understand what Moodle is and why UL uses it</span></small></span><span class="mod-st" aria-hidden="true"></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+<div class="mod-body" id="mod1-body" hidden>
+<p class="mod-out"><b>By the end:</b> you can understand what Moodle is and why UL uses it.</p>
+<div class="mod-intro"><p><b>What it is:</b> UL e-Learning is the University's online classroom, built on Moodle, at <a href="https://elearning.ul.edu.lr/" target="_blank" rel="noopener">elearning.ul.edu.lr</a>.</p><p><b>Why UL uses it:</b> <span class="ph" data-ul="whyMoodle">[UL's official statement on why it uses Moodle]</span></p><p><b>What you need:</b> a phone or computer, internet or mobile data, and your UL email account.</p><p><b>What you can do there:</b> read notes and announcements, hand in assignments, take quizzes, see your marks, message lecturers and join live classes.</p></div>
+
+
+<h4>1 · Check your understanding</h4>
+<div class="mod-check" data-mod="1" role="group" aria-label="Module 1 check"><p class="mc-q">Where do you find your course notes, assignments and quizzes at UL?</p><div class="mc-opts"><button type="button" class="mc-opt" data-ok="0">Only on the college notice board</button><button type="button" class="mc-opt" data-ok="1">In UL e-Learning (Moodle), inside each course</button><button type="button" class="mc-opt" data-ok="0">Only in your email inbox</button></div><p class="mc-fb" aria-live="polite" data-ok="Right. Each of your courses has its own page in UL e-Learning." data-no="Not quite. Your lecturers put notes, assignments and quizzes in UL e-Learning (Moodle)."></p></div>
+</div></li><li class="mod" data-mod="2" style="--c:#ef5b3a;--d:#b23a1f">
+<button class="mod-head" type="button" aria-expanded="false" aria-controls="mod2-body"><span class="mod-n">2</span><span class="mod-t"><b>Getting access to Moodle</b><small>10 min<span class="mo"> · Sign in to your account on your own</span></small></span><span class="mod-st" aria-hidden="true"></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+<div class="mod-body" id="mod2-body" hidden>
+<p class="mod-out"><b>By the end:</b> you can sign in to your account on your own.</p>
+
+<h4>1 · Learn</h4><ul class="mod-ls"><li data-mls="open-site"><a href="#open-site"><span class="tick" aria-hidden="true"></span><span>Open the UL Moodle website</span><small>Lesson 1</small></a></li><li data-mls="activate-email"><a href="#activate-email"><span class="tick" aria-hidden="true"></span><span>Activate your university email</span><small>Lesson 2</small></a></li><li data-mls="login-ul-email"><a href="#login-ul-email"><span class="tick" aria-hidden="true"></span><span>Log in with the "UL Email" button</span><small>Lesson 3</small></a></li><li data-mls="forgot-password"><a href="#forgot-password"><span class="tick" aria-hidden="true"></span><span>Forgot your password?</span><small>Lesson 5</small></a></li></ul>
+<h4>2 · Practise</h4><div class="mod-sims"><button class="btn btn-plain mod-sim" type="button" data-sim="login"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg> Logging into Moodle</button></div>
+<h4>3 · Check your understanding</h4>
+<div class="mod-check" data-mod="2" role="group" aria-label="Module 2 check"><p class="mc-q">You forgot your UL Email password. What should you do?</p><div class="mc-opts"><button type="button" class="mc-opt" data-ok="0">Use Moodle's "Lost password?" link</button><button type="button" class="mc-opt" data-ok="1">Use Microsoft's "Forgot my password", or contact OIT if that fails</button><button type="button" class="mc-opt" data-ok="0">Create a new Moodle account</button></div><p class="mc-fb" aria-live="polite" data-ok="Right. Your UL Email is a Microsoft account, so it is reset through Microsoft or OIT." data-no="Not quite. Moodle&#x27;s link usually can&#x27;t reset a UL Email (Microsoft) password. See the lesson &quot;Forgot your password?&quot;."></p></div>
+</div></li><li class="mod" data-mod="3" style="--c:#e0314b;--d:#a8182e">
+<button class="mod-head" type="button" aria-expanded="false" aria-controls="mod3-body"><span class="mod-n">3</span><span class="mod-t"><b>Finding your way around</b><small>10 min<span class="mo"> · Find your courses, materials and deadlines</span></small></span><span class="mod-st" aria-hidden="true"></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+<div class="mod-body" id="mod3-body" hidden>
+<p class="mod-out"><b>By the end:</b> you can find your courses, materials and deadlines.</p>
+
+<h4>1 · Learn</h4><ul class="mod-ls"><li data-mls="dashboard"><a href="#dashboard"><span class="tick" aria-hidden="true"></span><span>Find your way around the Dashboard</span><small>Lesson 7</small></a></li><li data-mls="open-courses"><a href="#open-courses"><span class="tick" aria-hidden="true"></span><span>Open your courses</span><small>Lesson 9</small></a></li><li data-mls="announcements"><a href="#announcements"><span class="tick" aria-hidden="true"></span><span>Read course announcements</span><small>Lesson 12</small></a></li><li data-mls="materials"><a href="#materials"><span class="tick" aria-hidden="true"></span><span>Open and download course materials</span><small>Lesson 13</small></a></li><li data-mls="deadlines"><a href="#deadlines"><span class="tick" aria-hidden="true"></span><span>Never miss a deadline</span><small>Lesson 26</small></a></li></ul>
+<h4>2 · Practise</h4><div class="mod-sims"><button class="btn btn-plain mod-sim" type="button" data-sim="navigate"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Finding your way around</button></div>
+<h4>3 · Check your understanding</h4>
+<div class="mod-check" data-mod="3" role="group" aria-label="Module 3 check"><p class="mc-q">Your lecturer posts that Thursday's class has moved. Where will you find this?</p><div class="mc-opts"><button type="button" class="mc-opt" data-ok="0">In your Grades</button><button type="button" class="mc-opt" data-ok="1">In the course's Announcements</button><button type="button" class="mc-opt" data-ok="0">In your Private files</button></div><p class="mc-fb" aria-live="polite" data-ok="Right. Course news is posted in Announcements, at the top of the course page." data-no="Not quite. Lecturers post course news in Announcements, at the top of the course page."></p></div>
+</div></li><li class="mod" data-mod="4" style="--c:#b8327e;--d:#8c1f5e">
+<button class="mod-head" type="button" aria-expanded="false" aria-controls="mod4-body"><span class="mod-n">4</span><span class="mod-t"><b>Assignments and coursework</b><small>15 min<span class="mo"> · Hand in coursework and check your marks</span></small></span><span class="mod-st" aria-hidden="true"></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+<div class="mod-body" id="mod4-body" hidden>
+<p class="mod-out"><b>By the end:</b> you can hand in coursework and check your marks.</p>
+
+<h4>1 · Learn</h4><ul class="mod-ls"><li data-mls="prepare-upload"><a href="#prepare-upload"><span class="tick" aria-hidden="true"></span><span>Prepare your assignment for upload</span><small>Lesson 16</small></a></li><li data-mls="submit-file"><a href="#submit-file"><span class="tick" aria-hidden="true"></span><span>Submit a file assignment</span><small>Lesson 17</small></a></li><li data-mls="submission-status"><a href="#submission-status"><span class="tick" aria-hidden="true"></span><span>Check your submission status</span><small>Lesson 19</small></a></li><li data-mls="grades"><a href="#grades"><span class="tick" aria-hidden="true"></span><span>See your grades and feedback</span><small>Lesson 25</small></a></li></ul>
+<h4>2 · Practise</h4><div class="mod-sims"><button class="btn btn-plain mod-sim" type="button" data-sim="assign"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M4 4h16"/></svg> Submitting an assignment</button><button class="btn btn-plain mod-sim" type="button" data-sim="grades"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg> Checking grades and feedback</button></div>
+<h4>3 · Check your understanding</h4>
+<div class="mod-check" data-mod="4" role="group" aria-label="Module 4 check"><p class="mc-q">Your assignment status says "Draft (not submitted)". Has your work been handed in?</p><div class="mc-opts"><button type="button" class="mc-opt" data-ok="0">Yes, the file is uploaded</button><button type="button" class="mc-opt" data-ok="1">No. Tap "Submit assignment" until it says "Submitted for grading"</button><button type="button" class="mc-opt" data-ok="0">Yes, after the due date passes</button></div><p class="mc-fb" aria-live="polite" data-ok="Right. Your lecturer only receives it when the status says &quot;Submitted for grading&quot;." data-no="Not quite. A draft is not handed in. Look for &quot;Submitted for grading&quot;."></p></div>
+</div></li><li class="mod" data-mod="5" style="--c:#7b4fb8;--d:#5a3591">
+<button class="mod-head" type="button" aria-expanded="false" aria-controls="mod5-body"><span class="mod-n">5</span><span class="mod-t"><b>Quizzes and online exams</b><small>10 min<span class="mo"> · Complete an online quiz or exam honestly and calmly</span></small></span><span class="mod-st" aria-hidden="true"></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+<div class="mod-body" id="mod5-body" hidden>
+<p class="mod-out"><b>By the end:</b> you can complete an online quiz or exam honestly and calmly.</p>
+<div class="mod-intro"><p><b>Academic integrity:</b> <span class="ph" data-ul="integrity">[Academic integrity statement approved by the University]</span></p></div>
+<h4>1 · Learn</h4><ul class="mod-ls"><li data-mls="take-quiz"><a href="#take-quiz"><span class="tick" aria-hidden="true"></span><span>Take a quiz</span><small>Lesson 21</small></a></li><li data-mls="timed-quiz"><a href="#timed-quiz"><span class="tick" aria-hidden="true"></span><span>Understand timed quizzes</span><small>Lesson 22</small></a></li><li data-mls="quiz-disconnect"><a href="#quiz-disconnect"><span class="tick" aria-hidden="true"></span><span>Internet cut off during a quiz</span><small>Lesson 46</small></a></li></ul>
+<h4>2 · Practise</h4><div class="mod-sims"><button class="btn btn-plain mod-sim" type="button" data-sim="quiz"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg> Taking an online quiz</button></div>
+<h4>3 · Check your understanding</h4>
+<div class="mod-check" data-mod="5" role="group" aria-label="Module 5 check"><p class="mc-q">Your internet cuts off in the middle of a timed quiz. What should you do?</p><div class="mc-opts"><button type="button" class="mc-opt" data-ok="0">Close everything and wait until tomorrow</button><button type="button" class="mc-opt" data-ok="1">Reconnect, go back to the quiz and continue; tell your lecturer at once if time ran out</button><button type="button" class="mc-opt" data-ok="0">Start a new attempt from the beginning</button></div><p class="mc-fb" aria-live="polite" data-ok="Right. Reconnect quickly, return to the quiz, and tell your lecturer straight away if you lost time." data-no="Not quite. Reconnect and go back to the same attempt. If time ran out, tell your lecturer at once."></p></div>
+</div></li><li class="mod" data-mod="6" style="--c:#1f8fd1;--d:#0e5f96">
+<button class="mod-head" type="button" aria-expanded="false" aria-controls="mod6-body"><span class="mod-n">6</span><span class="mod-t"><b>Communication and getting help</b><small>10 min<span class="mo"> · Talk to lecturers and classmates, and get help</span></small></span><span class="mod-st" aria-hidden="true"></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+<div class="mod-body" id="mod6-body" hidden>
+<p class="mod-out"><b>By the end:</b> you can talk to lecturers and classmates, and get help.</p>
+
+<h4>1 · Learn</h4><ul class="mod-ls"><li data-mls="messages"><a href="#messages"><span class="tick" aria-hidden="true"></span><span>Message your lecturer or classmates</span><small>Lesson 29</small></a></li><li data-mls="forum"><a href="#forum"><span class="tick" aria-hidden="true"></span><span>Join a forum discussion</span><small>Lesson 24</small></a></li><li data-mls="join-class"><a href="#join-class"><span class="tick" aria-hidden="true"></span><span>Join a virtual classroom</span><small>Lesson 35</small></a></li><li data-mls="moodle-app"><a href="#moodle-app"><span class="tick" aria-hidden="true"></span><span>Use the Moodle app on your phone</span><small>Lesson 31</small></a></li><li data-mls="report-problem"><a href="#report-problem"><span class="tick" aria-hidden="true"></span><span>Report a technical problem effectively</span><small>Lesson 50</small></a></li></ul>
+<h4>2 · Practise</h4><div class="mod-sims"><button class="btn btn-plain mod-sim" type="button" data-sim="live"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg> Joining a live class</button></div>
+<h4>3 · Check your understanding</h4>
+<div class="mod-check" data-mod="6" role="group" aria-label="Module 6 check"><p class="mc-q">You get an error every time you upload your assignment. What helps OIT fix it fastest?</p><div class="mc-opts"><button type="button" class="mc-opt" data-ok="0">Just saying "Moodle is not working"</button><button type="button" class="mc-opt" data-ok="1">A screenshot, the course name, the time and what you tapped</button><button type="button" class="mc-opt" data-ok="0">Sending them your password</button></div><p class="mc-fb" aria-live="polite" data-ok="Right. Clear details help OIT fix the problem quickly. Never share your password." data-no="Not quite. Send a screenshot, the course, the time and what you tapped. Never share your password."></p></div>
+</div></li></ol>
+  <p class="levels-note">Want more? <a href="#guide">Additional learning: all 50 lessons</a> · <a href="#faq">On-demand support: questions and help</a></p>
  </div>
 </section>
 
@@ -1045,7 +1147,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <section id="guide" style="padding-top:0">
  <div class="wrap">
   <noscript><p class="notice">JavaScript is off. All lessons are shown below in order. Search and progress need JavaScript.</p></noscript>
-  <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg> Step-by-step</span>
+  <span class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg> Additional learning · All 50 lessons</span>
   <h2>Learn it, try it, check it off</h2>
   <p class="lead">Pick a part. Follow the numbered steps on your own phone or computer, then tap <b>Mark as done</b>. Each part ends with a short quiz.</p>
   <div class="tabs" role="tablist" aria-label="Course parts" id="tabs"></div>
@@ -1057,7 +1159,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="open-site" data-src="ul" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="num">1</span></div>
-<div><h3>Open the UL Moodle website</h3><p class="why">Find the real UL eLearning site and save it so you can always get back safely.</p><span class="srcb ul">✔ Checked by the TLC</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Open the UL Moodle website</h3><p class="why">Find the real UL eLearning site and save it so you can always get back safely.</p><span class="srcb ul">✔ Checked by the TLC</span> <span class="ess">⭐ Module 2</span></div></div>
 <ol>
 <li>Open a web browser such as <b>Chrome</b> (Android) or <b>Safari</b> (iPhone).</li>
 <li>Tap the address bar at the top and type <span class="kbd">elearning.ul.edu.lr</span>.</li>
@@ -1086,7 +1188,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="activate-email" data-src="varies" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="num">2</span></div>
-<div><h3>Activate your university email</h3><p class="why">If UL gives you a student email for Moodle, set it up first, using UL's instructions.</p><span class="srcb varies">⚙ Depends on UL setup</span></div></div>
+<div><h3>Activate your university email</h3><p class="why">If UL gives you a student email for Moodle, set it up first, using UL's instructions.</p><span class="srcb varies">⚙ Depends on UL setup</span> <span class="ess">⭐ Module 2</span></div></div>
 <ol>
 <li>Get your student account details from the Office of Information Technology (OIT): <span class="ph" data-ul="oitLocation">[OIT help desk location]</span>. You may receive a first (temporary) password.</li>
 <li>If UL tells you your student email is a Microsoft account, open <b>outlook.office.com</b> or use the link UL gives you.</li>
@@ -1114,7 +1216,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="login-ul-email" data-src="ul" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span class="num">3</span></div>
-<div><h3>Log in with the "UL Email" button</h3><p class="why">The UL login page has a <b>UL Email</b> button that opens a Microsoft sign-in page. (Verified for staff accounts. Students: <span class="ph" data-ul="studentSignIn">[confirm with OIT whether students sign in with the UL Email button]</span>)</p><span class="srcb ul">✔ Checked by the TLC</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Log in with the "UL Email" button</h3><p class="why">The UL login page has a <b>UL Email</b> button that opens a Microsoft sign-in page. (Verified for staff accounts. Students: <span class="ph" data-ul="studentSignIn">[confirm with OIT whether students sign in with the UL Email button]</span>)</p><span class="srcb ul">✔ Checked by the TLC</span> <span class="ess">⭐ Module 2</span></div></div>
 <ol>
 <li>On UL eLearning, tap <span class="kbd">Log in</span> (top-right).</li>
 <li>Tap <span class="kbd">UL Email</span>, if UL has told you to sign in this way.</li>
@@ -1174,7 +1276,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="forgot-password" data-src="varies" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg><span class="num">5</span></div>
-<div><h3>Forgot your password?</h3><p class="why">If you sign in with UL Email, you need to reset your <b>email password</b>. There is no separate Moodle password.</p><span class="srcb varies">⚙ Depends on UL setup</span></div></div>
+<div><h3>Forgot your password?</h3><p class="why">If you sign in with UL Email, you need to reset your <b>email password</b>. There is no separate Moodle password.</p><span class="srcb varies">⚙ Depends on UL setup</span> <span class="ess">⭐ Module 2</span></div></div>
 <ol>
 <li>On the Microsoft "Enter password" page, tap <span class="kbd">Forgot my password</span>.</li>
 <li>If self-service reset is turned on for your account, Microsoft will check it's you (a code to your phone or backup email) and let you choose a new password.</li>
@@ -1231,7 +1333,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="dashboard" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="num">7</span></div>
-<div><h3>Find your way around the Dashboard</h3><p class="why">The Dashboard is your home page after logging in. Knowing the top bar saves you time every day.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Find your way around the Dashboard</h3><p class="why">The Dashboard is your home page after logging in. Knowing the top bar saves you time every day.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 3</span></div></div>
 <ul>
 <li><b>Home</b>: the main site page.</li>
 <li><b>Dashboard</b>: your upcoming deadlines (Timeline) and calendar.</li>
@@ -1299,7 +1401,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="open-courses" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg><span class="num">9</span></div>
-<div><h3>Open your courses</h3><p class="why">Go into the online classroom for each subject you're taking this semester.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Open your courses</h3><p class="why">Go into the online classroom for each subject you're taking this semester.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 3</span></div></div>
 <ol>
 <li>Tap <span class="kbd">My courses</span> in the top bar (☰ on a phone).</li>
 <li>You'll see a card for each course you're enrolled in.</li>
@@ -1399,7 +1501,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="announcements" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8"/></svg><span class="num">12</span></div>
-<div><h3>Read course announcements</h3><p class="why">Lecturers use Announcements for important news: changed deadlines, class times, exam information.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Read course announcements</h3><p class="why">Lecturers use Announcements for important news: changed deadlines, class times, exam information.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 3</span></div></div>
 <ol>
 <li>Open a course. <b>Announcements</b> is usually the first item at the top.</li>
 <li>Tap it to see all posts, newest first. Tap a post title to read it fully.</li>
@@ -1422,7 +1524,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="materials" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span class="num">13</span></div>
-<div><h3>Open and download course materials</h3><p class="why">Get your notes and readings so you can study, even offline.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Open and download course materials</h3><p class="why">Get your notes and readings so you can study, even offline.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 3</span></div></div>
 <ol>
 <li>Tap a file name, e.g. <b>Course outline</b>.</li>
 <li>It opens in your browser, or downloads automatically.</li>
@@ -1514,7 +1616,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="prepare-upload" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg><span class="num">16</span></div>
-<div><h3>Prepare your assignment for upload</h3><p class="why">Most upload problems happen before you even open Moodle. Use this checklist first.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Prepare your assignment for upload</h3><p class="why">Most upload problems happen before you even open Moodle. Use this checklist first.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 4</span></div></div>
 <ol>
 <li><b>Read the instructions:</b> word count, required format (e.g. PDF only), due date and time.</li>
 <li><b>Check the file type:</b> the upload box lists <b>Accepted file types</b>. Convert to PDF if needed (Part 6).</li>
@@ -1547,7 +1649,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="submit-file" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M4 4h16"/></svg><span class="num">17</span></div>
-<div><h3>Submit a file assignment</h3><p class="why">Hand in a document (essay, report, scanned work) to your lecturer through Moodle.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Submit a file assignment</h3><p class="why">Hand in a document (essay, report, scanned work) to your lecturer through Moodle.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 4</span></div></div>
 <ol>
 <li>Open the assignment (📝). Read the instructions and <b>due date</b>.</li>
 <li>Tap <span class="kbd">Add submission</span>.</li>
@@ -1601,7 +1703,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="submission-status" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="num">19</span></div>
-<div><h3>Check your submission status</h3><p class="why">Make sure your work really arrived. This is your proof.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Check your submission status</h3><p class="why">Make sure your work really arrived. This is your proof.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 4</span></div></div>
 <ul>
 <li><b>Submission status</b>: should say <span class="status ok">Submitted for grading</span>.</li>
 <li><b>Grading status</b>: "Not graded" until your lecturer marks it.</li>
@@ -1659,7 +1761,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="take-quiz" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span class="num">21</span></div>
-<div><h3>Take a quiz</h3><p class="why">Answer online questions set by your lecturer, from short practice quizzes to graded tests.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Take a quiz</h3><p class="why">Answer online questions set by your lecturer, from short practice quizzes to graded tests.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 5</span></div></div>
 <ol>
 <li>Open the quiz (✅). Read the information: <b>opens/closes</b>, <b>time limit</b>, <b>attempts allowed</b>.</li>
 <li>Tap <span class="kbd">Attempt quiz</span> (and <span class="kbd">Start attempt</span> if asked).</li>
@@ -1689,7 +1791,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="timed-quiz" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="num">22</span></div>
-<div><h3>Understand timed quizzes</h3><p class="why">Many tests have a time limit. Know how the clock works so you're never surprised.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Understand timed quizzes</h3><p class="why">Many tests have a time limit. Know how the clock works so you're never surprised.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 5</span></div></div>
 <ul>
 <li>The <b>timer starts</b> when you tap "Start attempt", and <b>keeps running</b> even if you close the page, lose internet or your phone dies.</li>
 <li>The <b>Time left</b> box shows how long remains. It may change color near the end.</li>
@@ -1744,7 +1846,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="forum" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="num">24</span></div>
-<div><h3>Join a forum discussion</h3><p class="why">Forums are class discussions in writing. Lecturers often grade your participation.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Join a forum discussion</h3><p class="why">Forums are class discussions in writing. Lecturers often grade your participation.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 6</span></div></div>
 <ol>
 <li>Open a forum (💬).</li>
 <li>To start a topic, tap <span class="kbd">Add discussion topic</span>, write a <b>Subject</b> and <b>Message</b>, then <span class="kbd">Post to forum</span>.</li>
@@ -1768,7 +1870,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="grades" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span class="num">25</span></div>
-<div><h3>See your grades and feedback</h3><p class="why">Check your marks and read your lecturer's comments so you can improve.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>See your grades and feedback</h3><p class="why">Check your marks and read your lecturer's comments so you can improve.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 4</span></div></div>
 <ol>
 <li>Inside a course, tap <span class="kbd">Grades</span> in the course menu, <b>or</b> tap your initials → <span class="kbd">Grades</span> for all courses.</li>
 <li>Tap an item name to see the full <b>feedback</b>, including any comments or files the lecturer attached.</li>
@@ -1804,7 +1906,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="deadlines" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span class="num">26</span></div>
-<div><h3>Never miss a deadline</h3><p class="why">See everything that's due across all your courses in one place.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Never miss a deadline</h3><p class="why">See everything that's due across all your courses in one place.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 3</span></div></div>
 <ul>
 <li><b>Timeline</b> (on your Dashboard) lists what's due next. Set it to <b>Next 7 days</b> or <b>Overdue</b>.</li>
 <li><b>Calendar</b> (initials menu → Calendar) shows all due dates by month.</li>
@@ -1896,7 +1998,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="messages" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg><span class="num">29</span></div>
-<div><h3>Message your lecturer or classmates</h3><p class="why">Ask a private question, politely and clearly.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Message your lecturer or classmates</h3><p class="why">Ask a private question, politely and clearly.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 6</span></div></div>
 <ol>
 <li>Tap the 💬 <b>speech bubble</b> in the top bar.</li>
 <li>Search for a name, or open a course → <b>Participants</b> → tap a person → <span class="kbd">Message</span>.</li>
@@ -1954,7 +2056,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="moodle-app" data-src="varies" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span class="num">31</span></div>
-<div><h3>Use the Moodle app on your phone</h3><p class="why">The free official app makes Moodle easier on small screens and can save content for offline use.</p><span class="srcb varies">⚙ Depends on UL setup</span></div></div>
+<div><h3>Use the Moodle app on your phone</h3><p class="why">The free official app makes Moodle easier on small screens and can save content for offline use.</p><span class="srcb varies">⚙ Depends on UL setup</span> <span class="ess">⭐ Module 6</span></div></div>
 <ol>
 <li>Install <b>Moodle</b> (by <b>Moodle Pty Ltd</b>) from Google Play or the App Store. Check the publisher name; avoid copycat apps.</li>
 <li>Open it and type <span class="kbd">elearning.ul.edu.lr</span> as "Your site", then tap <span class="kbd">Connect to your site</span>.</li>
@@ -2012,7 +2114,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="logout" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span class="num">33</span></div>
-<div><h3>Log out safely</h3><p class="why">On shared computers, the next person could open your account, read your messages or even submit work as you.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Essential</span></div></div>
+<div><h3>Log out safely</h3><p class="why">On shared computers, the next person could open your account, read your messages or even submit work as you.</p><span class="srcb general">📘 General Moodle</span></div></div>
 <ol>
 <li>Tap your initials (top-right) → <span class="kbd">Log out</span>.</li>
 <li>On a shared computer, also sign out of Microsoft if it is still signed in. Then close <b>all</b> browser windows and delete any files you downloaded.</li>
@@ -2068,7 +2170,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="join-class" data-src="varies" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg><span class="num">35</span></div>
-<div><h3>Join a virtual classroom</h3><p class="why">Enter the live lesson on time and with working sound.</p><span class="srcb varies">⚙ Depends on UL setup</span></div></div>
+<div><h3>Join a virtual classroom</h3><p class="why">Enter the live lesson on time and with working sound.</p><span class="srcb varies">⚙ Depends on UL setup</span> <span class="ess">⭐ Module 6</span></div></div>
 <ol>
 <li>Join <b>5–10 minutes early</b>. Open the live class item and tap <span class="kbd">Join session</span> (or the meeting link).</li>
 <li>If asked, allow the browser to use your <b>microphone</b> (and camera). Tap <span class="kbd">Allow</span>.</li>
@@ -2408,7 +2510,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="quiz-disconnect" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-2-1.5M2 9a15 15 0 0 1 4.5-2.8M22 9a15 15 0 0 0-11-3.9M12 20h.01"/></svg><span class="num">46</span></div>
-<div><h3>Internet cut off during a quiz</h3><p class="why">Your answers may still be safe. Act quickly, because the timer keeps running.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Internet cut off during a quiz</h3><p class="why">Your answers may still be safe. Act quickly, because the timer keeps running.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 5</span></div></div>
 <ol>
 <li><b>Stay calm.</b> Note the time and take a screenshot of any error.</li>
 <li>Reconnect: switch mobile data / Wi-Fi off and on, or move to a better spot.</li>
@@ -2516,7 +2618,7 @@ footer .ph{background:#fff3c4;color:#6b4a00}
 <article class="step" id="report-problem" data-src="general" tabindex="-1">
 <div class="ltext">
 <div class="lhead"><div class="licon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span class="num">50</span></div>
-<div><h3>Report a technical problem effectively</h3><p class="why">A clear report gets a faster fix. "Moodle not working" doesn't give anyone enough to help.</p><span class="srcb general">📘 General Moodle</span></div></div>
+<div><h3>Report a technical problem effectively</h3><p class="why">A clear report gets a faster fix. "Moodle not working" doesn't give anyone enough to help.</p><span class="srcb general">📘 General Moodle</span> <span class="ess">⭐ Module 6</span></div></div>
 <ol>
 <li><b>Who:</b> your full name, student ID, course code and section.</li>
 <li><b>What you were doing:</b> e.g. "uploading Essay 1".</li>
@@ -2781,8 +2883,8 @@ John Doe</div>
   const MOODLE_URL = "https://elearning.ul.edu.lr/";
   const STORE_KEY  = "ulMoodleGuide.v2";   // same key as before, so old progress is kept
   const XP_PER = 10, XP_QUIZ = 20, PASS = 4;
-  const LEVELS = [[0,'New student'],[60,'Freshman'],[200,'Sophomore'],[380,'Junior'],[560,'Senior'],[790,'Moodle Graduate 🎓']];
-  const ESSENTIALS = [['open-site','Open the site'],['login-ul-email','Log in'],['dashboard','Your Dashboard'],['open-courses','Open a course'],['announcements','Read announcements'],['submit-file','Hand in work'],['submission-status','Check it arrived'],['take-quiz','Take a quiz'],['grades','See your marks'],['logout','Log out safely']];
+  const LEVELS = [[0,'New student'],[60,'Freshman'],[200,'Sophomore'],[380,'Junior'],[560,'Senior'],[820,'Moodle Graduate 🎓']];
+  const ESSENTIALS = [...document.querySelectorAll('.mod-ls [data-mls]')].map(li => [li.dataset.mls]);  // lessons of the 6 essential modules
   /* ===== PART QUIZZES: 5 questions each. c = index of the correct answer. ===== */
   const QUIZ = {
    p1:[
@@ -2986,15 +3088,34 @@ John Doe</div>
   }
   ls.addEventListener('input', filterLessons); filterLessons();
 
-  // ---------- essentials path ----------
-  const epath = $('#epath');
-  ESSENTIALS.forEach(([id, short], i) => {
-    const s = document.getElementById(id); if (!s) return;
-    const li = document.createElement('li'); li.dataset.ess = id; li.style.cssText = s.closest('.part').getAttribute('style');
-    li.innerHTML = '<a href="#' + id + '"><span class="eci">' + $('.licon svg', s).outerHTML + '<span class="en">' + (i+1) + '</span></span><span><b>' + short + '</b><small>Lesson ' + s.dataset.n + '</small></span></a>';
-    epath.appendChild(li);
+  // ---------- essential modules ----------
+  if (!state.mod || typeof state.mod !== 'object' || Array.isArray(state.mod)) state.mod = {};
+  const mods = $$('.mod');
+  const modDone = m => !!state.mod[m.dataset.mod] && $$('[data-mls]', m).every(li => state.done.includes(li.dataset.mls));
+  function openMod(m, open){
+    const h = $('.mod-head', m), b = $('.mod-body', m);
+    b.hidden = !open; h.setAttribute('aria-expanded', String(open)); m.classList.toggle('open', open);
+  }
+  mods.forEach(m => {
+    $('.mod-head', m).addEventListener('click', () => openMod(m, $('.mod-body', m).hidden));
+    $$('.mod-sim', m).forEach(b => b.addEventListener('click', () => openSim(b.dataset.sim)));
+    const fb = $('.mc-fb', m);
+    $$('.mc-opt', m).forEach(o => o.addEventListener('click', () => {
+      const ok = o.dataset.ok === '1';
+      $$('.mc-opt', m).forEach(x => x.classList.remove('right', 'wrong'));
+      o.classList.add(ok ? 'right' : 'wrong');
+      fb.textContent = ok ? fb.dataset.ok : fb.dataset.no; fb.className = 'mc-fb ' + (ok ? 'good' : 'bad');
+      if (ok && !state.mod[m.dataset.mod]){
+        const was = modDone(m); state.mod[m.dataset.mod] = true; update();
+        if (modDone(m) && !was) toast(mods.every(modDone) ? '⭐ All 6 essential modules done! You can use Moodle on your own.' : '🏅 Module ' + m.dataset.mod + ' complete!');
+        else if (!modDone(m)) toast('Correct! Finish the lessons to complete this module.');
+      }
+    }));
   });
-  const essItems = $$('li', epath);
+  const welcome = $('#welcome');
+  const hideWelcome = () => { welcome.hidden = true; state.welcome = 1; store.set(state); };
+  $('#welcomeGo').addEventListener('click', () => { hideWelcome(); openMod(mods[0], true); mods[0].scrollIntoView({behavior:'smooth', block:'start'}); $('.mod-head', mods[0]).focus({preventScroll:true}); });
+  $('#welcomeSkip').addEventListener('click', () => { hideWelcome(); toast('No problem. The modules and all 50 lessons are here whenever you need them.'); });
 
   // ---------- part quizzes ----------
   const shuffle = arr => { const r = arr.slice(); for (let i = r.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
@@ -3139,12 +3260,21 @@ John Doe</div>
     }
     // next up
     const essLeft = ESSENTIALS.map(e => e[0]).filter(id => !state.done.includes(id));
-    const essDone = ESSENTIALS.length - essLeft.length;
-    $('#essFill').style.width = (essDone / ESSENTIALS.length * 100) + '%';
-    $('#essCount').textContent = essDone === ESSENTIALS.length ? 'All 10 essentials done! ⭐' : essDone + ' of ' + ESSENTIALS.length + ' essentials done';
-    essItems.forEach(li => { li.classList.toggle('done', state.done.includes(li.dataset.ess)); li.classList.toggle('next', li.dataset.ess === essLeft[0]); });
+    const modsDone = mods.filter(modDone).length;
+    $('#essFill').style.width = (modsDone / mods.length * 100) + '%';
+    $('#essCount').textContent = modsDone === mods.length ? 'All 6 modules done! ⭐' : modsDone + ' of ' + mods.length + ' modules done';
+    mods.forEach(m => {
+      const ls = $$('[data-mls]', m), d = ls.filter(li => state.done.includes(li.dataset.mls)).length;
+      ls.forEach(li => li.classList.toggle('done', state.done.includes(li.dataset.mls)));
+      $$('.mod-sim', m).forEach(b => b.classList.toggle('done', !!(state.sim && state.sim[b.dataset.sim] && (state.sim[b.dataset.sim].g || state.sim[b.dataset.sim].i))));
+      const fin = modDone(m); m.classList.toggle('done', fin);
+      $('.mod-st', m).textContent = fin ? '✓' : (ls.length ? d + '/' + ls.length : (state.mod[m.dataset.mod] ? '✓' : ''));
+      if (!state.mod[m.dataset.mod]) { if (!$('.mc-fb', m).textContent) $$('.mc-opt', m).forEach(x => x.classList.remove('right')); }
+      else if (!$('.mc-opt.right', m)) $('.mc-opt[data-ok="1"]', m).classList.add('right');
+    });
+    if (welcome && (state.welcome || state.done.length || Object.keys(state.mod).length)) welcome.hidden = true;
     const next = essLeft.length ? document.getElementById(essLeft[0]) : steps.find(s => !state.done.includes(s.id));
-    if (next){ $('#nextTitle').textContent = next.dataset.title; $('#nextMeta').textContent = essLeft.length ? 'Essential ' + (essDone + 1) + ' of ' + ESSENTIALS.length + ' · Lesson ' + next.dataset.n : 'Lesson ' + next.dataset.n + ' · ' + next.closest('.part').dataset.part; }
+    if (next){ $('#nextTitle').textContent = next.dataset.title; $('#nextMeta').textContent = essLeft.length ? 'Module ' + next.querySelector('.ess').textContent.replace(/\D/g, '') + ' · Lesson ' + next.dataset.n : 'Lesson ' + next.dataset.n + ' · ' + next.closest('.part').dataset.part; }
     else { $('#nextTitle').textContent = 'You finished every lesson!'; $('#nextMeta').textContent = 'Review any lesson whenever you need it.'; }
     if (typeof renderLab === 'function' && document.querySelector('.labcard')) renderLab();
     $('#startBtn span').textContent = done ? (done === total ? 'Review the lessons' : 'Continue learning') : 'Start learning';
@@ -3158,7 +3288,7 @@ John Doe</div>
       const p = s.closest('.part'), ps = $$('.step', p), full = ps.every(x => state.done.includes(x.id));
       const after = levelOf(xpNow()).cur[1], essNow = ESSENTIALS.every(e => state.done.includes(e[0]));
       if (state.done.length === steps.length) toast('🎓 All lessons done! Pass every quiz and master the Practice Lab to become a Moodle Graduate.');
-      else if (essNow && !essBefore) toast('⭐ All 10 essentials done! You can use Moodle on your own.');
+      else if (essNow && !essBefore) toast('⭐ All essential lessons done! Answer each module check to finish the modules.');
       else if (full) toast('🏅 Badge earned: ' + p.dataset.part + '!');
       else if (after !== before) toast('⭐ Level up! You are now a ' + after);
       else toast('+' + XP_PER + ' XP · Nice work!');
@@ -3170,7 +3300,7 @@ John Doe</div>
   reset.addEventListener('click', () => {
     if (!armed){ armed = true; reset.textContent = 'Tap again to erase all your progress'; rt = setTimeout(() => { armed = false; reset.textContent = 'Reset my progress'; }, 4000); return; }
     clearTimeout(rt); armed = false; reset.textContent = 'Reset my progress';
-    steps.forEach(s => $('.done-btn input', s).checked = false); state.days = []; state.quiz = {}; state.sim = {}; update(); $$('.pquiz').forEach(renderQuiz); toast('Progress reset');
+    steps.forEach(s => $('.done-btn input', s).checked = false); state.days = []; state.quiz = {}; state.sim = {}; state.mod = {}; update(); $$('.pquiz').forEach(renderQuiz); toast('Progress reset');
   });
 
   // start / continue
@@ -3239,6 +3369,42 @@ John Doe</div>
      dash: st => dashBar('dash') + '<div class="spad"><p class="h-mock">Hi, Practice Student! 👋</p><div class="sec"><div class="sh">Timeline</div><div class="act">📝 Essay 1 is due · 12 Dec</div><div class="act">✅ Quiz 1 closes · 15 Dec</div></div></div>',
      dashmenu: st => SIMS.login.screens.dash(st) + '<div class="menu"><div>Profile</div><div>Grades</div><div>Calendar</div><hr><div>Preferences</div><hr><button class="smenu" data-act="logout">Log out</button></div>',
      bye: st => '<div class="spad center"><div style="font-size:2rem">👋</div><p class="h-mock">You have logged out</p><p class="muted small">On a shared computer, also close all browser windows.</p></div>'
+    }
+   },
+   navigate: {
+    title:'Finding your way around', icon:'search', level:'Easy', lesson:'dashboard', c:'#ef5b3a', d:'#b23a1f',
+    learn:['Go from the Dashboard to My courses','Pick the right course','Read the newest announcement','Open course materials','Check what is due on the calendar'],
+    goal:'Read the newest BIOL 101 announcement, open the course outline, then check when Lab report 2 is due.',
+    steps:[
+     {s:'dash', want:'mycourses', say:'Tap <b>My courses</b> at the top.', goal:'Go to your courses'},
+     {s:'courses', want:'c-biol', say:'Tap the <b>BIOL 101</b> course card.', goal:'Open BIOL 101',
+      wrong:{'c-math':'That is MATH 101. Look for BIOL 101 – General Biology.','c-engl':'That is ENGL 101. Look for BIOL 101 – General Biology.'}},
+     {s:'course', want:'ann', say:'Course news is in <b>Announcements</b>, at the top under General. Tap it.', goal:'Open Announcements',
+      wrong:{'outline':'That is the course outline. Announcements are at the top, under General.','lab2':'That is an assignment. Announcements are at the top, under General.'}},
+     {s:'annlist', want:'post-new', say:'Tap the <b>newest</b> announcement. The newest one is at the top.', goal:'Open the newest announcement',
+      wrong:{'post-old':'That one is older (2 December). The newest is at the top.'}},
+     {s:'post', want:'room-ok', say:'Read it. <b>Where is Thursday\'s practical?</b> Tap the right answer.', goal:'Understand the announcement',
+      wrong:{'room-1':'Read the announcement again. The room has changed.','room-2':'Read the announcement again. It is in person, not online.'}},
+     {s:'post', want:'back-course', say:'Tap <b>← BIOL 101</b> to go back to the course page.', goal:'Go back to the course'},
+     {s:'course', want:'outline', say:'Open the <b>Course outline</b> (📄) in Week 1.', goal:'Open a course material',
+      wrong:{'ann':'You have read the news. Now open the Course outline in Week 1.','lab2':'That is the assignment. Open the Course outline (📄).'}},
+     {s:'outline', want:'usermenu', say:'Good. Now check your deadlines. Tap your initials <b>PS</b> at the top right.', goal:'Open your user menu'},
+     {s:'outlinemenu', want:'calendar', say:'Tap <b>Calendar</b>.', goal:'Open the calendar'},
+     {s:'cal', want:'due-ok', say:'Read the calendar. <b>When is Lab report 2 due?</b>', goal:'Find a due date on the calendar',
+      wrong:{'due-1':'Look again at the Lab report 2 line.','due-2':'That is Essay 1. Look at the Lab report 2 line.'}},
+     {s:'cal', want:null}
+    ],
+    screens:{
+     dash: st => dashBar('dash') + '<div class="spad"><p class="h-mock">Hi, Practice Student! 👋</p><div class="sec"><div class="sh">Timeline</div><div class="act">📢 New announcement · BIOL 101</div><div class="act">📝 Essay 1 is due · 12 Dec</div></div></div>',
+     courses: st => SIMS.assign.screens.courses(st),
+     course: st => bar('BIOL 101', userBtn) + '<div class="spad"><div class="sec"><div class="sh">General</div><button class="act sa" data-act="ann"><span class="ic forum">📢</span>Announcements</button></div><div class="sec"><div class="sh">▾ Week 1 – Living things</div><button class="act sa" data-act="outline"><span class="ic pdf">📄</span>Course outline</button><button class="act sa" data-act="lab2"><span class="ic asg">📝</span>Lab report 2: Plant cells</button></div></div>',
+     annlist: st => bar('BIOL 101', userBtn) + '<div class="spad"><p class="h-mock">Announcements</p><div class="sec"><button class="act sa" data-act="post-new"><span class="ic forum">📢</span><span><b>Thursday practical: new room</b><br><small class="muted">Dr. M. Sirleaf · 9 Dec</small></span></button><button class="act sa" data-act="post-old"><span class="ic forum">📢</span><span><b>Welcome to BIOL 101</b><br><small class="muted">Dr. M. Sirleaf · 2 Dec</small></span></button></div></div>',
+     post: st => bar('BIOL 101', userBtn) + '<div class="spad"><p class="h-mock">Thursday practical: new room</p><p class="small muted">Dr. M. Sirleaf · 9 Dec</p><div class="bubble" style="max-width:100%">This Thursday\'s practical will be in <b>Science Lab 2</b>, not Room 104. Bring your lab coat and your notebook.</div>' +
+       (st.step === 4 ? '<p class="small"><b>Where is Thursday\'s practical?</b></p><div class="schoices"><button class="sbtn ghost" data-act="room-1">Room 104</button><button class="sbtn ghost" data-act="room-ok">Science Lab 2</button><button class="sbtn ghost" data-act="room-2">Online</button></div>' : '<div style="margin-top:12px"><button class="sbtn ghost" data-act="back-course">← BIOL 101</button></div>') + '</div>',
+     outline: st => bar('BIOL 101', userBtn) + '<div class="spad"><p class="h-mock">📄 Course outline</p><div class="card small"><b>BIOL 101 – General Biology</b><br>Week 1: Living things · Week 2: Cells · Week 3: Plants<br><span class="muted">Assessment: 2 lab reports, 1 quiz, final exam</span></div></div>',
+     outlinemenu: st => SIMS.navigate.screens.outline(st) + '<div class="menu"><div>Profile</div><div>Grades</div><button class="smenu" data-act="calendar">Calendar</button><hr><div>Preferences</div><hr><div>Log out</div></div>',
+     cal: st => bar('Calendar', userBtn) + '<div class="spad"><p class="h-mock">Upcoming events</p><table class="tbl"><tr><th>Date</th><th>Event</th></tr><tr><td>Thu 11 Dec</td><td>🧪 BIOL 101 practical · Science Lab 2</td></tr><tr><td>Fri 12 Dec</td><td>📝 ENGL 101 Essay 1 due</td></tr><tr><td>Mon 15 Dec</td><td>📝 BIOL 101 Lab report 2 due</td></tr></table>' +
+       (st.step === 9 ? '<p class="small"><b>When is Lab report 2 due?</b></p><div class="schoices"><button class="sbtn ghost" data-act="due-1">Thursday, 11 December</button><button class="sbtn ghost" data-act="due-2">Friday, 12 December</button><button class="sbtn ghost" data-act="due-ok">Monday, 15 December</button></div>' : '<div class="okmsg" style="margin-top:10px">Check the calendar every week, so you never miss a deadline.</div>') + '</div>'
     }
    },
    assign: {
@@ -3377,8 +3543,8 @@ John Doe</div>
     }
    }
   };
-  const SIM_ORDER = ['login','assign','quiz','grades','live'];
-  const LESSON_SIM = {'login-ul-email':'login','microsoft-signin':'login','submit-file':'assign','submission-status':'assign','take-quiz':'quiz','timed-quiz':'quiz','grades':'grades','join-class':'live','mic-camera-chat':'live'};
+  const SIM_ORDER = ['login','navigate','assign','grades','quiz','live'];
+  const LESSON_SIM = {'dashboard':'navigate','open-courses':'navigate','announcements':'navigate','login-ul-email':'login','microsoft-signin':'login','submit-file':'assign','submission-status':'assign','take-quiz':'quiz','timed-quiz':'quiz','grades':'grades','join-class':'live','mic-camera-chat':'live'};
   if (!state.sim || typeof state.sim !== 'object' || Array.isArray(state.sim)) state.sim = {};
   const simRec = id => state.sim[id] || (state.sim[id] = {g:false, i:false});
   const masteredSims = () => SIM_ORDER.filter(id => state.sim[id] && state.sim[id].i);
@@ -3545,7 +3711,7 @@ John Doe</div>
     $('#labCount').textContent = masteredSims().length + ' of ' + SIM_ORDER.length + ' mastered';
     $$('#pbadges .badge').forEach(bd => { const m = !!(state.sim[bd.dataset.sim] && state.sim[bd.dataset.sim].i); bd.classList.toggle('earned', m); bd.title = m ? 'Mastered!' : 'Master this in the Practice Lab'; });
   }
-  SIM_ORDER.forEach(id => { const S = SIMS[id], d = document.createElement('div'); d.className = 'badge'; d.dataset.sim = id; d.style.cssText = '--c:' + S.c + ';--d:' + S.d; d.innerHTML = '<div class="hex">' + iconOf(S.icon) + '</div>' + S.title.replace('Logging into Moodle','Log in').replace('Submitting an assignment','Submit work').replace('Taking an online quiz','Take a quiz').replace('Checking grades and feedback','Check grades').replace('Joining a live class','Live class'); $('#pbadges').appendChild(d); });
+  SIM_ORDER.forEach(id => { const S = SIMS[id], d = document.createElement('div'); d.className = 'badge'; d.dataset.sim = id; d.style.cssText = '--c:' + S.c + ';--d:' + S.d; d.innerHTML = '<div class="hex">' + iconOf(S.icon) + '</div>' + S.title.replace('Logging into Moodle','Log in').replace('Submitting an assignment','Submit work').replace('Taking an online quiz','Take a quiz').replace('Checking grades and feedback','Check grades').replace('Joining a live class','Live class').replace('Finding your way around','Find your way'); $('#pbadges').appendChild(d); });
   $('#simD').addEventListener('click', () => startMode('d'));
   $('#simStop').addEventListener('click', () => { clearTimeout(demoT); clearInterval(clockT); $('#simRun').hidden = true; $('#simIntro').hidden = false; cur.mode = null; });
   $('#simG').addEventListener('click', () => startMode('g'));
@@ -3563,15 +3729,15 @@ John Doe</div>
   const mainEl = $('main');
   ['essentials','guide','lab','progress','start','topics','safety','learnwell','faq','words','help'].forEach(id => { const s = document.getElementById(id); if (s) mainEl.appendChild(s); });
   const FOLD = {
-    lab:['target','Practice Lab','Practise 5 Moodle tasks safely and earn badges'],
+    lab:['target','Practice Lab','Practise 6 Moodle tasks safely and earn badges'],
     progress:['trophy','My progress','Your XP, level, streak and badges'],
     start:['bulb','Moodle basics','Moodle in 4 steps, and what you need'],
     topics:['search','Find a lesson','Search all lessons by word'],
     safety:['shield','Stay safe','8 rules to protect your account'],
     learnwell:['bulb','Study smart','Honesty, AI, tests, data and backups'],
-    faq:['question','Questions','Quick answers to common problems'],
+    faq:['question','Questions','On-demand support: quick answers to common problems'],
     words:['book','Moodle words','New words, made simple'],
-    help:['heart','Get help','Who to ask when you are stuck']
+    help:['heart','Get help','On-demand support: who to ask when you are stuck']
   };
   const folds = {};
   Object.entries(FOLD).forEach(([id, [ic, title, sub]]) => {
@@ -3601,14 +3767,15 @@ John Doe</div>
      Facilitator tool for the UL Teaching and Learning Center pilot.
      No server: each device keeps its own results until exported. */
   const PKEY = 'ulMoodlePilot.v1';
-  const PTASKS = [
+  const PTASKS = [  // in module order (modules 2 to 6)
     {id:'find-reset', type:'find', lesson:'forgot-password', text:'Find the lesson that tells you what to do if you forget your password.'},
     {id:'login', type:'sim', sim:'login', text:'Log in with the practice account, then log out.'},
+    {id:'navigate', type:'sim', sim:'navigate', text:'Read the newest BIOL 101 announcement, open the course outline, then find when Lab report 2 is due.'},
     {id:'assign', type:'sim', sim:'assign', text:'Hand in Essay 1 in ENGL 101 and check it was submitted.'},
-    {id:'quiz', type:'sim', sim:'quiz', text:'Take and submit Quiz 1.'},
     {id:'grades', type:'sim', sim:'grades', text:'Find your Lab report 1 mark in BIOL 101 and read the feedback.'},
-    {id:'live', type:'sim', sim:'live', text:'Join the live class, take part, and leave.'},
-    {id:'find-quiz', type:'find', lesson:'quiz-disconnect', text:'Find what to do if your internet cuts off during a quiz.'}
+    {id:'quiz', type:'sim', sim:'quiz', text:'Take and submit Quiz 1.'},
+    {id:'find-quiz', type:'find', lesson:'quiz-disconnect', text:'Find what to do if your internet cuts off during a quiz.'},
+    {id:'live', type:'sim', sim:'live', text:'Join the live class, take part, and leave.'}
   ];
   const TARGET = 80; // % of students who must finish each task unaided
   const FACS = ['A','B','C','D','E','F','G','H'];
@@ -3639,7 +3806,7 @@ John Doe</div>
     if (!on){
       state = store.get(); if (!state || typeof state !== 'object' || Array.isArray(state)) state = {};
       ['done','days'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
-      ['quiz','sim'].forEach(k => { if (!state[k] || typeof state[k] !== 'object' || Array.isArray(state[k])) state[k] = {}; });
+      ['quiz','sim','mod'].forEach(k => { if (!state[k] || typeof state[k] !== 'object' || Array.isArray(state[k])) state[k] = {}; });
       steps.forEach(s => { $('.done-btn input', s).checked = state.done.includes(s.id); });
       update(); $$('.pquiz').forEach(renderQuiz); renderLab();
     }

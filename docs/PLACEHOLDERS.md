@@ -11,7 +11,7 @@ The site shows UL details that only the University can confirm as **yellow [plac
 
 Do not use the character `"` inside a value. Use `'` instead.
 
-## The values
+## The values (16)
 
 | Setting | What to enter | Where it appears |
 | --- | --- | --- |
@@ -27,6 +27,8 @@ Do not use the character `"` inside a value. Use `'` instead.
 | `studentSignIn` | How students sign in (UL Email button or not) | Lesson "Log in with UL Email", FAQ |
 | `resetProcess` | Official student password-reset process, from OIT | Lesson "Forgot your password?" |
 | `liveTool` | Live-class tool approved at UL | Part 5 introduction |
+| `whyMoodle` | The University's statement on why UL uses Moodle | Module 1 |
+| `integrity` | Academic integrity statement approved by the University | Module 5 |
 | `pilotContact` | Pilot contact read to participants: name and phone or email | Pilot mode participation notice |
 | `lastReviewed` | Date the TLC last reviewed the guide | Footer |
 

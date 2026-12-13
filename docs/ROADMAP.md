@@ -3,8 +3,9 @@
 | Phase | Goal | Status |
 |---|---|---|
 | 1 | Refine content, Essentials path, end-of-part quizzes, UL confirmation checklist | ✅ Built. UL answers pending (see `UL-confirmation-checklist.md`) |
-| 2 | Practice Lab: 5 simulations (Learn, Guided, On your own, Mastered) | ✅ Built. Real UL screenshots and live-class tool pending UL confirmation |
+| 2 | Practice Lab: 6 simulations (Learn, Guided, On your own, Mastered) | ✅ Built. Real UL screenshots and live-class tool pending UL confirmation |
 | — | Shorter main page (lesson menus, folding sections) | ✅ Built after student feedback |
+| — | SDLOSP alignment: six essential modules, three learning levels, welcome with skip | ✅ Built |
 | 3 | Formal student pilot under the UL Teaching and Learning Center (TLC) mandate: 40 students (30 phone, 10 computer), 5 rehearsals, 80% unaided target per task, 4 weeks | 🟡 Ready to start: pilot mode v2 built and tested; Pilot Test Kit updated; student data requirements to confirm |
 | 4 | Institutional adoption: approval, content owner, support process, UL address | ⏳ |
 | 5 | Lecturer and staff learning path, same simple design | ⏳ |
@@ -18,6 +19,15 @@
 - Timing stops at task completion; hints counted once per step; wrong taps and wrong lessons counted as mistakes
 - CSV export: Excel/Google Sheets ready (UTF-8 with BOM, CRLF), formula-injection protection, Copy or Download
 - Rehearsal sessions (codes R…) kept apart and never counted; can be deleted separately
+
+## SDLOSP alignment (done)
+
+- Home page leads with the 6 essential modules of the programme curriculum (21 of the 50 lessons). Each module: objective, time, lessons, practice simulation and one understanding check; a module is complete when its lessons are done and its check is answered correctly
+- Three learning levels: Essential learning (modules), Additional learning (all 50 lessons), On-demand support (FAQ, troubleshooting, help)
+- Optional welcome bar for first-time visitors: "Start module 1" or "Skip, I know Moodle"
+- New simulation for Module 3, "Finding your way around" (courses, announcements, materials, calendar)
+- Pilot mode: 8 tasks in module order; new task 3 tests Module 3. Top level now needs 820 XP (6 simulations)
+- Two new placeholders: `whyMoodle` (Module 1) and `integrity` (Module 5)
 
 ## TLC wording and placeholders (done)
 
